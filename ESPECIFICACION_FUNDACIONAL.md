@@ -13,9 +13,9 @@
 Hoy la mayoría de los políticos invierte presupuestos enormes en consultoras tradicionales, pauta publicitaria fría y piezas institucionales que nadie mira orgánicamente. El resultado es un **costo por atención altísimo** y una conversación que muere a las pocas horas dentro de la propia burbuja del dirigente.
 
 ### La tesis de Cosa Pública
-> **Cada político es un producto de marketing. Lo que dice —su mensaje— es el producto. El cuello de botella no es solo qué decir, sino la ingeniería de distribución para que ese mensaje llegue lo más lejos posible.**
+> **El contenido es la plataforma de campaña. Cada idea del político —construida como un activo visual e interactivo al nivel de *Oxígeno, Buenos Aires!*— debe vivir en las plataformas donde hoy vive la gente (YouTube, Instagram, TikTok, X) y servir al mismo tiempo como apoyo visual listo para TV, streaming, presentaciones, blogs y prensa.**
 
-**Cosa Pública** transforma la comunicación política en un sistema industrial, medible y repetible, basado en cinco principios probados en la economía actual de video corto (inspirados en el *playbook* de crecimiento orgánico a escala de Victor Guo / Composio):
+Antes, una plataforma de campaña era un PDF estático de 80 páginas que nadie leía. **Cosa Pública** convierte cada una de las 50 ideas del político en una pieza visual memorable, compartible y multi-pantalla, y le suma un sistema industrial de distribución e IA para que viaje lo más lejos posible, basado en cinco principios probados en la economía actual de video corto (inspirados en el *playbook* de crecimiento orgánico a escala de Victor Guo / Composio):
 
 1. **La viralidad es oferta y demanda, no suerte:** Las redes funcionan como un mercado. Los espectadores son la demanda y los creadores son la oferta. El arbitraje está en detectar **formatos con alta demanda y baja oferta** antes de que se saturen.
 2. **Los formatos vencen rápido (*Formats Expire*):** Cuando un formato funciona, todos lo copian y el rendimiento cae. Gana quien detecta tendencias antes con IA y ejecuta más rápido.
@@ -301,13 +301,18 @@ Esta sección sirve como base directa para la conversación con **Político 1** 
 3. **Transparencia total en tiempo real:** Acceso al **Portal Ejecutivo de Cosa Pública** para auditar cada video, cada link publicado, las vistas acumuladas y el costo real por cada 1.000 impactos (CPM).
 4. **Ventaja de pionero (*Early Mover*):** Ser el primer espacio político en operar con infraestructura de IA + distribución en red, con condiciones preferenciales de socio piloto.
 
-### Estructura sugerida de recursos (separando operación de pauta/amplificación)
+### Estructura de referencia económica (2 bloques 100% transparentes)
 Para máxima claridad ante el político, el presupuesto se divide en **dos bloques transparentes**:
 
-1. **Bloque A — Estructura, Tecnología y Producción (Fee Mensual de Cosa Pública):**  
-   Cubre desarrollo y operación de la plataforma, uso de IA/datos, operación del Radar de Outliers, producción de los 2–3 videos semilla semanales (Félix) y gestión integral de la red de distribución.
-2. **Bloque B — Fondo de Amplificación (100% variable y auditable):**  
-   Presupuesto destinado directamente al pago de la Red de Amplificadores (tarifa base + bonos por vistas verificadas). Cada peso/dólar del fondo queda trazado en el dashboard contra links y vistas reales.
+1. **Bloque A — Plataforma Cosa Pública OS + Producción Continua (USD \$600 / mes):**  
+   Cubre la operación de la plataforma privada del político (Portal Ejecutivo, Cola de 50 Ideas + Coyuntura, Radar de Outliers IA) y la producción semanal de **2 a 3 videos semilla** y piezas visuales (Félix) + gestión integral de las oleadas.
+2. **Bloque B — Fondo de Amplificación por Performance (CPM de referencia: USD \$2,50 por cada 1.000 vistas verificadas):**  
+   Presupuesto 100% variable y auditable contra links y vistas reales en el dashboard:
+   * **USD \$250** → **100.000 vistas/personas alcanzadas**
+   * **USD \$500** → **200.000 vistas/personas alcanzadas**
+   * **USD \$1.000** → **400.000 vistas/personas alcanzadas**
+   * **USD \$2.500** → **1.000.000 vistas/personas alcanzadas**
+   *(A esto se suma, sin costo adicional, todo el **Efecto Halo Orgánico** generado por medios y creadores no pagos que levantan la conversación.)*
 
 ### Metas de validación del Piloto (90 días)
 * **Mes 1 (Arranque y Calibración):** Plataforma operativa, 8–12 videos semilla publicados, primeros 15–25 amplificadores activos, línea base de CPM establecida.

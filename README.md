@@ -2,11 +2,12 @@
 
 Plataforma propia de inteligencia de formatos, producción asistida por IA y distribución masiva de narrativa política multi-cliente.
 
-> **Tesis central:** Cada político es un producto de marketing. Su mensaje es el producto. Cosa Pública construye la infraestructura para que ese mensaje viaje lo más lejos posible combinando detección de *outliers* con IA, producción semanal ágil y una red escalable de amplificadores.
+> **Tesis central:** *El contenido es la plataforma de campaña.* Cada idea del político se construye como un activo visual e interactivo que vive en YouTube, Instagram, TikTok, X, TV y prensa, multiplicado con IA y una red escalable de amplificadores.
 
-## Documentación Fundacional
+## Presentación y Documentación
 
-- [ESPECIFICACION_FUNDACIONAL.md](./ESPECIFICACION_FUNDACIONAL.md) — Visión estratégica, análisis competitivo, arquitectura multi-político, especificación de los 6 módulos, modelo de datos, propuesta para Político 1 y roadmap de 90 días.
+- [presentacion.html](./presentacion.html) — Presentación ejecutiva responsive en HTML5 (10 slides con simulador interactivo de CPM y demo del Portal Privado). URL en GitHub Pages: `https://superplantechnologies.github.io/cosapublica/presentacion.html`
+- [ESPECIFICACION_FUNDACIONAL.md](./ESPECIFICACION_FUNDACIONAL.md) — Visión estratégica, análisis competitivo, arquitectura multi-político, especificación de los 6 módulos, modelo de datos, propuesta económica y roadmap de 90 días.
 
 ## Estado del Proyecto
 
