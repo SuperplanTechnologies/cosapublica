@@ -22,8 +22,9 @@ Antes, una plataforma de campaña era un PDF estático de 80 páginas que nadie 
 3. **Dominar por escala vence a apostar a un solo tiro:**  
    * 1 cuenta excelente con 90% de acierto = **0,9 impactos**.  
    * 50 a 100 cuentas amplificadoras con 10% de acierto = **5 a 10 impactos simultáneos**.
-4. **La fricción y el debate son combustible algorítmico:** Cuando decenas de micro-creadores, comentaristas e influencers reaccionan a un video de un político —**a favor, con crítica, con ironía o abriendo debate**—, los algoritmos de Instagram, TikTok, X y YouTube detectan relevancia cultural y multiplican el alcance. Lo crítico no es que todos aplaudan: **es que todos hablen del mensaje**.
-5. **Efecto Halo Orgánico (*Organic Halo*):** Cuando una red coordinada de amplificadores instala un tema en volumen, creadores independientes *a los que no se les pagó* descubren el debate y producen contenido propio gratis para subirse a la ola. Ahí es donde el costo por cada mil vistas (CPM) se desploma.
+4. **La fricción y el debate son combustible algorítmico ("Ladran, Sancho"):** Cuando decenas de micro-creadores, comentaristas e influencers reaccionan a un video de un político —**a favor, con crítica, con ironía o abriendo debate**—, los algoritmos de Instagram, TikTok, X y YouTube detectan relevancia cultural y multiplican el alcance. Lo crítico no es que todos aplaudan: **no hay nada peor que la irrelevancia**.
+5. **Trama Horizontal Bidireccional (Sin centro único — "Efecto Red / Elon Musk"):** La comunicación moderna no es un político solo en el centro emitiendo ondas concéntricas hacia afuera, sino una **trama horizontal donde todo se conecta con todo**. El político no solo impulsa sus propios videos: **impulsa posts de colaboradores**, **amplifica a terceros desconocidos** que dicen algo valioso (*«esto está bien»*) y **comenta artículos o videos que lo critican** para entrar activamente en la pelea. Cada rebote en la trama potencia a toda la red.
+6. **Efecto Halo Orgánico (*Organic Halo*):** Cuando esa trama viva instala un tema en volumen, creadores independientes *a los que no se les pagó* descubren el debate y producen contenido propio gratis para subirse a la ola. Ahí es donde el costo por cada mil vistas (CPM) se desploma.
 
 ---
 

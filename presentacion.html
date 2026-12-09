@@ -467,45 +467,128 @@
       </div>
     </section>
 
-    <!-- SLIDE 05: ESCALA + DEBATE + EFECTO HALO -->
-    <section class="slide" data-title="El motor — Escala, debate y Efecto Halo Orgánico">
+    <!-- SLIDE 05: LA TRAMA VIVA (RED HORIZONTAL SIN CENTRO ÚNICO) -->
+    <section class="slide" data-title="El motor — La trama viva (todo se conecta con todo)">
       <div class="container">
         <div class="slide-head">
           <div>
-            <span class="eyebrow emerald">05 · El Motor de Multiplicación</span>
-            <h2>Escala + Debate = Efecto Halo Orgánico.</h2>
+            <span class="eyebrow emerald">05 · El Motor · Red Horizontal</span>
+            <h2>Sin centro único: una trama viva donde todo se potencia.</h2>
           </div>
-          <span class="pill amber">A favor · Crítica · Ironía = Algoritmo encendido</span>
+          <span class="pill amber">Propios · Colaboradores · Terceros · Críticas</span>
         </div>
 
         <div class="grid-2 visual-heavy">
-          <div class="art-frame">
-            <img src="assets/img/slide5-halo.jpg" alt="Diagrama isométrico del Efecto Halo Orgánico en tres anillos" />
+          <!-- Non-concentric Mesh / Trama Viva SVG -->
+          <div class="card" style="padding:18px 20px;">
+            <svg viewBox="0 0 640 370" width="100%" height="auto" aria-label="Diagrama de trama horizontal donde el político, colaboradores, terceros, críticos y medios se conectan y potencian mutuamente">
+              <!-- Mesh Connections (non-concentric web) -->
+              <g fill="none" stroke-linecap="round">
+                <!-- Cobalt amplification lines -->
+                <path d="M 110 95 Q 210 60, 315 88" stroke="#1d4ed8" stroke-width="2.6" opacity="0.75" />
+                <path d="M 110 95 Q 150 185, 225 225" stroke="#1d4ed8" stroke-width="2.4" opacity="0.7" />
+                <path d="M 315 88 Q 425 55, 530 105" stroke="#1d4ed8" stroke-width="2.6" opacity="0.75" />
+                <path d="M 225 225 Q 355 245, 475 215" stroke="#1d4ed8" stroke-width="2.2" opacity="0.65" />
+                <path d="M 105 280 Q 175 265, 225 225" stroke="#1d4ed8" stroke-width="2" opacity="0.6" />
+                <!-- Amber debate / critique lines -->
+                <path d="M 315 88 Q 360 155, 475 215" stroke="#b45309" stroke-width="2.6" stroke-dasharray="6 4" opacity="0.85" />
+                <path d="M 475 215 Q 535 165, 530 105" stroke="#b45309" stroke-width="2.4" opacity="0.8" />
+                <path d="M 225 225 Q 285 160, 315 88" stroke="#b45309" stroke-width="2.2" stroke-dasharray="5 4" opacity="0.75" />
+                <path d="M 365 310 Q 435 280, 475 215" stroke="#b45309" stroke-width="2.4" opacity="0.8" />
+                <!-- Emerald organic halo / third-party boost lines -->
+                <path d="M 110 95 Q 70 190, 105 280" stroke="#047857" stroke-width="2.4" opacity="0.75" />
+                <path d="M 105 280 Q 235 335, 365 310" stroke="#047857" stroke-width="2.6" opacity="0.8" />
+                <path d="M 365 310 Q 490 320, 555 265" stroke="#047857" stroke-width="2.4" opacity="0.75" />
+                <path d="M 530 105 Q 585 185, 555 265" stroke="#047857" stroke-width="2.4" opacity="0.75" />
+                <path d="M 225 225 Q 290 285, 365 310" stroke="#047857" stroke-width="2" opacity="0.65" />
+                <path d="M 315 88 Q 415 160, 555 265" stroke="#047857" stroke-width="1.8" stroke-dasharray="4 4" opacity="0.55" />
+              </g>
+
+              <!-- Nodes (equal weight distributed mesh, NOT concentric) -->
+              <!-- Node 1: Político (just one active node in the mesh, off-center) -->
+              <g transform="translate(110,95)">
+                <circle r="34" fill="#1d4ed8" fill-opacity="0.12" stroke="#1d4ed8" stroke-width="2.4" />
+                <circle r="10" fill="#1d4ed8" />
+                <text y="50" text-anchor="middle" font-size="11.5" font-family="Inter, sans-serif" font-weight="700" fill="#16191c">Político</text>
+                <text y="63" text-anchor="middle" font-size="9.5" font-family="JetBrains Mono, monospace" fill="#1d4ed8">Publica + Impulsa</text>
+              </g>
+
+              <!-- Node 2: Colaboradores -->
+              <g transform="translate(315,88)">
+                <circle r="28" fill="#1d4ed8" fill-opacity="0.1" stroke="#1d4ed8" stroke-width="2" />
+                <circle r="8" fill="#1d4ed8" />
+                <text y="-36" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" font-weight="700" fill="#16191c">Colaboradores</text>
+              </g>
+
+              <!-- Node 3: Desconocidos con buenas ideas (Efecto Musk) -->
+              <g transform="translate(530,105)">
+                <circle r="30" fill="#047857" fill-opacity="0.12" stroke="#047857" stroke-width="2.2" />
+                <circle r="9" fill="#047857" />
+                <text y="-38" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" font-weight="700" fill="#16191c">Terceros / Ciudadanos</text>
+                <text y="45" text-anchor="middle" font-size="9.5" font-family="JetBrains Mono, monospace" fill="#047857">«Esto está bien»</text>
+              </g>
+
+              <!-- Node 4: Amplificadores / Creadores -->
+              <g transform="translate(225,225)">
+                <circle r="28" fill="#1d4ed8" fill-opacity="0.1" stroke="#1d4ed8" stroke-width="2" />
+                <circle r="8" fill="#1d4ed8" />
+                <text y="42" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" font-weight="700" fill="#16191c">Creadores / Reels</text>
+              </g>
+
+              <!-- Node 5: Críticos y Artículos en contra -->
+              <g transform="translate(475,215)">
+                <circle r="31" fill="#b45309" fill-opacity="0.13" stroke="#b45309" stroke-width="2.4" />
+                <circle r="9" fill="#b45309" />
+                <text y="-38" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" font-weight="700" fill="#b45309">Críticas / Artículos</text>
+                <text y="46" text-anchor="middle" font-size="9.5" font-family="JetBrains Mono, monospace" fill="#b45309">Entrar en la pelea</text>
+              </g>
+
+              <!-- Node 6: Blogs y Medios -->
+              <g transform="translate(105,280)">
+                <circle r="24" fill="#047857" fill-opacity="0.1" stroke="#047857" stroke-width="2" />
+                <circle r="7" fill="#047857" />
+                <text y="38" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" font-weight="700" fill="#16191c">Blogs y Prensa</text>
+              </g>
+
+              <!-- Node 7: Streaming / TV -->
+              <g transform="translate(365,310)">
+                <circle r="25" fill="#047857" fill-opacity="0.1" stroke="#047857" stroke-width="2" />
+                <circle r="7" fill="#047857" />
+                <text y="39" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" font-weight="700" fill="#16191c">TV y Streaming</text>
+              </g>
+
+              <!-- Node 8: Efecto Halo (Conversación pública) -->
+              <g transform="translate(555,265)">
+                <circle r="24" fill="#047857" fill-opacity="0.14" stroke="#047857" stroke-width="2" />
+                <circle r="7" fill="#047857" />
+                <text y="38" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" font-weight="700" fill="#047857">Halo Orgánico</text>
+              </g>
+            </svg>
           </div>
 
           <div style="display:flex; flex-direction:column; gap:12px;">
             <div class="math-strip">
               <div class="math-box">
                 <div style="font-family:var(--font-mono); font-size:0.7rem; color:var(--muted);">1 CUENTA × 90%</div>
-                <div style="font-family:var(--font-display); font-size:1.6rem; font-weight:700; margin-top:2px;">0,9 hits</div>
+                <div style="font-family:var(--font-display); font-size:1.55rem; font-weight:700; margin-top:2px;">0,9 hits</div>
               </div>
               <div class="math-box win">
                 <div style="font-family:var(--font-mono); font-size:0.7rem; color:var(--emerald); font-weight:700;">50 VOCES × 10%</div>
-                <div style="font-family:var(--font-display); font-size:1.6rem; font-weight:700; color:var(--emerald); margin-top:2px;">5+ hits</div>
+                <div style="font-family:var(--font-display); font-size:1.55rem; font-weight:700; color:var(--emerald); margin-top:2px;">5+ hits</div>
               </div>
             </div>
 
-            <div class="card flat cobalt-top" style="padding:14px 16px;">
-              <h3>1 · Cuenta Oficial</h3>
-              <p style="font-size:0.82rem; color:var(--muted);">Video semilla + activo visual interactivo.</p>
+            <div class="card flat cobalt-top" style="padding:13px 16px;">
+              <h3>Impulsar propios y de colaboradores</h3>
+              <p style="font-size:0.82rem; color:var(--muted);">El político amplifica a su equipo y a su ecosistema, no solo a sí mismo.</p>
             </div>
-            <div class="card flat amber-top" style="padding:14px 16px;">
-              <h3>2 · Red de Amplificadores</h3>
-              <p style="font-size:0.82rem; color:var(--muted);">Comentaristas debatiendo desde todos los ángulos.</p>
+            <div class="card flat emerald-top" style="padding:13px 16px;">
+              <h3>Levantar a terceros (Efecto Red)</h3>
+              <p style="font-size:0.82rem; color:var(--muted);">Citar y validar a desconocidos que dicen algo valioso: «esto está bien».</p>
             </div>
-            <div class="card flat emerald-top" style="padding:14px 16px;">
-              <h3>3 · Efecto Halo Orgánico</h3>
-              <p style="font-size:0.82rem; color:var(--muted);">Medios y creadores no pagos subiéndose gratis.</p>
+            <div class="card flat amber-top" style="padding:13px 16px;">
+              <h3>Comentar artículos que lo critican</h3>
+              <p style="font-size:0.82rem; color:var(--muted);">Responder y meterse en la pelea multiplica el rebote en toda la trama.</p>
             </div>
           </div>
         </div>
