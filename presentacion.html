@@ -119,7 +119,8 @@
     /* Grids */
     .grid-2 { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: center; }
     .grid-3 { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    .grid-4 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    .grid-quad { display: grid; grid-template-columns: 1fr; gap: 20px; }
 
     @media (min-width: 860px) {
       .grid-2 { grid-template-columns: 1fr 1fr; gap: 28px; }
@@ -128,6 +129,7 @@
       .grid-2.right-heavy { grid-template-columns: 0.72fr 1.28fr; gap: 28px; }
       .grid-3 { grid-template-columns: repeat(3, 1fr); }
       .grid-4 { grid-template-columns: repeat(4, 1fr); }
+      .grid-quad { grid-template-columns: repeat(2, 1fr); gap: 22px; }
     }
     @media (min-width: 580px) and (max-width: 859px) {
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
@@ -141,14 +143,14 @@
     .art-frame img { width: 100%; height: auto; display: block; object-fit: cover; }
 
     .step-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
       overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
     }
-    .step-card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
-    .step-card-body { padding: 16px 18px; }
-    .step-num { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--cobalt); letter-spacing: 0.06em; }
-    .step-card-body h3 { margin: 5px 0 4px; font-size: 1.25rem; }
-    .step-card-body p { font-size: 0.94rem; color: var(--muted); font-weight: 500; line-height: 1.3; }
+    .step-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+    .step-card-body { padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px; }
+    .step-num { font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; color: var(--cobalt); letter-spacing: 0.06em; }
+    .step-card-body h3 { margin: 2px 0 0; font-size: 1.35rem; }
+    .step-card-body p { font-size: 0.98rem; color: var(--muted); font-weight: 500; line-height: 1.3; width: 100%; margin-top: 4px; }
 
     /* Compact Cards & Pills */
     .card {
@@ -594,9 +596,9 @@
       </div>
     </section>
 
-    <!-- SLIDE 06: LA FÁBRICA SEMANAL (4 ILUSTRACIONES EDITORIALES) -->
+    <!-- SLIDE 06: LA FÁBRICA SEMANAL (4 CUADRANTES GRANDES) -->
     <section class="slide" data-title="La fábrica semanal — 4 pasos visuales">
-      <div class="container">
+      <div class="container" style="max-width: 1320px;">
         <div class="slide-head">
           <div>
             <span class="eyebrow">06 · La Fábrica Semanal</span>
@@ -605,7 +607,7 @@
           <span class="pill cobalt">2 a 3 ideas activas por semana</span>
         </div>
 
-        <div class="grid-4">
+        <div class="grid-quad">
           <div class="step-card">
             <img src="assets/img/slide6-step1.jpg" alt="Paso 1: Selección y Radar IA" />
             <div class="step-card-body">
