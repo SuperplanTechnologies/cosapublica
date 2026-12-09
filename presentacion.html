@@ -5,18 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cosa Pública — El contenido es la plataforma de campaña</title>
   <meta name="description" content="Cosa Pública: activos visuales interactivos, IA y distribución en red para que las ideas de campaña vivan en YouTube, Instagram, TikTok, TV y prensa." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f6f4ef;
       --bg-soft: #ede9df;
       --ink: #16191c;
-      --muted: #5c636a;
+      --muted: #4b5259;
       --card: #ffffff;
-      --border: rgba(22, 25, 28, 0.11);
-      --border-strong: rgba(22, 25, 28, 0.22);
+      --border: rgba(22, 25, 28, 0.12);
+      --border-strong: rgba(22, 25, 28, 0.24);
       --cobalt: #1d4ed8;
       --cobalt-soft: rgba(29, 78, 216, 0.09);
       --emerald: #047857;
@@ -25,9 +22,9 @@
       --amber-soft: rgba(180, 83, 9, 0.09);
       --shadow: 0 12px 32px rgba(22, 25, 28, 0.07);
       --radius: 16px;
-      --font-display: 'Fraunces', Georgia, serif;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --font-display: Arial, 'Helvetica Neue', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      --font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -110,12 +107,14 @@
     .eyebrow.emerald { color: var(--emerald); }
     .eyebrow.amber { color: var(--amber); }
 
-    h1, h2 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.025em; line-height: 1.06; color: var(--ink); }
-    h1 { font-size: clamp(2.2rem, 4.5vw, 3.7rem); }
-    h2 { font-size: clamp(1.7rem, 3.1vw, 2.55rem); }
-    h3 { font-size: 0.96rem; font-weight: 700; color: var(--ink); }
+    h1, h2 { font-family: var(--font-display); font-weight: 900; letter-spacing: -0.03em; line-height: 1.04; color: var(--ink); }
+    h1 { font-size: clamp(2.5rem, 5vw, 4.1rem); }
+    h2 { font-size: clamp(1.95rem, 3.5vw, 2.95rem); }
+    h3 { font-family: var(--font-display); font-size: 1.32rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.12; color: var(--ink); }
 
-    .subtitle { font-size: clamp(0.95rem, 1.3vw, 1.12rem); color: var(--muted); max-width: 580px; margin-top: 10px; }
+    .subtitle { font-size: clamp(1.05rem, 1.45vw, 1.25rem); color: var(--muted); max-width: 600px; margin-top: 12px; font-weight: 500; }
+
+    .card-sub { font-size: 0.98rem; color: var(--muted); margin-top: 5px; font-weight: 500; line-height: 1.35; }
 
     /* Grids */
     .grid-2 { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: center; }
@@ -146,10 +145,10 @@
       overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
     }
     .step-card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
-    .step-card-body { padding: 14px 16px; }
-    .step-num { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--cobalt); letter-spacing: 0.06em; }
-    .step-card-body h3 { margin: 4px 0 3px; font-size: 1rem; }
-    .step-card-body p { font-size: 0.82rem; color: var(--muted); }
+    .step-card-body { padding: 16px 18px; }
+    .step-num { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--cobalt); letter-spacing: 0.06em; }
+    .step-card-body h3 { margin: 5px 0 4px; font-size: 1.25rem; }
+    .step-card-body p { font-size: 0.94rem; color: var(--muted); font-weight: 500; line-height: 1.3; }
 
     /* Compact Cards & Pills */
     .card {
@@ -165,13 +164,13 @@
     @media (min-width: 640px) { .kpi-strip.cols-4 { grid-template-columns: repeat(4, 1fr); } }
     @media (min-width: 640px) { .kpi-strip.cols-3 { grid-template-columns: repeat(3, 1fr); } }
     .kpi-box {
-      background: var(--card); border: 1px solid var(--border); border-radius: 13px; padding: 13px 15px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 15px 17px;
     }
-    .kpi-val { font-family: var(--font-display); font-size: 1.55rem; font-weight: 700; line-height: 1.1; }
+    .kpi-val { font-family: var(--font-display); font-size: 1.7rem; font-weight: 900; letter-spacing: -0.025em; line-height: 1.08; }
     .kpi-val.cobalt { color: var(--cobalt); }
     .kpi-val.emerald { color: var(--emerald); }
     .kpi-val.amber { color: var(--amber); }
-    .kpi-label { font-size: 0.76rem; color: var(--muted); margin-top: 3px; font-weight: 500; }
+    .kpi-label { font-size: 0.92rem; color: var(--muted); margin-top: 4px; font-weight: 600; }
 
     .pill {
       display: inline-flex; align-items: center; gap: 6px;
@@ -353,15 +352,15 @@
         <div class="grid-3 mt-16">
           <div class="card flat">
             <h3>Hace 20 años · Cartel</h3>
-            <p style="font-size:0.84rem; color:var(--muted); margin-top:4px;">Vía pública y tarima. Hoy es ruido de fondo invisible.</p>
+            <p class="card-sub">Vía pública y tarima. Hoy invisible.</p>
           </div>
           <div class="card flat">
-            <h3>Hace 10 años · La TV era el rey</h3>
-            <p style="font-size:0.84rem; color:var(--muted); margin-top:4px;">3 o 4 cámaras decidían la agenda. Ese monopolio desapareció.</p>
+            <h3>Hace 10 años · La TV</h3>
+            <p class="card-sub">3 cámaras decidían todo. Ya no existe.</p>
           </div>
           <div class="card flat cobalt-top">
-            <h3>Hoy · Red en 40 debates</h3>
-            <p style="font-size:0.84rem; color:var(--muted); margin-top:4px;">Millones de teléfonos, video corto y discusión constante. Peor enemigo: la irrelevancia.</p>
+            <h3 style="color:var(--cobalt);">Hoy · 40 debates</h3>
+            <p class="card-sub">Millones de teléfonos. Peor enemigo: la irrelevancia.</p>
           </div>
         </div>
       </div>
@@ -388,18 +387,18 @@
           <div style="display:flex; flex-direction:column; gap:12px;">
             <div class="card cobalt-top">
               <span class="pill cobalt">YouTube · IG · TikTok · X</span>
-              <h3 style="margin-top:8px;">Donde hoy vive la atención</h3>
-              <p style="font-size:0.82rem; color:var(--muted); margin-top:3px;">Videos cortos nativos con formatos <em>outlier</em> y recorridos visuales.</p>
+              <h3 style="margin-top:8px;">Video corto nativo</h3>
+              <p class="card-sub">Formatos <em>outlier</em> donde hoy vive la atención.</p>
             </div>
             <div class="card emerald-top">
-              <span class="pill emerald">Blogs · Prensa · Presentaciones</span>
-              <h3 style="margin-top:8px;">Activo interactivo compartible</h3>
-              <p style="font-size:0.82rem; color:var(--muted); margin-top:3px;">Mapas y antes/después que cualquiera abre en el celular o embebe en una nota.</p>
+              <span class="pill emerald">Blogs · Prensa · Vivo</span>
+              <h3 style="margin-top:8px;">Activo compartible</h3>
+              <p class="card-sub">Mapas y antes/después en un link interactivo.</p>
             </div>
             <div class="card amber-top">
-              <span class="pill amber">Streaming · Podcasts · Vivo</span>
-              <h3 style="margin-top:8px;">Material listo para debatir</h3>
-              <p style="font-size:0.82rem; color:var(--muted); margin-top:3px;">Gráficos y datos listos para reaccionar, discutir y viralizar en pantalla.</p>
+              <span class="pill amber">Streaming · Podcasts</span>
+              <h3 style="margin-top:8px;">Combustible de debate</h3>
+              <p class="card-sub">Gráficos listos para reaccionar en pantalla.</p>
             </div>
           </div>
         </div>
@@ -578,17 +577,17 @@
               </div>
             </div>
 
-            <div class="card flat cobalt-top" style="padding:13px 16px;">
-              <h3>Impulsar propios y de colaboradores</h3>
-              <p style="font-size:0.82rem; color:var(--muted);">El político amplifica a su equipo y a su ecosistema, no solo a sí mismo.</p>
+            <div class="card flat cobalt-top" style="padding:16px 18px;">
+              <h3 style="color:var(--cobalt);">Propios + Equipo</h3>
+              <p class="card-sub">Impulsa a colaboradores, no solo a sí mismo.</p>
             </div>
-            <div class="card flat emerald-top" style="padding:13px 16px;">
-              <h3>Levantar a terceros (Efecto Red)</h3>
-              <p style="font-size:0.82rem; color:var(--muted);">Citar y validar a desconocidos que dicen algo valioso: «esto está bien».</p>
+            <div class="card flat emerald-top" style="padding:16px 18px;">
+              <h3 style="color:var(--emerald);">Terceros (Efecto Red)</h3>
+              <p class="card-sub">Valida buenas ideas: «esto está bien».</p>
             </div>
-            <div class="card flat amber-top" style="padding:13px 16px;">
-              <h3>Comentar artículos que lo critican</h3>
-              <p style="font-size:0.82rem; color:var(--muted);">Responder y meterse en la pelea multiplica el rebote en toda la trama.</p>
+            <div class="card flat amber-top" style="padding:16px 18px;">
+              <h3 style="color:var(--amber);">Responder críticas</h3>
+              <p class="card-sub">Entrar en la pelea multiplica el rebote.</p>
             </div>
           </div>
         </div>
@@ -657,16 +656,16 @@
         <div class="grid-2 right-heavy">
           <div style="display:flex; flex-direction:column; gap:12px;">
             <div class="card flat cobalt-top">
-              <h3>Cola viva de 50 ideas</h3>
-              <p style="font-size:0.82rem; color:var(--muted); margin-top:4px;">Importamos tu Excel y movés prioridades en 1 clic.</p>
+              <h3 style="color:var(--cobalt);">50 ideas vivas</h3>
+              <p class="card-sub">Subimos tu Excel. Movés prioridades en 1 clic.</p>
             </div>
             <div class="card flat amber-top">
-              <h3>Botón Coyuntura</h3>
-              <p style="font-size:0.82rem; color:var(--muted); margin-top:4px;">Subís un tema caliente del día al #1 para entrar en la pelea.</p>
+              <h3 style="color:var(--amber);">Botón Coyuntura</h3>
+              <p class="card-sub">Subís un tema del día directo al #1.</p>
             </div>
             <div class="card flat emerald-top">
-              <h3>Modo Concierge</h3>
-              <p style="font-size:0.82rem; color:var(--muted); margin-top:4px;">Si no tenés tiempo, Cosa Pública carga y opera todo por vos.</p>
+              <h3 style="color:var(--emerald);">Modo Concierge</h3>
+              <p class="card-sub">Si no tenés tiempo, operamos todo por vos.</p>
             </div>
           </div>
 
@@ -778,21 +777,21 @@
               <span class="pill cobalt">Bloque A · Fijo</span>
               <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:10px;">
                 <h3>Plataforma + Félix</h3>
-                <span style="font-family:var(--font-display); font-size:1.8rem; font-weight:700; color:var(--cobalt);">USD $600<small style="font-size:0.78rem; color:var(--muted);">/mes</small></span>
+                <span style="font-family:var(--font-display); font-size:1.95rem; font-weight:900; color:var(--cobalt);">USD $600<small style="font-size:0.82rem; color:var(--muted);">/mes</small></span>
               </div>
-              <p style="font-size:0.82rem; color:var(--muted); margin-top:6px;">
-                Cosa Pública OS + 2–3 videos semilla por semana + activos visuales + Radar IA.
+              <p class="card-sub">
+                Portal + 2–3 videos semilla/sem + Radar IA.
               </p>
             </div>
 
             <div class="card emerald-top">
               <span class="pill emerald">Bloque B · Variable</span>
               <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:10px;">
-                <h3>Fondo Amplificación</h3>
-                <span style="font-family:var(--font-display); font-size:1.55rem; font-weight:700; color:var(--emerald);">USD $2,50 <small style="font-size:0.76rem; color:var(--muted);">CPM</small></span>
+                <h3>Amplificación</h3>
+                <span style="font-family:var(--font-display); font-size:1.75rem; font-weight:900; color:var(--emerald);">USD $2,50 <small style="font-size:0.8rem; color:var(--muted);">CPM</small></span>
               </div>
-              <p style="font-size:0.82rem; color:var(--muted); margin-top:6px;">
-                Escalable mes a mes. 100% auditable contra vistas reales.
+              <p class="card-sub">
+                100% auditable contra vistas reales.
               </p>
             </div>
           </div>
