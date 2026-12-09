@@ -150,9 +150,10 @@ Gestión de cada político como una unidad de negocio y producto de marketing in
 ### Módulo 2: Radar de Outliers e Inteligencia de Formatos (IA)
 El motor que elimina la "suerte" y alimenta semanalmente a Félix con formatos ganadores antes de que expiren.
 
+* **Principio de Separación (Identidad Constante + Envoltorio Global Variable):** La identidad visual y el rigor de las propuestas del político (estándar *Oxígeno, Buenos Aires!*) son siempre **uno solo**, pero el **formato narrativo y de edición** de los videos rota continuamente importando lo que ya explotó en **otros rubros, otros mercados y otros idiomas** (inglés, portugués, español global) para capturar meses de ventaja competitiva en la política local.
 * **Watchlists Configurables:** Listas de cuentas a monitorear divididas en dos grupos:
   1. *Nicho directo:* Micro-creadores y comentaristas políticos/actualidad en Argentina y LATAM (<50k–100k seguidores, donde un video viral demuestra fuerza del formato).
-  2. *Cross-nicho (Importación de formatos):* Cuentas de finanzas, tecnología, humor, deportes y entretenimiento de EE. UU./Europa/LATAM para importar formatos exitosos a la política antes que nadie.
+  2. *Cross-nicho y Multi-idioma (Importación de formatos):* Cuentas de arquitectura, finanzas, tecnología, humor, deportes y entretenimiento de EE. UU., Europa, Brasil y LATAM para importar formatos exitosos a la política antes que nadie.
 * **Cálculo Automático de Outlier Score:**  
   $$\text{Outlier Score} = \frac{\text{Vistas del Video}}{\text{Mediana de Vistas de los últimos 20 videos del Creador}}$$  
   Todo video con score $\ge 3\times$ (configurable) dispara una alerta de oportunidad.
