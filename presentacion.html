@@ -4,26 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cosa Pública — El contenido es la plataforma de campaña</title>
-  <meta name="description" content="Cosa Pública: ingeniería visual, inteligencia artificial y distribución a escala para que las ideas de campaña vivan en redes, TV, prensa y conversación pública." />
+  <meta name="description" content="Cosa Pública: activos visuales interactivos, IA y distribución en red para que las ideas de campaña vivan en YouTube, Instagram, TikTok, TV y prensa." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f6f4ef;
-      --bg-soft: #efece4;
+      --bg-soft: #ede9df;
       --ink: #16191c;
       --muted: #5c636a;
       --card: #ffffff;
       --border: rgba(22, 25, 28, 0.11);
-      --border-strong: rgba(22, 25, 28, 0.2);
+      --border-strong: rgba(22, 25, 28, 0.22);
       --cobalt: #1d4ed8;
-      --cobalt-soft: rgba(29, 78, 216, 0.08);
+      --cobalt-soft: rgba(29, 78, 216, 0.09);
       --emerald: #047857;
       --emerald-soft: rgba(4, 120, 87, 0.09);
       --amber: #b45309;
       --amber-soft: rgba(180, 83, 9, 0.09);
-      --shadow: 0 10px 30px rgba(22, 25, 28, 0.06);
+      --shadow: 0 12px 32px rgba(22, 25, 28, 0.07);
       --radius: 16px;
       --font-display: 'Fraunces', Georgia, serif;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -31,767 +31,235 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+    body { background: var(--bg); color: var(--ink); line-height: 1.45; overflow-x: hidden; }
 
-    html {
-      scroll-behavior: smooth;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.5;
-      overflow-x: hidden;
-    }
-
-    /* Top Navigation Bar */
+    /* Top Bar */
     .topbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 58px;
-      background: rgba(246, 244, 239, 0.9);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      position: fixed; top: 0; left: 0; right: 0; height: 54px;
+      background: rgba(246, 244, 239, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 24px;
-      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 22px; z-index: 100;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--cobalt);
-      box-shadow: 0 0 0 4px var(--cobalt-soft);
-    }
-
-    .brand-sub {
-      font-weight: 500;
-      color: var(--muted);
-      text-transform: none;
-      letter-spacing: 0;
-      font-size: 0.85rem;
-      display: none;
-    }
-
-    @media (min-width: 768px) {
-      .brand-sub { display: inline; }
-    }
-
-    .topbar-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.05em; text-transform: uppercase; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--cobalt); box-shadow: 0 0 0 4px var(--cobalt-soft); }
+    .topbar-controls { display: flex; align-items: center; gap: 8px; }
     .counter {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--muted);
-      padding: 6px 10px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      margin-right: 4px;
+      font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--muted);
+      padding: 5px 10px; background: var(--card); border: 1px solid var(--border); border-radius: 999px;
     }
-
     .btn-ghost {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      font-size: 0.8rem;
-      font-weight: 500;
-      padding: 6px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
+      appearance: none; border: 1px solid var(--border); background: var(--card); color: var(--ink);
+      font-family: var(--font-sans); font-size: 0.78rem; font-weight: 600; padding: 5px 11px;
+      border-radius: 8px; cursor: pointer; transition: all 0.16s ease;
     }
+    .btn-ghost:hover { border-color: var(--ink); transform: translateY(-1px); }
 
-    .btn-ghost:hover {
-      border-color: var(--ink);
-      transform: translateY(-1px);
-    }
+    .progress-track { position: fixed; top: 54px; left: 0; right: 0; height: 3px; background: rgba(22,25,28,0.06); z-index: 99; }
+    .progress-bar { height: 100%; width: 10%; background: linear-gradient(90deg, var(--cobalt), var(--emerald)); transition: width 0.25s ease; }
 
-    .progress-track {
-      position: fixed;
-      top: 58px;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: rgba(22, 25, 28, 0.06);
-      z-index: 99;
-    }
-
-    .progress-bar {
-      height: 100%;
-      width: 10%;
-      background: linear-gradient(90deg, var(--cobalt), var(--emerald));
-      transition: width 0.25s ease;
-    }
-
-    /* Slide Floating Arrows */
-    .nav-arrows {
-      position: fixed;
-      bottom: 22px;
-      right: 24px;
-      display: flex;
-      gap: 8px;
-      z-index: 95;
-    }
-
+    /* Floating Arrows */
+    .nav-arrows { position: fixed; bottom: 20px; right: 22px; display: flex; gap: 8px; z-index: 95; }
     .nav-arrow {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: 1px solid var(--border-strong);
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
-      color: var(--ink);
-      font-size: 1.05rem;
-      cursor: pointer;
-      box-shadow: var(--shadow);
-      display: grid;
-      place-items: center;
-      transition: all 0.18s ease;
+      width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border-strong);
+      background: rgba(255,255,255,0.95); color: var(--ink); font-size: 1rem; cursor: pointer;
+      box-shadow: var(--shadow); display: grid; place-items: center; transition: all 0.16s ease;
     }
-
-    .nav-arrow:hover {
-      background: var(--ink);
-      color: #fff;
-      transform: translateY(-2px);
-    }
+    .nav-arrow:hover { background: var(--ink); color: #fff; transform: translateY(-2px); }
 
     /* Index Modal */
     .index-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(22, 25, 28, 0.45);
-      backdrop-filter: blur(4px);
-      z-index: 200;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      position: fixed; inset: 0; background: rgba(22,25,28,0.45); backdrop-filter: blur(4px);
+      z-index: 200; display: none; align-items: center; justify-content: center; padding: 20px;
     }
-
     .index-overlay.open { display: flex; }
-
     .index-modal {
-      background: var(--bg);
-      border: 1px solid var(--border-strong);
-      border-radius: 20px;
-      max-width: 680px;
-      width: 100%;
-      max-height: 85vh;
-      overflow-y: auto;
-      padding: 28px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+      background: var(--bg); border: 1px solid var(--border-strong); border-radius: 20px;
+      max-width: 620px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 24px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.22);
     }
-
-    .index-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-    }
-
-    .index-list {
-      display: grid;
-      gap: 8px;
-    }
-
+    .index-list { display: grid; gap: 8px; margin-top: 14px; }
     .index-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 12px 14px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      text-decoration: none;
-      color: var(--ink);
-      transition: all 0.15s ease;
+      display: flex; align-items: center; gap: 12px; padding: 11px 14px; background: var(--card);
+      border: 1px solid var(--border); border-radius: 12px; text-decoration: none; color: var(--ink);
+      font-weight: 500; font-size: 0.9rem; transition: all 0.14s ease;
     }
+    .index-item:hover { border-color: var(--cobalt); transform: translateX(4px); }
+    .index-num { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; color: var(--cobalt); background: var(--cobalt-soft); padding: 3px 8px; border-radius: 6px; }
 
-    .index-item:hover {
-      border-color: var(--cobalt);
-      transform: translateX(4px);
-    }
-
-    .index-num {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--cobalt);
-      background: var(--cobalt-soft);
-      padding: 4px 8px;
-      border-radius: 6px;
-    }
-
-    /* Slides */
-    main {
-      padding-top: 58px;
-    }
-
+    /* Slide Layout */
+    main { padding-top: 54px; }
     section.slide {
-      min-height: calc(100vh - 58px);
-      padding: 48px 24px 64px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      min-height: calc(100vh - 54px);
+      padding: 36px 24px 52px;
+      display: flex; align-items: center; justify-content: center;
       border-bottom: 1px solid var(--border);
-      position: relative;
     }
+    .container { width: 100%; max-width: 1220px; margin: 0 auto; }
 
-    .container {
-      width: 100%;
-      max-width: 1180px;
-      margin: 0 auto;
+    .slide-head {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 12px; margin-bottom: 22px;
     }
-
     .eyebrow {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--cobalt);
-      margin-bottom: 12px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700;
+      letter-spacing: 0.09em; text-transform: uppercase; color: var(--cobalt);
+      margin-bottom: 6px; display: block;
     }
-
     .eyebrow.emerald { color: var(--emerald); }
     .eyebrow.amber { color: var(--amber); }
 
-    h1, h2 {
-      font-family: var(--font-display);
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-      color: var(--ink);
-    }
+    h1, h2 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.025em; line-height: 1.06; color: var(--ink); }
+    h1 { font-size: clamp(2.2rem, 4.5vw, 3.7rem); }
+    h2 { font-size: clamp(1.7rem, 3.1vw, 2.55rem); }
+    h3 { font-size: 0.96rem; font-weight: 700; color: var(--ink); }
 
-    h1 {
-      font-size: clamp(2.2rem, 4.8vw, 3.85rem);
-      margin-bottom: 18px;
-    }
-
-    h2 {
-      font-size: clamp(1.75rem, 3.2vw, 2.75rem);
-      margin-bottom: 14px;
-    }
-
-    h3 {
-      font-size: 1.05rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--ink);
-    }
-
-    .lead {
-      font-size: clamp(1rem, 1.45vw, 1.2rem);
-      color: var(--muted);
-      max-width: 720px;
-      line-height: 1.55;
-    }
+    .subtitle { font-size: clamp(0.95rem, 1.3vw, 1.12rem); color: var(--muted); max-width: 580px; margin-top: 10px; }
 
     /* Grids */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 28px;
-      align-items: center;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-    }
-
-    .grid-4 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: 1fr; gap: 14px; }
 
     @media (min-width: 860px) {
-      .grid-2 { grid-template-columns: 1.05fr 0.95fr; gap: 40px; }
-      .grid-2.balanced { grid-template-columns: 1fr 1fr; }
-      .grid-2.wide-right { grid-template-columns: 0.85fr 1.15fr; }
+      .grid-2 { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .grid-2.hero-split { grid-template-columns: 0.85fr 1.15fr; gap: 34px; }
+      .grid-2.visual-heavy { grid-template-columns: 1.3fr 0.7fr; gap: 28px; }
+      .grid-2.right-heavy { grid-template-columns: 0.72fr 1.28fr; gap: 28px; }
       .grid-3 { grid-template-columns: repeat(3, 1fr); }
       .grid-4 { grid-template-columns: repeat(4, 1fr); }
     }
-
-    @media (min-width: 600px) and (max-width: 859px) {
+    @media (min-width: 580px) and (max-width: 859px) {
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
     }
 
-    /* Cards & Media */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
-    }
-
-    .card.flat {
-      box-shadow: none;
-    }
-
-    .card.cobalt-accent {
-      border-top: 3px solid var(--cobalt);
-    }
-
-    .card.emerald-accent {
-      border-top: 3px solid var(--emerald);
-    }
-
-    .card.amber-accent {
-      border-top: 3px solid var(--amber);
-    }
-
+    /* Visual Frames */
     .art-frame {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 18px 45px rgba(22, 25, 28, 0.08);
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden; box-shadow: 0 18px 46px rgba(22, 25, 28, 0.08);
     }
+    .art-frame img { width: 100%; height: auto; display: block; object-fit: cover; }
 
-    .art-frame img {
-      width: 100%;
-      height: auto;
-      display: block;
-      object-fit: cover;
+    .step-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
     }
+    .step-card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+    .step-card-body { padding: 14px 16px; }
+    .step-num { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--cobalt); letter-spacing: 0.06em; }
+    .step-card-body h3 { margin: 4px 0 3px; font-size: 1rem; }
+    .step-card-body p { font-size: 0.82rem; color: var(--muted); }
 
-    .art-caption {
-      padding: 10px 16px;
-      font-size: 0.78rem;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--card);
+    /* Compact Cards & Pills */
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px 20px; box-shadow: var(--shadow);
     }
+    .card.flat { box-shadow: none; }
+    .card.cobalt-top { border-top: 3px solid var(--cobalt); }
+    .card.emerald-top { border-top: 3px solid var(--emerald); }
+    .card.amber-top { border-top: 3px solid var(--amber); }
 
-    /* Stat Pills */
-    .kpi-strip {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-top: 28px;
-    }
-
-    @media (min-width: 640px) {
-      .kpi-strip { grid-template-columns: repeat(4, 1fr); }
-    }
-
+    .kpi-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 22px; }
+    @media (min-width: 640px) { .kpi-strip.cols-4 { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 640px) { .kpi-strip.cols-3 { grid-template-columns: repeat(3, 1fr); } }
     .kpi-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 13px; padding: 13px 15px;
     }
-
-    .kpi-val {
-      font-family: var(--font-display);
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.15;
-    }
-
+    .kpi-val { font-family: var(--font-display); font-size: 1.55rem; font-weight: 700; line-height: 1.1; }
     .kpi-val.cobalt { color: var(--cobalt); }
     .kpi-val.emerald { color: var(--emerald); }
     .kpi-val.amber { color: var(--amber); }
+    .kpi-label { font-size: 0.76rem; color: var(--muted); margin-top: 3px; font-weight: 500; }
 
-    .kpi-label {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    /* Badges */
     .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: var(--font-mono);
-      font-size: 0.73rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--bg-soft);
-      color: var(--ink);
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; background: var(--bg-soft); color: var(--ink);
     }
-
     .pill.cobalt { background: var(--cobalt-soft); color: var(--cobalt); }
     .pill.emerald { background: var(--emerald-soft); color: var(--emerald); }
     .pill.amber { background: var(--amber-soft); color: var(--amber); }
 
-    /* Quote / Callout */
-    .thesis-banner {
-      background: var(--ink);
-      color: #f6f4ef;
-      border-radius: 18px;
-      padding: 24px 28px;
-      margin: 22px 0;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .thesis-banner blockquote {
-      font-family: var(--font-display);
-      font-size: clamp(1.25rem, 2.2vw, 1.7rem);
-      line-height: 1.25;
-      font-weight: 500;
-    }
-
-    .thesis-banner small {
-      color: rgba(246, 244, 239, 0.72);
-      font-size: 0.88rem;
-    }
-
-    /* Slide 3 Multi-screen Hub */
-    .hub-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      margin-top: 24px;
-    }
-
-    @media (min-width: 860px) {
-      .hub-grid {
-        grid-template-columns: 1.1fr 1.9fr;
-        gap: 24px;
-        align-items: stretch;
-      }
-    }
-
-    .seed-hero-card {
-      background: linear-gradient(155deg, #16191c 0%, #1e293b 100%);
-      color: #fff;
-      border-radius: 18px;
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .seed-hero-card h3 { color: #fff; font-family: var(--font-display); font-size: 1.5rem; }
-    .seed-hero-card p { color: rgba(255,255,255,0.78); font-size: 0.92rem; }
-
     .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--cobalt);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 16px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      transition: all 0.18s ease;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--cobalt); color: #fff; border: none; border-radius: 10px;
+      padding: 10px 16px; font-size: 0.84rem; font-weight: 600; text-decoration: none;
+      cursor: pointer; transition: all 0.16s ease;
     }
+    .btn-primary:hover { background: #1e40af; transform: translateY(-1px); }
 
-    .btn-primary:hover {
-      background: #1e40af;
-      transform: translateY(-1px);
-    }
-
-    .channel-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    @media (min-width: 600px) {
-      .channel-grid { grid-template-columns: 1fr 1fr; }
-    }
-
-    /* Slide 7 Interactive Portal Mockup */
+    /* Interactive Portal Mockup (Slide 07) */
     .portal-shell {
-      background: var(--card);
-      border: 1px solid var(--border-strong);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(22, 25, 28, 0.1);
+      background: var(--card); border: 1px solid var(--border-strong); border-radius: 18px;
+      overflow: hidden; box-shadow: 0 20px 50px rgba(22,25,28,0.1);
     }
-
     .portal-bar {
-      background: #16191c;
-      color: #fff;
-      padding: 12px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.82rem;
+      background: #16191c; color: #fff; padding: 11px 18px;
+      display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem;
     }
-
-    .portal-body {
-      padding: 18px;
-      background: #faf9f6;
-    }
-
-    .portal-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
+    .portal-body { padding: 16px; background: #faf9f6; }
+    .portal-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .btn-urgent {
-      background: #b45309;
-      color: #fff;
-      border: none;
-      border-radius: 9px;
-      padding: 8px 14px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      background: #b45309; color: #fff; border: none; border-radius: 9px;
+      padding: 7px 13px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
     }
-
-    .btn-urgent:hover { background: #92400e; transform: translateY(-1px); }
-
-    .topic-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
+    .btn-urgent:hover { background: #92400e; }
+    .topic-list { display: flex; flex-direction: column; gap: 7px; }
     .topic-row {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      transition: all 0.2s ease;
+      background: #fff; border: 1px solid var(--border); border-radius: 11px;
+      padding: 10px 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-
-    .topic-row.urgent {
-      border-color: rgba(180, 83, 9, 0.45);
-      background: #fffbeb;
-    }
-
-    .topic-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .topic-rank {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--muted);
-      width: 24px;
-      flex-shrink: 0;
-    }
-
-    .topic-title {
-      font-weight: 600;
-      font-size: 0.88rem;
-      color: var(--ink);
-    }
-
-    .topic-meta {
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-
-    .topic-btns {
-      display: flex;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-
+    .topic-row.urgent { border-color: rgba(180,83,9,0.45); background: #fffbeb; }
+    .topic-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topic-rank { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; color: var(--muted); width: 22px; }
+    .topic-title { font-weight: 600; font-size: 0.86rem; }
+    .topic-meta { font-size: 0.72rem; color: var(--muted); }
+    .topic-btns { display: flex; gap: 4px; flex-shrink: 0; }
     .icon-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink);
-      cursor: pointer;
-      font-size: 0.8rem;
-      display: grid;
-      place-items: center;
+      width: 27px; height: 27px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--ink); cursor: pointer; font-size: 0.78rem; display: grid; place-items: center;
     }
-
     .icon-btn:hover { background: var(--ink); color: #fff; }
 
-    /* Slide 8 Bar Comparison */
-    .bar-row {
-      margin-bottom: 14px;
-    }
-
-    .bar-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      margin-bottom: 5px;
-      font-weight: 500;
-    }
-
-    .bar-track {
-      height: 12px;
-      background: var(--bg-soft);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      border-radius: 999px;
-    }
-
-    /* Slide 9 Interactive CPM Calculator */
+    /* Interactive CPM Calculator (Slide 09) */
     .calc-box {
-      background: var(--card);
-      border: 1px solid var(--border-strong);
-      border-radius: 18px;
-      padding: 24px;
-      box-shadow: var(--shadow);
+      background: var(--card); border: 1px solid var(--border-strong); border-radius: 18px;
+      padding: 22px; box-shadow: var(--shadow);
     }
-
-    .preset-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 14px 0 18px;
-    }
-
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 14px; }
     .preset-btn {
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      border: 1px solid var(--border-strong); background: var(--bg); color: var(--ink);
+      font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700;
+      padding: 7px 13px; border-radius: 9px; cursor: pointer; transition: all 0.14s ease;
     }
+    .preset-btn.active, .preset-btn:hover { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
+    input[type="range"].cpm-slider { width: 100%; accent-color: var(--cobalt); cursor: pointer; margin: 6px 0 16px; }
+    .calc-results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 600px) { .calc-results { grid-template-columns: 1fr; } }
+    .calc-stat { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 13px; }
+    .calc-stat.highlight { background: var(--emerald-soft); border-color: rgba(4,120,87,0.28); }
+    .calc-num { font-family: var(--font-display); font-size: 1.55rem; font-weight: 700; line-height: 1.1; }
 
-    .preset-btn.active, .preset-btn:hover {
-      background: var(--cobalt);
-      color: #fff;
-      border-color: var(--cobalt);
+    /* Math banner */
+    .math-strip {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;
     }
-
-    input[type="range"].cpm-slider {
-      width: 100%;
-      accent-color: var(--cobalt);
-      cursor: pointer;
-      margin: 6px 0 18px;
+    .math-box {
+      border-radius: 14px; padding: 14px 16px; border: 1px solid var(--border); background: var(--card);
     }
+    .math-box.win { background: var(--emerald-soft); border-color: rgba(4,120,87,0.25); }
 
-    .calc-results {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    @media (min-width: 640px) {
-      .calc-results { grid-template-columns: repeat(3, 1fr); }
-    }
-
-    .calc-stat {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-    }
-
-    .calc-stat.highlight {
-      background: var(--emerald-soft);
-      border-color: rgba(4, 120, 87, 0.25);
-    }
-
-    .calc-num {
-      font-family: var(--font-display);
-      font-size: 1.65rem;
-      font-weight: 700;
-      line-height: 1.1;
-    }
-
-    .step-badge {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: var(--cobalt-soft);
-      color: var(--cobalt);
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 0.85rem;
-      display: grid;
-      place-items: center;
-      margin-bottom: 12px;
-    }
-
-    .muted { color: var(--muted); font-size: 0.9rem; }
     .mt-16 { margin-top: 16px; }
-    .mt-24 { margin-top: 24px; }
-    .mt-32 { margin-top: 32px; }
+    .mt-20 { margin-top: 20px; }
 
-    /* Print / PDF */
     @media print {
       .topbar, .progress-track, .nav-arrows, .index-overlay { display: none !important; }
       main { padding-top: 0; }
-      section.slide {
-        min-height: auto;
-        page-break-after: always;
-        break-after: page;
-        padding: 28px 12px;
-        border-bottom: none;
-      }
+      section.slide { min-height: auto; page-break-after: always; break-after: page; padding: 24px 10px; border-bottom: none; }
       body { background: #fff; }
-      .card, .art-frame, .portal-shell, .calc-box { box-shadow: none; }
+      .card, .art-frame, .step-card, .portal-shell, .calc-box { box-shadow: none; }
     }
   </style>
 </head>
@@ -802,28 +270,27 @@
     <div class="brand">
       <span class="brand-dot"></span>
       <span>Cosa Pública</span>
-      <span class="brand-sub">· El contenido es la plataforma de campaña</span>
     </div>
     <div class="topbar-controls">
       <span class="counter" id="slideCounter">01 / 10</span>
-      <button class="btn-ghost" id="btnIndex" title="Abrir índice">Índice</button>
-      <button class="btn-ghost" id="btnFullscreen" title="Pantalla completa">Pantalla completa</button>
-      <button class="btn-ghost" onclick="window.print()" title="Exportar PDF">PDF</button>
+      <button class="btn-ghost" id="btnIndex">Índice</button>
+      <button class="btn-ghost" id="btnFullscreen">Pantalla completa</button>
+      <button class="btn-ghost" onclick="window.print()">PDF</button>
     </div>
   </header>
   <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
 
-  <!-- Floating Nav Arrows -->
+  <!-- Floating Arrows -->
   <div class="nav-arrows">
-    <button class="nav-arrow" id="prevBtn" aria-label="Slide anterior">←</button>
-    <button class="nav-arrow" id="nextBtn" aria-label="Slide siguiente">→</button>
+    <button class="nav-arrow" id="prevBtn" aria-label="Anterior">←</button>
+    <button class="nav-arrow" id="nextBtn" aria-label="Siguiente">→</button>
   </div>
 
   <!-- Index Modal -->
   <div class="index-overlay" id="indexOverlay">
     <div class="index-modal">
-      <div class="index-header">
-        <h3 style="font-family: var(--font-display); font-size: 1.4rem; margin: 0;">Índice de la presentación</h3>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="font-family:var(--font-display); font-size:1.35rem;">Índice</h3>
         <button class="btn-ghost" id="closeIndex">Cerrar ✕</button>
       </div>
       <div class="index-list" id="indexList"></div>
@@ -832,204 +299,168 @@
 
   <main id="deck">
 
-    <!-- SLIDE 01: PORTADA -->
-    <section class="slide" data-title="Portada — El contenido es la plataforma de campaña">
+    <!-- SLIDE 01: PORTADA (CERO DINERO, PURO IMPACTO VISUAL) -->
+    <section class="slide" data-title="El contenido es la plataforma de campaña">
       <div class="container">
-        <div class="grid-2 wide-right">
+        <div class="grid-2 hero-split">
           <div>
-            <div class="eyebrow">01 · Propuesta Ejecutiva · Cosa Pública</div>
+            <span class="eyebrow">01 · Cosa Pública</span>
             <h1>El contenido es la plataforma de campaña.</h1>
-            <p class="lead">
-              Transformamos las ideas de gestión de un dirigente en <strong>activos visuales, interactivos y compartibles</strong> —al nivel de <em>Oxígeno, Buenos Aires!</em>— y los multiplicamos con Inteligencia Artificial y una red de distribución a escala en YouTube, Instagram, TikTok, X, TV y prensa.
+            <p class="subtitle">
+              Activos visuales interactivos + Inteligencia Artificial + distribución a escala en redes, TV y prensa.
             </p>
             <div class="kpi-strip">
               <div class="kpi-box">
                 <div class="kpi-val cobalt">50 ideas</div>
-                <div class="kpi-label">Convertidas en activos visuales</div>
+                <div class="kpi-label">Plataforma viva de campaña</div>
               </div>
               <div class="kpi-box">
                 <div class="kpi-val">2–3 / sem</div>
                 <div class="kpi-label">Videos semilla continuos</div>
               </div>
               <div class="kpi-box">
-                <div class="kpi-val emerald">USD $2,50</div>
-                <div class="kpi-label">CPM por cada 1.000 vistas</div>
+                <div class="kpi-val emerald">4 pantallas</div>
+                <div class="kpi-label">Redes · TV · Prensa · Vivo</div>
               </div>
               <div class="kpi-box">
-                <div class="kpi-val amber">100%</div>
-                <div class="kpi-label">Auditable en portal propio</div>
+                <div class="kpi-val amber">En vivo</div>
+                <div class="kpi-label">Portal privado del político</div>
               </div>
             </div>
           </div>
           <div class="art-frame">
-            <img src="assets/img/slide1-hero.jpg" alt="Buenos Aires irradiando señales desde el centro hacia toda la ciudad" />
-            <div class="art-caption">
-              <span>Ingeniería visual + distribución con IA</span>
-              <span class="pill cobalt">Plataforma Multi-Pantalla</span>
-            </div>
+            <img src="assets/img/slide1-hero.jpg" alt="Buenos Aires irradiando señales desde el Obelisco" />
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 02: EL DIAGNÓSTICO -->
-    <section class="slide" data-title="El diagnóstico — El viejo marketing político se agotó">
+    <!-- SLIDE 02: EL DIAGNÓSTICO (VISUAL FIRST) -->
+    <section class="slide" data-title="El diagnóstico — De la pauta fría a la conversación viva">
       <div class="container">
-        <div class="eyebrow amber">02 · El Diagnóstico</div>
-        <h2>La comunicación política tradicional se agotó.</h2>
-        <p class="lead">
-          Hoy se invierten presupuestos enormes en formatos que el ciudadano ya aprendió a ignorar, mientras la conversación real ocurre en el celular, el video corto y el debate entre pares.
-        </p>
+        <div class="slide-head">
+          <div>
+            <span class="eyebrow amber">02 · El Diagnóstico</span>
+            <h2>El cartel estático murió. La campaña vive en pantalla.</h2>
+          </div>
+          <span class="pill amber">Pauta fría vs. Conversación distribuida</span>
+        </div>
 
-        <div class="grid-2 mt-24">
+        <div class="art-frame">
+          <img src="assets/img/slide2-contrast.jpg" alt="Contraste entre cartel tradicional vacío y ecosistema vivo de pantallas" />
+        </div>
+
+        <div class="grid-3 mt-16">
+          <div class="card flat amber-top">
+            <h3>PDFs que nadie lee</h3>
+            <p style="font-size:0.84rem; color:var(--muted); margin-top:4px;">Propuestas encerradas en documentos sin vida en redes.</p>
+          </div>
+          <div class="card flat">
+            <h3>Scroll automático</h3>
+            <p style="font-size:0.84rem; color:var(--muted); margin-top:4px;">El spot institucional frío pierde atención en 2 segundos.</p>
+          </div>
+          <div class="card flat">
+            <h3>Burbuja propia</h3>
+            <p style="font-size:0.84rem; color:var(--muted); margin-top:4px;">Hablar solo desde la cuenta oficial frena el algoritmo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 03: LA TESIS MULTI-PANTALLA (IMAGEN PROTAGONISTA) -->
+    <section class="slide" data-title="La tesis — Una idea visual, cuatro pantallas">
+      <div class="container">
+        <div class="slide-head">
+          <div>
+            <span class="eyebrow">03 · La Tesis</span>
+            <h2>Una idea visual. Todas las pantallas.</h2>
+          </div>
+          <a class="btn-primary" href="https://superplantechnologies.github.io/oxigeno-buenos-aires/presentacion.html" target="_blank" rel="noopener">
+            Ver caso real: Oxígeno, Buenos Aires! ↗
+          </a>
+        </div>
+
+        <div class="grid-2 visual-heavy">
           <div class="art-frame">
-            <img src="assets/img/slide2-contrast.jpg" alt="Contraste entre cartel político tradicional vacío y ecosistema vivo de pantallas" />
-            <div class="art-caption">
-              <span>Izquierda: pauta estática · Derecha: conversación distribuida</span>
-            </div>
-          </div>
-          <div style="display: flex; flex-direction: column; gap: 14px;">
-            <div class="card flat amber-accent">
-              <h3>1. Plataformas de campaña que nadie lee</h3>
-              <p class="muted">PDFs de 80 páginas archivados en una web que no generan ni una sola conversación en YouTube, Instagram o TikTok.</p>
-            </div>
-            <div class="card flat">
-              <h3>2. Pauta fría cada vez más cara y menos creíble</h3>
-              <p class="muted">El spot institucional tradicional recibe el scroll automático: alto costo por impacto y cero apropiación orgánica.</p>
-            </div>
-            <div class="card flat">
-              <h3>3. Atrapados en la propia burbuja</h3>
-              <p class="muted">Publicar solo desde la cuenta del dirigente habla únicamente a quienes ya lo siguen. Sin terceros debatiendo la idea, el algoritmo frena el alcance.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 03: LA TESIS -->
-    <section class="slide" data-title="La tesis — El contenido es la plataforma de campaña">
-      <div class="container">
-        <div class="eyebrow">03 · La Tesis Central</div>
-        <h2>De un PDF muerto a una plataforma viva y multi-pantalla.</h2>
-
-        <div class="thesis-banner">
-          <blockquote>«Cada idea del político se construye como un activo visual e interactivo —como un mapa, un antes/después o un simulador— que vive en las redes donde está la gente y funciona como apoyo visual listo para TV, blogs y presentaciones.»</blockquote>
-          <small>No es hacer ruido vacío: es construir propuestas memorables y multiplicarlas con ingeniería de distribución.</small>
-        </div>
-
-        <div class="hub-grid">
-          <div class="seed-hero-card">
-            <div>
-              <span class="pill" style="background: rgba(255,255,255,0.14); color: #fff; margin-bottom: 12px;">Caso Insignia · Idea #01</span>
-              <h3>Oxígeno, Buenos Aires!</h3>
-              <p style="margin-top: 8px;">
-                Del Microcentro al Biocentro: catastro real, comparativas antes/después interactivas, ecuación financiera y simulador 3D. Ese es el estándar visual de cada idea de campaña.
-              </p>
-            </div>
-            <div>
-              <a class="btn-primary" href="https://superplantechnologies.github.io/oxigeno-buenos-aires/presentacion.html" target="_blank" rel="noopener">
-                Ver caso real: Oxígeno, Buenos Aires! ↗
-              </a>
-            </div>
+            <img src="assets/img/slide3-multiscreen.jpg" alt="Mapa interactivo de Buenos Aires proyectado a celulares, estudio de TV, blogs y auditorio" />
           </div>
 
-          <div class="channel-grid">
-            <div class="card cobalt-accent">
-              <span class="pill cobalt" style="margin-bottom: 10px;">Redes Nativas</span>
-              <h3>YouTube · Instagram · TikTok · X</h3>
-              <p class="muted">Piezas verticales rápidas, ganchos probados y recorridos visuales pensados para retener atención en el feed.</p>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="card cobalt-top">
+              <span class="pill cobalt">YouTube · IG · TikTok · X</span>
+              <h3 style="margin-top:8px;">Video corto nativo</h3>
+              <p style="font-size:0.82rem; color:var(--muted); margin-top:3px;">Hooks probados y recorridos visuales hechos para el feed.</p>
             </div>
-            <div class="card amber-accent">
-              <span class="pill amber" style="margin-bottom: 10px;">Debate en Red</span>
-              <h3>Red de Amplificadores</h3>
-              <p class="muted">Comentaristas y micro-creadores reaccionan sobre el mismo video semilla —a favor, con crítica o con humor— multiplicando el debate.</p>
-            </div>
-            <div class="card emerald-accent">
-              <span class="pill emerald" style="margin-bottom: 10px;">TV &amp; Streaming</span>
-              <h3>Apoyo visual en vivo</h3>
-              <p class="muted">Mapas interactivos, placas limpias y antes/después listos para mostrar en pantalla en entrevistas de TV y canales de streaming.</p>
+            <div class="card emerald-top">
+              <span class="pill emerald">TV &amp; Streaming</span>
+              <h3 style="margin-top:8px;">Apoyo visual en vivo</h3>
+              <p style="font-size:0.82rem; color:var(--muted); margin-top:3px;">Mapas y antes/después listos para mostrar en entrevistas.</p>
             </div>
             <div class="card">
-              <span class="pill" style="margin-bottom: 10px;">Prensa &amp; Territorio</span>
-              <h3>Blogs, Prensa y Presentaciones</h3>
-              <p class="muted">Links interactivos compartibles por WhatsApp y embebibles en notas periodísticas o reuniones con vecinos y referentes.</p>
+              <span class="pill">Blogs · Prensa · Reuniones</span>
+              <h3 style="margin-top:8px;">Link interactivo compartible</h3>
+              <p style="font-size:0.82rem; color:var(--muted); margin-top:3px;">Se abre en el celular y se embebe en notas y presentaciones.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 04: LA CIENCIA DEL MÉTODO -->
-    <section class="slide" data-title="El método — Viralidad es oferta y demanda">
+    <!-- SLIDE 04: RADAR DE OUTLIERS IA + CURVA (PURO GRÁFICO) -->
+    <section class="slide" data-title="Radar IA — Detectar formatos Outlier antes de que venzan">
       <div class="container">
-        <div class="eyebrow">04 · La Ciencia del Método</div>
-        <h2>Viralidad es oferta y demanda, no suerte.</h2>
-        <p class="lead">
-          Aplicamos a la política el mismo sistema con el que equipos modernos de crecimiento lograron <strong>+350 millones de vistas orgánicas</strong> y CPMs cercanos a USD $1: detectar formatos <em>Outlier</em> con IA y ejecutar antes de que se saturen.
-        </p>
+        <div class="slide-head">
+          <div>
+            <span class="eyebrow">04 · Inteligencia de Formatos</span>
+            <h2>Viralidad es oferta y demanda, no suerte.</h2>
+          </div>
+          <span class="pill emerald">Playbook probado · +350M vistas orgánicas</span>
+        </div>
 
-        <div class="grid-2 mt-24">
+        <div class="grid-2">
+          <div class="art-frame">
+            <img src="assets/img/slide4-radar.jpg" alt="Radar IA escaneando grilla de videos y elevando tres outliers ganadores" />
+          </div>
+
           <div class="card">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px;">
-              <h3 style="margin:0;">Ciclo de vida de un formato viral</h3>
-              <span class="pill emerald">Ventana de Arbitraje</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <h3>Ventana de arbitraje de un formato</h3>
+              <span class="pill cobalt">Outlier ≥ 3× mediana</span>
             </div>
-            <!-- Clean Editorial SVG Curve -->
-            <svg viewBox="0 0 520 230" width="100%" height="auto" aria-label="Curva de vida de un formato viral">
+            <svg viewBox="0 0 520 220" width="100%" height="auto" aria-label="Curva de vida de un formato">
               <defs>
-                <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#1d4ed8" stop-opacity="0.22" />
+                <linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1d4ed8" stop-opacity="0.24" />
                   <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.01" />
                 </linearGradient>
               </defs>
-              <!-- Grid lines -->
-              <line x1="40" y1="190" x2="495" y2="190" stroke="#cbd5e1" stroke-width="1.2" />
-              <line x1="40" y1="135" x2="495" y2="135" stroke="#e2e8f0" stroke-dasharray="4 4" />
-              <line x1="40" y1="80" x2="495" y2="80" stroke="#e2e8f0" stroke-dasharray="4 4" />
-              <!-- Arbitrage zone highlight -->
-              <rect x="75" y="25" width="145" height="165" rx="8" fill="#047857" fill-opacity="0.08" />
-              <text x="147" y="44" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace" font-weight="600" fill="#047857">VENTANA ABIERTA</text>
-              <text x="147" y="58" text-anchor="middle" font-size="10" font-family="Inter, sans-serif" fill="#047857">Alta demanda · Baja oferta</text>
-              <!-- Curve fill -->
-              <path d="M 45 182 C 100 172, 130 75, 200 58 C 265 42, 310 110, 385 155 C 430 176, 465 182, 490 185 L 490 190 L 45 190 Z" fill="url(#areaGrad)" />
-              <!-- Curve stroke -->
-              <path d="M 45 182 C 100 172, 130 75, 200 58 C 265 42, 310 110, 385 155 C 430 176, 465 182, 490 185" fill="none" stroke="#1d4ed8" stroke-width="3.2" stroke-linecap="round" />
-              <!-- Points -->
-              <circle cx="145" cy="96" r="6" fill="#047857" stroke="#fff" stroke-width="2" />
-              <circle cx="215" cy="57" r="6" fill="#1d4ed8" stroke="#fff" stroke-width="2" />
-              <circle cx="385" cy="155" r="6" fill="#b45309" stroke="#fff" stroke-width="2" />
-              <!-- Labels -->
-              <text x="225" y="45" font-size="11" font-family="Inter, sans-serif" font-weight="600" fill="#16191c">Pico de atención</text>
-              <text x="385" y="142" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" font-weight="600" fill="#b45309">Saturación (todos copian)</text>
-              <text x="45" y="212" font-size="10" font-family="JetBrains Mono, monospace" fill="#5c636a">SEMANA 1 · RADAR IA</text>
-              <text x="490" y="212" text-anchor="end" font-size="10" font-family="JetBrains Mono, monospace" fill="#5c636a">EL FORMATO VENCE</text>
+              <line x1="36" y1="185" x2="495" y2="185" stroke="#cbd5e1" stroke-width="1.2" />
+              <rect x="68" y="22" width="145" height="163" rx="8" fill="#047857" fill-opacity="0.09" />
+              <text x="140" y="42" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700" fill="#047857">VENTANA ABIERTA</text>
+              <text x="140" y="56" text-anchor="middle" font-size="10" font-family="Inter, sans-serif" fill="#047857">Alta demanda · Baja oferta</text>
+              <path d="M 40 178 C 95 168, 128 72, 200 54 C 265 38, 315 108, 388 152 C 435 174, 468 180, 492 182 L 492 185 L 40 185 Z" fill="url(#gArea)" />
+              <path d="M 40 178 C 95 168, 128 72, 200 54 C 265 38, 315 108, 388 152 C 435 174, 468 180, 492 182" fill="none" stroke="#1d4ed8" stroke-width="3.4" stroke-linecap="round" />
+              <circle cx="142" cy="94" r="6" fill="#047857" stroke="#fff" stroke-width="2" />
+              <circle cx="212" cy="53" r="6" fill="#1d4ed8" stroke="#fff" stroke-width="2" />
+              <circle cx="388" cy="152" r="6" fill="#b45309" stroke="#fff" stroke-width="2" />
+              <text x="224" y="42" font-size="11" font-family="Inter, sans-serif" font-weight="700" fill="#16191c">Pico viral</text>
+              <text x="388" y="138" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" font-weight="700" fill="#b45309">Saturación</text>
+              <text x="40" y="206" font-size="10" font-family="JetBrains Mono, monospace" fill="#5c636a">RADAR IA SEMANAL</text>
+              <text x="492" y="206" text-anchor="end" font-size="10" font-family="JetBrains Mono, monospace" fill="#5c636a">EL FORMATO VENCE</text>
             </svg>
-            <p class="muted" style="margin-top: 8px; font-size: 0.84rem;">
-              Nuestro <strong>Radar de Outliers con IA</strong> monitorea decenas de cuentas chicas cada semana (política, humor, finanzas, tecnología) para detectar qué formato explotó antes de que la competencia lo note.
-            </p>
-          </div>
-
-          <div style="display:flex; flex-direction:column; gap:14px;">
-            <div class="card cobalt-accent">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <h3>¿Qué es un Outlier?</h3>
-                <span class="pill cobalt">Score ≥ 3×</span>
+            <div class="kpi-strip cols-3" style="margin-top:12px;">
+              <div class="kpi-box" style="padding:10px 12px;">
+                <div class="kpi-val cobalt" style="font-size:1.2rem;">Radar IA</div>
+                <div class="kpi-label">Escanea nichos 24/7</div>
               </div>
-              <p class="muted" style="margin-top:6px;">
-                Un video que logra <strong>3× a 20× más vistas que la mediana</strong> de una cuenta chica. Prueba que el mérito fue del <em>formato y el gancho</em>, no de la fama previa.
-              </p>
-            </div>
-            <div class="card">
-              <h3>Importar formatos de otros nichos</h3>
-              <p class="muted">
-                Un formato que funciona en tecnología, arquitectura o entretenimiento se adapta a propuestas de ciudad antes de que exista en política argentina.
-              </p>
-            </div>
-            <div class="card emerald-accent">
-              <h3>Alcance vs. Profundidad (regla estricta)</h3>
-              <p class="muted">
-                Antes de producir cada pieza se define su objetivo: <strong>Alcance</strong> (conversación masiva) o <strong>Profundidad</strong> (explicar una propuesta y convencer). Nunca se mezclan métricas.
-              </p>
+              <div class="kpi-box" style="padding:10px 12px;">
+                <div class="kpi-val emerald" style="font-size:1.2rem;">Alcance</div>
+                <div class="kpi-label">Conversación masiva</div>
+              </div>
+              <div class="kpi-box" style="padding:10px 12px;">
+                <div class="kpi-val amber" style="font-size:1.2rem;">Profundidad</div>
+                <div class="kpi-label">Propuesta y convicción</div>
+              </div>
             </div>
           </div>
         </div>
@@ -1039,121 +470,131 @@
     <!-- SLIDE 05: ESCALA + DEBATE + EFECTO HALO -->
     <section class="slide" data-title="El motor — Escala, debate y Efecto Halo Orgánico">
       <div class="container">
-        <div class="eyebrow emerald">05 · El Motor de Multiplicación</div>
-        <h2>Escala + Debate = Efecto Halo Orgánico.</h2>
-        <p class="lead">
-          Una sola cuenta brillante con 90% de acierto genera <strong>0,9 impactos</strong>. Cincuenta voces amplificadoras con 10% de acierto generan <strong>5+ impactos simultáneos</strong> —y encienden el efecto cadena gratuito.
-        </p>
+        <div class="slide-head">
+          <div>
+            <span class="eyebrow emerald">05 · El Motor de Multiplicación</span>
+            <h2>Escala + Debate = Efecto Halo Orgánico.</h2>
+          </div>
+          <span class="pill amber">A favor · Crítica · Ironía = Algoritmo encendido</span>
+        </div>
 
-        <div class="grid-2 mt-24">
+        <div class="grid-2 visual-heavy">
           <div class="art-frame">
             <img src="assets/img/slide5-halo.jpg" alt="Diagrama isométrico del Efecto Halo Orgánico en tres anillos" />
-            <div class="art-caption">
-              <span>Núcleo oficial → Red de amplificadores → Efecto Halo Orgánico</span>
-            </div>
           </div>
 
-          <div style="display:flex; flex-direction:column; gap:14px;">
-            <div class="card cobalt-accent">
-              <span class="pill cobalt" style="margin-bottom:8px;">Anillo 1 · Cuenta Oficial</span>
-              <h3>El Video Semilla + Activo Visual</h3>
-              <p class="muted">El político instala la idea en sus cuentas propias (IG, TikTok, YouTube, X) con un argumento claro y apoyo visual de alto impacto.</p>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="math-strip">
+              <div class="math-box">
+                <div style="font-family:var(--font-mono); font-size:0.7rem; color:var(--muted);">1 CUENTA × 90%</div>
+                <div style="font-family:var(--font-display); font-size:1.6rem; font-weight:700; margin-top:2px;">0,9 hits</div>
+              </div>
+              <div class="math-box win">
+                <div style="font-family:var(--font-mono); font-size:0.7rem; color:var(--emerald); font-weight:700;">50 VOCES × 10%</div>
+                <div style="font-family:var(--font-display); font-size:1.6rem; font-weight:700; color:var(--emerald); margin-top:2px;">5+ hits</div>
+              </div>
             </div>
-            <div class="card amber-accent">
-              <span class="pill amber" style="margin-bottom:8px;">Anillo 2 · Red de Amplificadores</span>
-              <h3>Reacciones a favor, críticas e ironía</h3>
-              <p class="muted">Comentaristas y micro-influencers comentan el video desde distintos ángulos. En los algoritmos modernos, <strong>el debate es combustible</strong>: no hace falta que todos aplaudan, hace falta que todos hablen del tema.</p>
+
+            <div class="card flat cobalt-top" style="padding:14px 16px;">
+              <h3>1 · Cuenta Oficial</h3>
+              <p style="font-size:0.82rem; color:var(--muted);">Video semilla + activo visual interactivo.</p>
             </div>
-            <div class="card emerald-accent">
-              <span class="pill emerald" style="margin-bottom:8px;">Anillo 3 · Gratis (Sin pauta)</span>
-              <h3>Efecto Halo Orgánico</h3>
-              <p class="muted">Cuando el tema ya circula en decenas de perfiles, creadores independientes, periodistas y programas de streaming lo levantan <strong>gratis</strong> para subirse a la conversación.</p>
+            <div class="card flat amber-top" style="padding:14px 16px;">
+              <h3>2 · Red de Amplificadores</h3>
+              <p style="font-size:0.82rem; color:var(--muted);">Comentaristas debatiendo desde todos los ángulos.</p>
+            </div>
+            <div class="card flat emerald-top" style="padding:14px 16px;">
+              <h3>3 · Efecto Halo Orgánico</h3>
+              <p style="font-size:0.82rem; color:var(--muted);">Medios y creadores no pagos subiéndose gratis.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 06: LA FÁBRICA SEMANAL -->
-    <section class="slide" data-title="Ritmo semanal — La fábrica de 2–3 videos por semana">
+    <!-- SLIDE 06: LA FÁBRICA SEMANAL (4 ILUSTRACIONES EDITORIALES) -->
+    <section class="slide" data-title="La fábrica semanal — 4 pasos visuales">
       <div class="container">
-        <div class="eyebrow">06 · Operación Semanal</div>
-        <h2>Ritmo industrial: 2 a 3 ideas por semana, sin quitarte horas.</h2>
-        <p class="lead">
-          Un proceso claro y repetible donde el político aporta su visión y conocimiento de gestión, y Cosa Pública resuelve la inteligencia, el activo visual, el video y la distribución.
-        </p>
-
-        <div class="grid-4 mt-24">
-          <div class="card">
-            <div class="step-badge">01</div>
-            <h3>Selección + Radar IA</h3>
-            <p class="muted">Tomamos el tema #1 de la lista priorizada (o una coyuntura urgente) y lo cruzamos con un formato <em>outlier</em> vigente.</p>
-          </div>
-          <div class="card">
-            <div class="step-badge">02</div>
-            <h3>Activo Visual + Semilla</h3>
-            <p class="muted">Félix produce el video semilla y el respaldo visual (mapa, placas, antes/después) listo para redes, TV y prensa.</p>
-          </div>
-          <div class="card">
-            <div class="step-badge">03</div>
-            <h3>Publicación + Oleada</h3>
-            <p class="muted">Sale en las cuentas del político y en paralelo activamos la oleada de amplificadores con ángulos definidos (respaldo, crítica, debate).</p>
-          </div>
-          <div class="card">
-            <div class="step-badge">04</div>
-            <h3>Medición Diaria</h3>
-            <p class="muted">Verificamos links, vistas reales, CPM efectivo y Efecto Halo en el dashboard para optimizar la semana siguiente.</p>
-          </div>
-        </div>
-
-        <div class="card mt-24" style="background: var(--bg-soft); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px;">
+        <div class="slide-head">
           <div>
-            <span class="pill cobalt" style="margin-bottom:6px;">Ejemplo Concreto · Semana 1</span>
-            <h3 style="margin-bottom:2px;">Video Semilla #1: «Oxígeno, Buenos Aires! — Del Microcentro al Biocentro»</h3>
-            <p class="muted">Mapa interactivo + 1 video semilla de 60s + 15 reacciones en red (arquitectura, economía, debate porteño) + kit de pantallas listo para entrevistas en TV.</p>
+            <span class="eyebrow">06 · La Fábrica Semanal</span>
+            <h2>Cómo funciona cada semana, en 4 pasos.</h2>
           </div>
-          <a class="btn-primary" href="https://superplantechnologies.github.io/oxigeno-buenos-aires/presentacion.html" target="_blank" rel="noopener">Abrir demo visual ↗</a>
+          <span class="pill cobalt">2 a 3 ideas activas por semana</span>
+        </div>
+
+        <div class="grid-4">
+          <div class="step-card">
+            <img src="assets/img/slide6-step1.jpg" alt="Paso 1: Selección y Radar IA" />
+            <div class="step-card-body">
+              <div class="step-num">01 · SELECCIÓN + RADAR</div>
+              <h3>Tema #1 + Formato</h3>
+              <p>Cruzamos la prioridad del político con un formato <em>outlier</em> vigente.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <img src="assets/img/slide6-step2.jpg" alt="Paso 2: Activo Visual y Video Semilla" />
+            <div class="step-card-body">
+              <div class="step-num">02 · ACTIVO + SEMILLA</div>
+              <h3>Mapa + Video</h3>
+              <p>Félix produce el activo visual y el video semilla listo para redes y TV.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <img src="assets/img/slide6-step3.jpg" alt="Paso 3: Publicación y Oleada en Red" />
+            <div class="step-card-body">
+              <div class="step-num">03 · PUBLICACIÓN + OLEADA</div>
+              <h3>Disparo en Red</h3>
+              <p>Sale en cuenta oficial y se activa la oleada de reacciones y debate.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <img src="assets/img/slide6-step4.jpg" alt="Paso 4: Medición y Optimización Diaria" />
+            <div class="step-card-body">
+              <div class="step-num">04 · MEDICIÓN EN VIVO</div>
+              <h3>Links y Efecto Halo</h3>
+              <p>Auditoría diaria de vistas verificadas para potenciar la semana siguiente.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 07: PORTAL PRIVADO DEL POLÍTICO (INTERACTIVO) -->
-    <section class="slide" data-title="Tu Portal Privado — Cola de 50 ideas y botón de coyuntura">
+    <!-- SLIDE 07: PORTAL PRIVADO INTERACTIVO -->
+    <section class="slide" data-title="Tu Portal Privado — Cola de 50 ideas y coyuntura">
       <div class="container">
-        <div class="eyebrow">07 · Tu Portal Ejecutivo Privado</div>
-        <h2>Control total en 1 minuto por día.</h2>
-        <p class="lead">
-          Cada político y sus colaboradores ingresan con <strong>login propio</strong> a su espacio privado: ordenan sus 50 ideas, disparan respuestas a la coyuntura del día y auditan resultados en vivo.
-        </p>
+        <div class="slide-head">
+          <div>
+            <span class="eyebrow">07 · Portal Privado del Político</span>
+            <h2>Control total en 1 minuto por día.</h2>
+          </div>
+          <span class="pill cobalt">Login propio · Multi-colaborador · Modo Concierge</span>
+        </div>
 
-        <div class="grid-2 wide-right mt-24">
-          <div style="display:flex; flex-direction:column; gap:14px;">
-            <div class="card cobalt-accent">
-              <h3>Cola viva de las 50 ideas</h3>
-              <p class="muted">Subimos tu planilla de Excel con todas tus propuestas. Desde tu celular o computadora podés subir o bajar prioridades cuando quieras.</p>
+        <div class="grid-2 right-heavy">
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="card flat cobalt-top">
+              <h3>Cola viva de 50 ideas</h3>
+              <p style="font-size:0.82rem; color:var(--muted); margin-top:4px;">Importamos tu Excel y movés prioridades en 1 clic.</p>
             </div>
-            <div class="card amber-accent">
-              <h3>Botón «Coyuntura / Entrar en la Pelea»</h3>
-              <p class="muted">¿Explotó un tema hoy en los medios o redes? Lo cargás en 30 segundos y sube automáticamente al <strong>#1 de la fila</strong> para salir en caliente.</p>
+            <div class="card flat amber-top">
+              <h3>Botón Coyuntura</h3>
+              <p style="font-size:0.82rem; color:var(--muted); margin-top:4px;">Subís un tema caliente del día al #1 para entrar en la pelea.</p>
             </div>
-            <div class="card emerald-accent">
-              <h3>Modo Concierge + Multi-Colaborador</h3>
-              <p class="muted">Si no tenés tiempo de tocar nada, Cosa Pública carga el Excel y opera todo por vos. Además podés sumar a tu equipo de prensa y campaña.</p>
+            <div class="card flat emerald-top">
+              <h3>Modo Concierge</h3>
+              <p style="font-size:0.82rem; color:var(--muted); margin-top:4px;">Si no tenés tiempo, Cosa Pública carga y opera todo por vos.</p>
             </div>
           </div>
 
-          <!-- Interactive Mockup -->
           <div class="portal-shell">
             <div class="portal-bar">
-              <span><strong>COSA PÚBLICA</strong> · Portal Privado (Demo interactiva)</span>
-              <span class="pill" style="background: rgba(255,255,255,0.14); color:#fff;">Probá reordenar ↓</span>
+              <span><strong>COSA PÚBLICA</strong> · Portal Ejecutivo</span>
+              <span class="pill" style="background:rgba(255,255,255,0.14); color:#fff;">Demo interactiva</span>
             </div>
             <div class="portal-body">
               <div class="portal-actions">
-                <div>
-                  <div style="font-weight:700; font-size:0.95rem;">Cola de Temas Priorizados (50 ideas)</div>
-                  <div style="font-size:0.75rem; color:var(--muted);">Hacé clic en ↑ / ↓ para mover prioridades o probá sumar una coyuntura</div>
-                </div>
+                <strong style="font-size:0.9rem;">Prioridades (50 ideas)</strong>
                 <button class="btn-urgent" id="addCoyunturaBtn">🔥 + Coyuntura Urgente</button>
               </div>
               <div class="topic-list" id="topicList"></div>
@@ -1163,135 +604,131 @@
       </div>
     </section>
 
-    <!-- SLIDE 08: TRANSPARENCIA RADICAL Y DASHBOARD -->
-    <section class="slide" data-title="Transparencia radical — Cada peso auditado en tiempo real">
+    <!-- SLIDE 08: DASHBOARD DE IMPACTO VISUAL (SIN FOCO MONETARIO) -->
+    <section class="slide" data-title="Tablero en vivo — Las 3 capas de impacto">
       <div class="container">
-        <div class="eyebrow emerald">08 · Transparencia Radical</div>
-        <h2>Cada peso y cada vista, auditados en tiempo real.</h2>
-        <p class="lead">
-          Sin reportes opacos ni humo: en tu dashboard ves exactamente qué videos salieron, los links verificados, cuántas vistas trajo cada capa y cuál fue tu <strong>CPM efectivo real</strong>.
-        </p>
+        <div class="slide-head">
+          <div>
+            <span class="eyebrow emerald">08 · Tablero en Tiempo Real</span>
+            <h2>Cada impacto, medido en tres capas.</h2>
+          </div>
+          <span class="pill emerald">100% Links Verificados · Control Antifraude</span>
+        </div>
 
-        <div class="grid-2 mt-24">
+        <div class="grid-2 visual-heavy">
+          <!-- Stacked Area SVG Chart -->
           <div class="card">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-              <h3 style="margin:0;">Ejemplo de Reporte Mensual (Fondo USD $1.000)</h3>
-              <span class="pill emerald">Verificado</span>
-            </div>
-            <div class="kpi-strip" style="margin-top:0; grid-template-columns: repeat(2, 1fr);">
-              <div class="kpi-box">
-                <div class="kpi-val cobalt">400.000+</div>
-                <div class="kpi-label">Vistas garantizadas (Red + Propio)</div>
-              </div>
-              <div class="kpi-box">
-                <div class="kpi-val emerald">+140.000</div>
-                <div class="kpi-label">Efecto Halo Orgánico (Gratis)</div>
-              </div>
-              <div class="kpi-box">
-                <div class="kpi-val">USD $2,50</div>
-                <div class="kpi-label">CPM contratado de referencia</div>
-              </div>
-              <div class="kpi-box">
-                <div class="kpi-val emerald">USD $1,85</div>
-                <div class="kpi-label">CPM efectivo real (con Halo)</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+              <h3>Curva acumulada de alcance (30 días)</h3>
+              <div style="display:flex; gap:10px; font-size:0.74rem; font-family:var(--font-mono);">
+                <span style="color:var(--cobalt);">● Propio</span>
+                <span style="color:var(--amber);">● Red</span>
+                <span style="color:var(--emerald);">● Halo Orgánico</span>
               </div>
             </div>
+            <svg viewBox="0 0 560 245" width="100%" height="auto" aria-label="Crecimiento acumulado en tres capas">
+              <line x1="40" y1="210" x2="535" y2="210" stroke="#cbd5e1" stroke-width="1.2" />
+              <line x1="40" y1="150" x2="535" y2="150" stroke="#e2e8f0" stroke-dasharray="4 4" />
+              <line x1="40" y1="90" x2="535" y2="90" stroke="#e2e8f0" stroke-dasharray="4 4" />
+              <line x1="40" y1="35" x2="535" y2="35" stroke="#e2e8f0" stroke-dasharray="4 4" />
 
-            <div class="mt-24">
-              <div class="bar-row">
-                <div class="bar-label"><span>Cuenta Propia del Político (Semillas)</span><strong>120.000 vistas</strong></div>
-                <div class="bar-track"><div class="bar-fill" style="width: 30%; background: var(--cobalt);"></div></div>
-              </div>
-              <div class="bar-row">
-                <div class="bar-label"><span>Red de Amplificadores (Debate pago)</span><strong>280.000 vistas</strong></div>
-                <div class="bar-track"><div class="bar-fill" style="width: 70%; background: var(--amber);"></div></div>
-              </div>
-              <div class="bar-row" style="margin-bottom:0;">
-                <div class="bar-label"><span>Efecto Halo Orgánico (Terceros no pagos)</span><strong>140.000 vistas (Bonus)</strong></div>
-                <div class="bar-track"><div class="bar-fill" style="width: 45%; background: var(--emerald);"></div></div>
-              </div>
-            </div>
+              <!-- Layer 3: Organic Halo (top) -->
+              <path d="M 45 202 C 150 185, 250 140, 360 85 C 430 52, 485 38, 530 28 L 530 210 L 45 210 Z" fill="#047857" fill-opacity="0.16" />
+              <path d="M 45 202 C 150 185, 250 140, 360 85 C 430 52, 485 38, 530 28" fill="none" stroke="#047857" stroke-width="3" />
+
+              <!-- Layer 2: Amplifier Network -->
+              <path d="M 45 204 C 150 192, 250 162, 360 125 C 430 102, 485 90, 530 82 L 530 210 L 45 210 Z" fill="#b45309" fill-opacity="0.18" />
+              <path d="M 45 204 C 150 192, 250 162, 360 125 C 430 102, 485 90, 530 82" fill="none" stroke="#b45309" stroke-width="2.5" />
+
+              <!-- Layer 1: Official Account -->
+              <path d="M 45 206 C 150 200, 250 188, 360 174 C 430 165, 485 160, 530 156 L 530 210 L 45 210 Z" fill="#1d4ed8" fill-opacity="0.22" />
+              <path d="M 45 206 C 150 200, 250 188, 360 174 C 430 165, 485 160, 530 156" fill="none" stroke="#1d4ed8" stroke-width="2.5" />
+
+              <!-- End Dots & Labels -->
+              <circle cx="530" cy="28" r="5" fill="#047857" />
+              <circle cx="530" cy="82" r="5" fill="#b45309" />
+              <circle cx="530" cy="156" r="5" fill="#1d4ed8" />
+
+              <text x="520" y="20" text-anchor="end" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700" fill="#047857">540.000+ TOTAL CON HALO</text>
+              <text x="45" y="230" font-size="10" font-family="JetBrains Mono, monospace" fill="#5c636a">DÍA 1</text>
+              <text x="285" y="230" text-anchor="middle" font-size="10" font-family="JetBrains Mono, monospace" fill="#5c636a">DÍA 15</text>
+              <text x="530" y="230" text-anchor="end" font-size="10" font-family="JetBrains Mono, monospace" fill="#5c636a">DÍA 30</text>
+            </svg>
           </div>
 
-          <div style="display:flex; flex-direction:column; gap:14px;">
-            <div class="card">
-              <h3>Comparativa de costo por cada 1.000 vistas (CPM)</h3>
-              <div class="mt-16">
-                <div class="bar-row">
-                  <div class="bar-label"><span>Pauta política tradicional / Consultoras</span><strong>USD $8 – $15+</strong></div>
-                  <div class="bar-track"><div class="bar-fill" style="width: 92%; background: #94a3b8;"></div></div>
-                </div>
-                <div class="bar-row" style="margin-bottom:0;">
-                  <div class="bar-label"><span>Cosa Pública (Red + Efecto Halo)</span><strong style="color:var(--emerald);">USD $2,50 (y baja con Halo)</strong></div>
-                  <div class="bar-track"><div class="bar-fill" style="width: 24%; background: var(--emerald);"></div></div>
-                </div>
-              </div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="kpi-box" style="border-left:4px solid var(--cobalt);">
+              <div class="kpi-val cobalt">120.000</div>
+              <div class="kpi-label">Cuenta propia (Semillas)</div>
             </div>
-            <div class="card flat">
-              <h3>Control antifraude y links reales</h3>
-              <p class="muted">Cada pieza amplificada queda registrada con su URL pública y métricas verificadas. Se revisan ratios anómalos para evitar bots antes de liquidar bonos.</p>
+            <div class="kpi-box" style="border-left:4px solid var(--amber);">
+              <div class="kpi-val amber">280.000</div>
+              <div class="kpi-label">Red de Amplificadores (Debate)</div>
             </div>
-            <div class="card flat">
-              <h3>Aislamiento total multi-cliente</h3>
-              <p class="muted">Tu espacio, tus 50 ideas y tu presupuesto son 100% privados y aislados a nivel base de datos.</p>
+            <div class="kpi-box" style="border-left:4px solid var(--emerald); background:var(--emerald-soft);">
+              <div class="kpi-val emerald">+140.000</div>
+              <div class="kpi-label">Efecto Halo Orgánico (Gratis)</div>
+            </div>
+            <div class="card flat" style="padding:12px 15px;">
+              <div style="font-size:0.8rem; font-weight:600;">Auditoría real</div>
+              <div style="font-size:0.76rem; color:var(--muted);">URL pública por pieza · Detección de bots · Aislamiento privado.</div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 09: PILOTO 90 DÍAS + CALCULADORA INTERACTIVA DE CPM -->
-    <section class="slide" data-title="Piloto de 90 días — Inversión transparente y calculadora CPM">
+    <!-- SLIDE 09: MODELO ECONÓMICO Y SIMULADOR CPM (SOLO AL FINAL) -->
+    <section class="slide" data-title="Inversión — Estructura fija + Simulador de alcance CPM">
       <div class="container">
-        <div class="eyebrow">09 · Inversión Transparente y Piloto 90 Días</div>
-        <h2>Dos bloques claros: Estructura fija + Alcance por CPM.</h2>
-        <p class="lead">
-          Separamos completamente el costo de plataforma y producción del presupuesto de amplificación, con una referencia simple: <strong>USD $2,50 por cada 1.000 vistas verificadas</strong>.
-        </p>
+        <div class="slide-head">
+          <div>
+            <span class="eyebrow">09 · Inversión Transparente</span>
+            <h2>Estructura simple + Alcance por desempeño.</h2>
+          </div>
+          <span class="pill emerald">Referencia CPM: USD $2,50 / 1.000 vistas</span>
+        </div>
 
-        <div class="grid-2 wide-right mt-24">
-          <div style="display:flex; flex-direction:column; gap:16px;">
-            <div class="card cobalt-accent">
-              <span class="pill cobalt" style="margin-bottom:8px;">Bloque A · Fijo Mensual</span>
-              <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px;">
-                <h3 style="margin:0;">Plataforma + Producción Continua</h3>
-                <span style="font-family:var(--font-display); font-size:1.75rem; font-weight:700; color:var(--cobalt);">USD $600<small style="font-size:0.8rem; font-weight:500; color:var(--muted);">/mes</small></span>
+        <div class="grid-2 right-heavy">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="card cobalt-top">
+              <span class="pill cobalt">Bloque A · Fijo</span>
+              <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:10px;">
+                <h3>Plataforma + Félix</h3>
+                <span style="font-family:var(--font-display); font-size:1.8rem; font-weight:700; color:var(--cobalt);">USD $600<small style="font-size:0.78rem; color:var(--muted);">/mes</small></span>
               </div>
-              <ul class="muted" style="margin-top:12px; padding-left:18px; display:flex; flex-direction:column; gap:6px;">
-                <li>Acceso a <strong>Cosa Pública OS</strong> (Portal Ejecutivo + Cola de 50 Ideas + Coyuntura + Dashboard).</li>
-                <li>Producción semanal de <strong>2 a 3 videos semilla</strong> (Félix) + respaldo visual/interactivo.</li>
-                <li>Operación del Radar de Outliers con IA y gestión integral de las oleadas.</li>
-              </ul>
+              <p style="font-size:0.82rem; color:var(--muted); margin-top:6px;">
+                Cosa Pública OS + 2–3 videos semilla por semana + activos visuales + Radar IA.
+              </p>
             </div>
 
-            <div class="card emerald-accent">
-              <span class="pill emerald" style="margin-bottom:8px;">Bloque B · Variable por Performance</span>
-              <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px;">
-                <h3 style="margin:0;">Fondo de Amplificación</h3>
-                <span style="font-family:var(--font-display); font-size:1.55rem; font-weight:700; color:var(--emerald);">USD $2,50 <small style="font-size:0.8rem; font-weight:500; color:var(--muted);">CPM</small></span>
+            <div class="card emerald-top">
+              <span class="pill emerald">Bloque B · Variable</span>
+              <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:10px;">
+                <h3>Fondo Amplificación</h3>
+                <span style="font-family:var(--font-display); font-size:1.55rem; font-weight:700; color:var(--emerald);">USD $2,50 <small style="font-size:0.76rem; color:var(--muted);">CPM</small></span>
               </div>
-              <p class="muted" style="margin-top:8px;">
-                Vos decidís cuánto acelerar cada mes. Cada dólar del fondo se audita contra vistas reales —y el <strong>Efecto Halo Orgánico</strong> se suma gratis.
+              <p style="font-size:0.82rem; color:var(--muted); margin-top:6px;">
+                Escalable mes a mes. 100% auditable contra vistas reales.
               </p>
             </div>
           </div>
 
-          <!-- Interactive CPM Calculator -->
           <div class="calc-box">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <h3 style="margin:0;">Simulador de Alcance Mensual (CPM USD $2,50)</h3>
-              <span class="pill cobalt">Interactivo</span>
+              <h3>Simulador de alcance</h3>
+              <span class="pill cobalt">Mové el presupuesto</span>
             </div>
 
-            <div class="preset-row" id="presetRow">
-              <button class="preset-btn" data-budget="250">USD $250</button>
-              <button class="preset-btn" data-budget="500">USD $500</button>
-              <button class="preset-btn active" data-budget="1000">USD $1.000</button>
-              <button class="preset-btn" data-budget="2500">USD $2.500</button>
+            <div class="preset-row">
+              <button class="preset-btn" data-budget="250">$250</button>
+              <button class="preset-btn" data-budget="500">$500</button>
+              <button class="preset-btn active" data-budget="1000">$1.000</button>
+              <button class="preset-btn" data-budget="2500">$2.500</button>
             </div>
 
-            <label for="budgetSlider" style="font-size:0.8rem; color:var(--muted); display:flex; justify-content:space-between;">
-              <span>Fondo de Amplificación mensual:</span>
+            <label for="budgetSlider" style="font-size:0.78rem; color:var(--muted); display:flex; justify-content:space-between;">
+              <span>Fondo de Amplificación:</span>
               <strong id="sliderLabel" style="color:var(--ink); font-family:var(--font-mono);">USD $1.000</strong>
             </label>
             <input type="range" id="budgetSlider" class="cpm-slider" min="250" max="3000" step="50" value="1000" />
@@ -1299,30 +736,30 @@
             <div class="calc-results">
               <div class="calc-stat highlight">
                 <div class="calc-num" id="calcViews" style="color:var(--emerald);">400.000</div>
-                <div class="kpi-label">Personas / vistas alcanzadas</div>
+                <div class="kpi-label">Personas alcanzadas</div>
               </div>
               <div class="calc-stat">
                 <div class="calc-num" id="calcTotal">USD $1.600</div>
-                <div class="kpi-label">Inversión total ($600 + Fondo)</div>
+                <div class="kpi-label">Total ($600 + Fondo)</div>
               </div>
               <div class="calc-stat">
                 <div class="calc-num" style="color:var(--cobalt);">+ Halo</div>
-                <div class="kpi-label">Alcance orgánico extra gratis</div>
+                <div class="kpi-label">Orgánico extra gratis</div>
               </div>
             </div>
 
             <div class="grid-3 mt-16" style="gap:10px;">
-              <div style="background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px 12px;">
-                <div style="font-family:var(--font-mono); font-size:0.72rem; color:var(--cobalt); font-weight:700;">MES 1 · ARRANQUE</div>
-                <div style="font-size:0.78rem; color:var(--muted); margin-top:2px;">Portal activo, 50 ideas cargadas, 8–12 videos y primera red.</div>
+              <div style="background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:9px 11px;">
+                <div style="font-family:var(--font-mono); font-size:0.7rem; color:var(--cobalt); font-weight:700;">MES 1</div>
+                <div style="font-size:0.76rem; color:var(--muted);">Portal + 50 ideas + Red</div>
               </div>
-              <div style="background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px 12px;">
-                <div style="font-family:var(--font-mono); font-size:0.72rem; color:var(--cobalt); font-weight:700;">MES 2 · ESCALA</div>
-                <div style="font-size:0.78rem; color:var(--muted); margin-top:2px;">Radar IA semanal, 30–50 amplificadores y primeros outliers.</div>
+              <div style="background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:9px 11px;">
+                <div style="font-family:var(--font-mono); font-size:0.7rem; color:var(--cobalt); font-weight:700;">MES 2</div>
+                <div style="font-size:0.76rem; color:var(--muted);">Radar IA + Escala</div>
               </div>
-              <div style="background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px 12px;">
-                <div style="font-family:var(--font-mono); font-size:0.72rem; color:var(--emerald); font-weight:700;">MES 3 · IMPACTO</div>
-                <div style="font-size:0.78rem; color:var(--muted); margin-top:2px;">Efecto Halo consolidado, narrativa instalada y caso de éxito.</div>
+              <div style="background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:9px 11px;">
+                <div style="font-family:var(--font-mono); font-size:0.7rem; color:var(--emerald); font-weight:700;">MES 3</div>
+                <div style="font-size:0.76rem; color:var(--muted);">Efecto Halo consolidado</div>
               </div>
             </div>
           </div>
@@ -1330,48 +767,30 @@
       </div>
     </section>
 
-    <!-- SLIDE 10: CIERRE Y PRÓXIMO PASO -->
-    <section class="slide" data-title="Próximo paso — Esta semana podemos estar al aire">
+    <!-- SLIDE 10: CIERRE VISUAL -->
+    <section class="slide" data-title="Próximo paso — Esta semana al aire">
       <div class="container">
-        <div class="grid-2 wide-right">
+        <div class="grid-2 hero-split">
           <div>
-            <div class="eyebrow emerald">10 · Próximo Paso</div>
-            <h2>Esta semana podemos estar al aire con la Idea #1.</h2>
-            <p class="lead">
-              No hacen falta meses de consultoría para ver resultados. En tres pasos simples encendemos la maquinaria y medimos el primer impacto real.
-            </p>
-
-            <div style="display:flex; flex-direction:column; gap:12px; margin-top:24px;">
-              <div class="card flat" style="display:flex; gap:14px; align-items:flex-start;">
-                <div class="step-badge" style="margin:0; flex-shrink:0;">1</div>
-                <div>
-                  <h3>Confirmar el Piloto de 90 días</h3>
-                  <p class="muted">Definir el Fondo de Amplificación inicial del Mes 1 (ej. USD $250 a $1.000) + Bloque A ($600/mes).</p>
-                </div>
+            <span class="eyebrow emerald">10 · Próximo Paso</span>
+            <h2>Esta semana al aire con la Idea #1.</h2>
+            <div style="display:flex; flex-direction:column; gap:10px; margin-top:22px;">
+              <div class="card flat" style="display:flex; align-items:center; gap:14px; padding:14px 16px;">
+                <span class="pill cobalt">01</span>
+                <strong>Activar el Piloto de 90 días</strong>
               </div>
-              <div class="card flat" style="display:flex; gap:14px; align-items:flex-start;">
-                <div class="step-badge" style="margin:0; flex-shrink:0;">2</div>
-                <div>
-                  <h3>Cargar las 50 ideas y los accesos del equipo</h3>
-                  <p class="muted">Nos pasás tu planilla de Excel y los mails de tus colaboradores; nosotros dejamos todo cargado en tu portal.</p>
-                </div>
+              <div class="card flat" style="display:flex; align-items:center; gap:14px; padding:14px 16px;">
+                <span class="pill cobalt">02</span>
+                <strong>Cargar planilla de 50 ideas + equipo</strong>
               </div>
-              <div class="card flat emerald-accent" style="display:flex; gap:14px; align-items:flex-start;">
-                <div class="step-badge" style="margin:0; flex-shrink:0; background:var(--emerald-soft); color:var(--emerald);">3</div>
-                <div>
-                  <h3>Lanzar «Oxígeno, Buenos Aires!» como Video Semilla #1</h3>
-                  <p class="muted">Publicación multi-plataforma + primera oleada de amplificadores + reporte en vivo en el dashboard.</p>
-                </div>
+              <div class="card flat emerald-top" style="display:flex; align-items:center; gap:14px; padding:14px 16px;">
+                <span class="pill emerald">03</span>
+                <strong>Lanzar «Oxígeno, Buenos Aires!»</strong>
               </div>
             </div>
           </div>
-
           <div class="art-frame">
             <img src="assets/img/slide10-closing.jpg" alt="Buenos Aires renovada al amanecer con arbolado nativo y el Obelisco" />
-            <div class="art-caption">
-              <span><strong>Cosa Pública</strong> · El contenido es la plataforma de campaña</span>
-              <span class="pill emerald">Piloto 2026</span>
-            </div>
           </div>
         </div>
       </div>
@@ -1389,7 +808,6 @@
       const indexList = document.getElementById('indexList');
       let currentIdx = 0;
 
-      // Build Index
       slides.forEach((slide, i) => {
         const num = String(i + 1).padStart(2, '0');
         const title = slide.getAttribute('data-title') || `Slide ${num}`;
@@ -1397,19 +815,13 @@
         a.href = '#';
         a.className = 'index-item';
         a.innerHTML = `<span class="index-num">${num}</span><span>${title}</span>`;
-        a.addEventListener('click', (e) => {
-          e.preventDefault();
-          indexOverlay.classList.remove('open');
-          goToSlide(i);
-        });
+        a.addEventListener('click', (e) => { e.preventDefault(); indexOverlay.classList.remove('open'); goToSlide(i); });
         indexList.appendChild(a);
       });
 
       function updateUI(idx) {
         currentIdx = Math.max(0, Math.min(total - 1, idx));
-        const num = String(currentIdx + 1).padStart(2, '0');
-        const tot = String(total).padStart(2, '0');
-        counterEl.textContent = `${num} / ${tot}`;
+        counterEl.textContent = `${String(currentIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
         progressBar.style.width = `${((currentIdx + 1) / total) * 100}%`;
       }
 
@@ -1419,7 +831,6 @@
         updateUI(target);
       }
 
-      // Intersection Observer to track current slide on scroll
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
@@ -1430,48 +841,35 @@
       }, { threshold: [0.45, 0.7] });
       slides.forEach((s) => observer.observe(s));
 
-      // Navigation controls
       document.getElementById('prevBtn').addEventListener('click', () => goToSlide(currentIdx - 1));
       document.getElementById('nextBtn').addEventListener('click', () => goToSlide(currentIdx + 1));
       document.getElementById('btnIndex').addEventListener('click', () => indexOverlay.classList.add('open'));
       document.getElementById('closeIndex').addEventListener('click', () => indexOverlay.classList.remove('open'));
-      indexOverlay.addEventListener('click', (e) => {
-        if (e.target === indexOverlay) indexOverlay.classList.remove('open');
-      });
-
+      indexOverlay.addEventListener('click', (e) => { if (e.target === indexOverlay) indexOverlay.classList.remove('open'); });
       document.getElementById('btnFullscreen').addEventListener('click', () => {
-        if (!document.fullscreenElement) {
-          document.documentElement.requestFullscreen?.();
-        } else {
-          document.exitFullscreen?.();
-        }
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
       });
 
       document.addEventListener('keydown', (e) => {
-        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-        if (e.key === 'ArrowRight' || e.key === 'PageDown') {
-          e.preventDefault();
-          goToSlide(currentIdx + 1);
-        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
-          e.preventDefault();
-          goToSlide(currentIdx - 1);
-        } else if (e.key === 'Escape') {
-          indexOverlay.classList.remove('open');
-        }
+        if (e.target.tagName === 'INPUT') return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); goToSlide(currentIdx + 1); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goToSlide(currentIdx - 1); }
+        else if (e.key === 'Escape') indexOverlay.classList.remove('open');
       });
 
-      // Slide 07: Interactive Topic Priority Queue Mockup
+      // Slide 07 Interactive Queue
       const topicListEl = document.getElementById('topicList');
       const addCoyunturaBtn = document.getElementById('addCoyunturaBtn');
       let topics = [
-        { title: 'Oxígeno, Buenos Aires! — Del Microcentro al Biocentro', tag: 'Mapa Interactivo + Video #1', badge: 'cobalt', urgent: false },
-        { title: 'Seguridad inteligente y monitoreo en corredores escolares', tag: 'Planilla 50 Ideas · Profundidad', badge: 'emerald', urgent: false },
-        { title: 'Reconversión de oficinas vacías sin gasto fiscal', tag: 'Planilla 50 Ideas · Alcance', badge: 'cobalt', urgent: false },
-        { title: 'Simplificación de habilitaciones para PyMEs en 48 hs', tag: 'Planilla 50 Ideas · Profundidad', badge: 'emerald', urgent: false }
+        { title: 'Oxígeno, Buenos Aires! — Microcentro → Biocentro', tag: 'Mapa Interactivo + Video #1', urgent: false },
+        { title: 'Corredores escolares con monitoreo inteligente', tag: 'Planilla 50 Ideas', urgent: false },
+        { title: 'Reconversión de oficinas vacías sin gasto fiscal', tag: 'Planilla 50 Ideas', urgent: false },
+        { title: 'Habilitaciones PyME en 48 horas', tag: 'Planilla 50 Ideas', urgent: false }
       ];
-      let coyunturaCount = 0;
-      const coyunturaSamples = [
-        '🔥 Coyuntura Hoy: Respuesta al debate por transporte y tránsito en el Centro',
+      let cIdx = 0;
+      const coyunturas = [
+        '🔥 Coyuntura Hoy: Debate transporte y tránsito en el Centro',
         '🔥 Coyuntura Hoy: Postura frente al presupuesto urbano 2027'
       ];
 
@@ -1489,71 +887,44 @@
               </div>
             </div>
             <div class="topic-btns">
-              <button class="icon-btn" title="Subir prioridad" data-dir="-1" data-idx="${i}">↑</button>
-              <button class="icon-btn" title="Bajar prioridad" data-dir="1" data-idx="${i}">↓</button>
-            </div>
-          `;
+              <button class="icon-btn" data-dir="-1" data-idx="${i}">↑</button>
+              <button class="icon-btn" data-dir="1" data-idx="${i}">↓</button>
+            </div>`;
           topicListEl.appendChild(row);
         });
-
         topicListEl.querySelectorAll('.icon-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             const idx = Number(btn.getAttribute('data-idx'));
-            const dir = Number(btn.getAttribute('data-dir'));
-            const swap = idx + dir;
-            if (swap >= 0 && swap < topics.length) {
-              [topics[idx], topics[swap]] = [topics[swap], topics[idx]];
-              renderTopics();
-            }
+            const swap = idx + Number(btn.getAttribute('data-dir'));
+            if (swap >= 0 && swap < topics.length) { [topics[idx], topics[swap]] = [topics[swap], topics[idx]]; renderTopics(); }
           });
         });
       }
-
       addCoyunturaBtn.addEventListener('click', () => {
-        const sample = coyunturaSamples[coyunturaCount % coyunturaSamples.length];
-        coyunturaCount++;
-        topics.unshift({
-          title: sample,
-          tag: 'Insertado por el Político · Prioridad Máxima (Salida en 24 hs)',
-          badge: 'amber',
-          urgent: true
-        });
+        topics.unshift({ title: coyunturas[cIdx++ % coyunturas.length], tag: 'Prioridad Máxima · Salida en 24 hs', urgent: true });
         if (topics.length > 5) topics.pop();
         renderTopics();
       });
-
       renderTopics();
 
-      // Slide 09: Interactive CPM Calculator
+      // Slide 09 Interactive CPM Calculator
       const slider = document.getElementById('budgetSlider');
       const sliderLabel = document.getElementById('sliderLabel');
       const calcViews = document.getElementById('calcViews');
       const calcTotal = document.getElementById('calcTotal');
       const presetBtns = Array.from(document.querySelectorAll('.preset-btn'));
-      const FIXED_FEE = 600;
-      const CPM = 2.5;
-
-      function formatAR(num) {
-        return num.toLocaleString('es-AR');
-      }
 
       function updateCalc(budget) {
         const b = Number(budget);
-        const views = Math.round((b / CPM) * 1000);
-        const totalInv = FIXED_FEE + b;
+        const views = Math.round((b / 2.5) * 1000);
         slider.value = b;
-        sliderLabel.textContent = `USD $${formatAR(b)}`;
-        calcViews.textContent = formatAR(views);
-        calcTotal.textContent = `USD $${formatAR(totalInv)}`;
-        presetBtns.forEach((btn) => {
-          btn.classList.toggle('active', Number(btn.getAttribute('data-budget')) === b);
-        });
+        sliderLabel.textContent = `USD $${b.toLocaleString('es-AR')}`;
+        calcViews.textContent = views.toLocaleString('es-AR');
+        calcTotal.textContent = `USD $${(600 + b).toLocaleString('es-AR')}`;
+        presetBtns.forEach((btn) => btn.classList.toggle('active', Number(btn.getAttribute('data-budget')) === b));
       }
-
       slider.addEventListener('input', (e) => updateCalc(e.target.value));
-      presetBtns.forEach((btn) => {
-        btn.addEventListener('click', () => updateCalc(btn.getAttribute('data-budget')));
-      });
+      presetBtns.forEach((btn) => btn.addEventListener('click', () => updateCalc(btn.getAttribute('data-budget'))));
       updateCalc(1000);
     })();
   </script>
