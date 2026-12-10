@@ -27,9 +27,10 @@ import {
   GoalType,
   TopicItem,
   TopicStatus,
+  fetchLiveState,
   generateClaudeBrief,
-  loadState,
   saveState,
+  syncMutation,
 } from "@/lib/store";
 
 interface PortalWorkspaceProps {
@@ -39,6 +40,7 @@ interface PortalWorkspaceProps {
 
 export default function PortalWorkspace({ slug, impersonating = false }: PortalWorkspaceProps) {
   const [state, setState] = useState<AppState | null>(null);
+  const [dataSource, setDataSource] = useState<"supabase" | "local">("local");
   const [activeTab, setActiveTab] = useState<"dashboard" | "ideas" | "assets" | "team">("ideas");
   const [newTitle, setNewTitle] = useState("");
   const [newPillar, setNewPillar] = useState("Ciudad");
@@ -66,7 +68,10 @@ export default function PortalWorkspace({ slug, impersonating = false }: PortalW
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    setState(loadState());
+    fetchLiveState().then(({ state: loaded, source }) => {
+      setState(loaded);
+      setDataSource(source);
+    });
   }, []);
 
   function updateState(updater: (prev: AppState) => AppState) {
@@ -184,6 +189,7 @@ export default function PortalWorkspace({ slug, impersonating = false }: PortalW
       createdBy: impersonating ? "concierge" : "politico",
     };
     updateState((prev) => ({ ...prev, topics: [...prev.topics, item] }));
+    void syncMutation("add_topics", { items: [item] });
     setNewTitle("");
     setNewNotes("");
   }
@@ -203,6 +209,7 @@ export default function PortalWorkspace({ slug, impersonating = false }: PortalW
       notes: "Prioridad máxima — agenda del día para entrar en el debate en 24 hs.",
       createdBy: impersonating ? "concierge" : "politico",
     };
+    const bumped = topics.map((t) => ({ id: t.id, priorityOrder: t.priorityOrder + 1 }));
     updateState((prev) => ({
       ...prev,
       topics: [
@@ -212,6 +219,9 @@ export default function PortalWorkspace({ slug, impersonating = false }: PortalW
         ),
       ],
     }));
+    void syncMutation("reorder_topics", { updates: bumped }).then(() =>
+      syncMutation("add_topics", { items: [newItem] })
+    );
     setCoyunturaText("");
     setShowCoyunturaBox(false);
   }
@@ -230,15 +240,19 @@ export default function PortalWorkspace({ slug, impersonating = false }: PortalW
         orderMap.has(t.id) ? { ...t, priorityOrder: orderMap.get(t.id)! } : t
       ),
     }));
+    void syncMutation("reorder_topics", {
+      updates: reordered.map((t, i) => ({ id: t.id, priorityOrder: i + 1 })),
+    });
   }
 
   function toggleGoal(id: string) {
+    const current = topics.find((t) => t.id === id);
+    const nextGoal: GoalType = current?.goal === "alcance" ? "profundidad" : "alcance";
     updateState((prev) => ({
       ...prev,
-      topics: prev.topics.map((t) =>
-        t.id === id ? { ...t, goal: t.goal === "alcance" ? "profundidad" : "alcance" } : t
-      ),
+      topics: prev.topics.map((t) => (t.id === id ? { ...t, goal: nextGoal } : t)),
     }));
+    void syncMutation("update_topic", { id, goal: nextGoal });
   }
 
   function changeStatus(id: string, status: TopicStatus) {
@@ -246,6 +260,7 @@ export default function PortalWorkspace({ slug, impersonating = false }: PortalW
       ...prev,
       topics: prev.topics.map((t) => (t.id === id ? { ...t, status } : t)),
     }));
+    void syncMutation("update_topic", { id, status });
   }
 
   function deleteTopic(id: string) {
@@ -253,6 +268,7 @@ export default function PortalWorkspace({ slug, impersonating = false }: PortalW
       ...prev,
       topics: prev.topics.filter((t) => t.id !== id),
     }));
+    void syncMutation("delete_topic", { id });
   }
 
   async function handleExcelUpload(e: React.ChangeEvent<HTMLInputElement>) {
@@ -296,6 +312,7 @@ export default function PortalWorkspace({ slug, impersonating = false }: PortalW
         setImportFeedback("No se encontraron filas con títulos válidos en la planilla.");
       } else {
         updateState((prev) => ({ ...prev, topics: [...prev.topics, ...imported] }));
+        void syncMutation("add_topics", { items: imported });
         setImportFeedback(`✓ Se importaron ${imported.length} ideas desde "${file.name}".`);
       }
     } catch {
@@ -323,20 +340,19 @@ export default function PortalWorkspace({ slug, impersonating = false }: PortalW
   function handleAddAsset(e: React.FormEvent) {
     e.preventDefault();
     if (!assetTitle.trim() || !assetUrl.trim() || !politician) return;
+    const newAsset = {
+      id: `asset-${Date.now()}`,
+      politicianId: politician.id,
+      title: assetTitle.trim(),
+      assetType: "presentation" as const,
+      url: assetUrl.trim(),
+      summary: assetSummary.trim(),
+    };
     updateState((prev) => ({
       ...prev,
-      assets: [
-        ...prev.assets,
-        {
-          id: `asset-${Date.now()}`,
-          politicianId: politician.id,
-          title: assetTitle.trim(),
-          assetType: "presentation",
-          url: assetUrl.trim(),
-          summary: assetSummary.trim(),
-        },
-      ],
+      assets: [...prev.assets, newAsset],
     }));
+    void syncMutation("add_asset", newAsset);
     setAssetTitle("");
     setAssetUrl("");
     setAssetSummary("");
@@ -354,6 +370,7 @@ export default function PortalWorkspace({ slug, impersonating = false }: PortalW
       inviteStatus: "invited" as const,
     };
     updateState((prev) => ({ ...prev, collaborators: [...prev.collaborators, newCol] }));
+    void syncMutation("add_collaborator", newCol);
 
     try {
       const res = await fetch("/api/invite", {
@@ -428,6 +445,15 @@ export default function PortalWorkspace({ slug, impersonating = false }: PortalW
             </div>
           </div>
           <div className="flex items-center gap-2">
+            <span
+              className={`font-mono text-[11px] font-bold px-2.5 py-1 rounded-full ${
+                dataSource === "supabase"
+                  ? "bg-[#047857]/10 text-[#047857]"
+                  : "bg-[#b45309]/10 text-[#b45309]"
+              }`}
+            >
+              ● {dataSource === "supabase" ? "Supabase Live" : "Modo Local"}
+            </span>
             <Link
               href="/admin"
               className="text-xs font-bold px-3 py-1.5 rounded-lg border border-black/15 bg-white hover:border-black"

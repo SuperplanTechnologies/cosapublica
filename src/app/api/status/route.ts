@@ -1,14 +1,33 @@
 import { NextResponse } from "next/server";
-import { isDatabaseConfigured } from "@/db";
+import { sql } from "drizzle-orm";
+import { getDb, isDatabaseConfigured } from "@/db";
 
 export async function GET() {
+  const hasUrl = isDatabaseConfigured();
+  let dbConnected = false;
+  let dbError: string | null = null;
+
+  if (hasUrl) {
+    try {
+      const db = getDb();
+      if (db) {
+        await db.execute(sql`SELECT 1`);
+        dbConnected = true;
+      }
+    } catch (err) {
+      dbError = err instanceof Error ? err.message : "Error de conexión a PostgreSQL";
+    }
+  }
+
   return NextResponse.json({
     ok: true,
     integrations: {
-      supabasePostgres: isDatabaseConfigured(),
-      betterAuth: Boolean(process.env.DATABASE_URL && process.env.BETTER_AUTH_SECRET),
+      supabasePostgres: dbConnected,
+      supabaseEnvPresent: hasUrl,
+      betterAuth: Boolean(hasUrl && process.env.BETTER_AUTH_SECRET),
       brevoEmail: Boolean(process.env.BREVO_API_KEY),
     },
-    mode: isDatabaseConfigured() ? "postgresql" : "local-mvp",
+    dbError,
+    mode: dbConnected ? "supabase-postgresql" : "local-mvp",
   });
 }

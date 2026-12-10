@@ -316,6 +316,33 @@ export function saveState(state: AppState): void {
   }
 }
 
+export async function fetchLiveState(): Promise<{ state: AppState; source: "supabase" | "local" }> {
+  try {
+    const res = await fetch("/api/state", { cache: "no-store" });
+    if (res.ok) {
+      const data = (await res.json()) as { ok: boolean; source: string; state: AppState | null };
+      if (data.ok && data.source === "supabase" && data.state && data.state.politicians.length > 0) {
+        return { state: data.state, source: "supabase" };
+      }
+    }
+  } catch {
+    // fallback to local
+  }
+  return { state: loadState(), source: "local" };
+}
+
+export async function syncMutation(action: string, payload: Record<string, unknown>): Promise<void> {
+  try {
+    await fetch("/api/state", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ action, payload }),
+    });
+  } catch {
+    // fallback already saved in localStorage
+  }
+}
+
 export function generateClaudeBrief(
   politician: PoliticianTenant,
   topic: TopicItem,

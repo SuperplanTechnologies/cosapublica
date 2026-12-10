@@ -18,12 +18,14 @@ import {
   AppState,
   DistributionWave,
   PoliticianTenant,
-  loadState,
+  fetchLiveState,
   saveState,
+  syncMutation,
 } from "@/lib/store";
 
 export default function AdminControlTowerPage() {
   const [state, setState] = useState<AppState | null>(null);
+  const [dataSource, setDataSource] = useState<"supabase" | "local">("local");
   const [tab, setTab] = useState<"tenants" | "amplifiers" | "waves">("tenants");
 
   // New Politician (Tenant)
@@ -54,11 +56,13 @@ export default function AdminControlTowerPage() {
   const [assignPayout, setAssignPayout] = useState("50");
 
   useEffect(() => {
-    const loaded = loadState();
-    setState(loaded);
-    if (loaded.politicians[0]) setWPoliticianId(loaded.politicians[0].id);
-    if (loaded.waves[0]) setAssignWaveId(loaded.waves[0].id);
-    if (loaded.amplifiers[0]) setAssignAmpId(loaded.amplifiers[0].id);
+    fetchLiveState().then(({ state: loaded, source }) => {
+      setState(loaded);
+      setDataSource(source);
+      if (loaded.politicians[0]) setWPoliticianId(loaded.politicians[0].id);
+      if (loaded.waves[0]) setAssignWaveId(loaded.waves[0].id);
+      if (loaded.amplifiers[0]) setAssignAmpId(loaded.amplifiers[0].id);
+    });
   }, []);
 
   function updateState(updater: (prev: AppState) => AppState) {
@@ -103,6 +107,7 @@ export default function AdminControlTowerPage() {
     };
 
     updateState((prev) => ({ ...prev, politicians: [...prev.politicians, newPol] }));
+    void syncMutation("create_politician", newPol as unknown as Record<string, unknown>);
     setPName("");
     setPRole("");
   }
@@ -123,6 +128,7 @@ export default function AdminControlTowerPage() {
       active: true,
     };
     updateState((prev) => ({ ...prev, amplifiers: [...prev.amplifiers, amp] }));
+    void syncMutation("add_amplifier", amp as unknown as Record<string, unknown>);
     setAName("");
     setAHandle("");
   }
@@ -142,6 +148,7 @@ export default function AdminControlTowerPage() {
       assignments: [],
     };
     updateState((prev) => ({ ...prev, waves: [wave, ...prev.waves] }));
+    void syncMutation("add_wave", wave as unknown as Record<string, unknown>);
     setAssignWaveId(wave.id);
     setWTitle("");
   }
@@ -149,34 +156,29 @@ export default function AdminControlTowerPage() {
   function handleAddAssignment(e: React.FormEvent) {
     e.preventDefault();
     if (!assignWaveId || !assignAmpId) return;
+    const newAsg = {
+      id: `asg-${Date.now()}`,
+      amplifierId: assignAmpId,
+      angle: assignAngle,
+      publishedUrl: assignUrl.trim(),
+      verifiedViews: Number(assignViews) || 0,
+      payoutUsd: Number(assignPayout) || 0,
+      payoutStatus: "pending" as const,
+      antiFraudOk: true,
+    };
     updateState((prev) => ({
       ...prev,
       waves: prev.waves.map((w) =>
-        w.id === assignWaveId
-          ? {
-              ...w,
-              assignments: [
-                ...w.assignments,
-                {
-                  id: `asg-${Date.now()}`,
-                  amplifierId: assignAmpId,
-                  angle: assignAngle,
-                  publishedUrl: assignUrl.trim(),
-                  verifiedViews: Number(assignViews) || 0,
-                  payoutUsd: Number(assignPayout) || 0,
-                  payoutStatus: "pending",
-                  antiFraudOk: true,
-                },
-              ],
-            }
-          : w
+        w.id === assignWaveId ? { ...w, assignments: [...w.assignments, newAsg] } : w
       ),
     }));
+    void syncMutation("add_assignment", { waveId: assignWaveId, assignment: newAsg });
     setAssignUrl("");
   }
 
   function cyclePayoutStatus(waveId: string, asgId: string) {
     const order: Array<"pending" | "approved" | "paid"> = ["pending", "approved", "paid"];
+    let nextStatus: "pending" | "approved" | "paid" = "approved";
     updateState((prev) => ({
       ...prev,
       waves: prev.waves.map((w) =>
@@ -185,13 +187,14 @@ export default function AdminControlTowerPage() {
               ...w,
               assignments: w.assignments.map((a) => {
                 if (a.id !== asgId) return a;
-                const next = order[(order.indexOf(a.payoutStatus) + 1) % order.length];
-                return { ...a, payoutStatus: next };
+                nextStatus = order[(order.indexOf(a.payoutStatus) + 1) % order.length];
+                return { ...a, payoutStatus: nextStatus };
               }),
             }
           : w
       ),
     }));
+    void syncMutation("update_payout_status", { id: asgId, payoutStatus: nextStatus });
   }
 
   return (
@@ -211,6 +214,15 @@ export default function AdminControlTowerPage() {
             </div>
           </div>
           <div className="flex items-center gap-2">
+            <span
+              className={`font-mono text-[11px] font-bold px-2.5 py-1 rounded-full ${
+                dataSource === "supabase"
+                  ? "bg-[#047857] text-white"
+                  : "bg-[#b45309] text-white"
+              }`}
+            >
+              ● {dataSource === "supabase" ? "Supabase Live" : "Modo Local"}
+            </span>
             <a
               href="/presentacion.html"
               className="text-xs font-bold px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20"
