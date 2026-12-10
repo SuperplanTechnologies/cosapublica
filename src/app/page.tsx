@@ -48,10 +48,10 @@ export default function HomePage() {
               Presentación (12 slides) ↗
             </a>
             <Link
-              href="/admin"
+              href="/login"
               className="text-xs font-bold px-4 py-2 rounded-lg bg-[#1d4ed8] text-white hover:bg-[#1e40af] transition"
             >
-              Entrar al Admin →
+              Iniciar sesión →
             </Link>
           </div>
         </div>

@@ -21,7 +21,10 @@ import {
   ShieldAlert,
   Check,
   Trash2,
+  LogOut,
 } from "lucide-react";
+import AuthGuard from "@/components/AuthGuard";
+import { authClient } from "@/lib/auth-client";
 import {
   AppState,
   GoalType,
@@ -409,6 +412,7 @@ export default function PortalWorkspace({ slug, impersonating = false }: PortalW
     : "";
 
   return (
+    <AuthGuard>
     <div className="min-h-screen flex flex-col">
       {/* Impersonation / Concierge Banner */}
       {impersonating && (
@@ -460,6 +464,16 @@ export default function PortalWorkspace({ slug, impersonating = false }: PortalW
             >
               Torre Admin
             </Link>
+            <button
+              onClick={async () => {
+                await authClient.signOut();
+                window.location.href = "/login";
+              }}
+              className="inline-flex items-center gap-1 text-xs font-bold px-3 py-1.5 rounded-lg border border-black/15 bg-white hover:border-red-600 hover:text-red-600 cursor-pointer"
+              title="Cerrar sesión"
+            >
+              <LogOut className="w-3.5 h-3.5" /> Salir
+            </button>
           </div>
         </div>
       </header>
@@ -1026,5 +1040,6 @@ export default function PortalWorkspace({ slug, impersonating = false }: PortalW
         </div>
       )}
     </div>
+    </AuthGuard>
   );
 }

@@ -11,7 +11,10 @@ import {
   Users,
   ExternalLink,
   CheckCircle2,
+  LogOut,
 } from "lucide-react";
+import AuthGuard from "@/components/AuthGuard";
+import { authClient } from "@/lib/auth-client";
 import {
   Amplifier,
   AngleType,
@@ -198,6 +201,7 @@ export default function AdminControlTowerPage() {
   }
 
   return (
+    <AuthGuard requireAdmin>
     <div className="min-h-screen flex flex-col">
       {/* Header */}
       <header className="border-b border-black/10 bg-[#16191c] text-white sticky top-0 z-20">
@@ -235,6 +239,16 @@ export default function AdminControlTowerPage() {
             >
               Inicio
             </Link>
+            <button
+              onClick={async () => {
+                await authClient.signOut();
+                window.location.href = "/login";
+              }}
+              className="inline-flex items-center gap-1 text-xs font-bold px-3 py-1.5 rounded-lg bg-white/10 hover:bg-red-600 transition cursor-pointer"
+              title="Cerrar sesión"
+            >
+              <LogOut className="w-3.5 h-3.5" /> Salir
+            </button>
           </div>
         </div>
       </header>
@@ -668,5 +682,6 @@ export default function AdminControlTowerPage() {
         )}
       </main>
     </div>
+    </AuthGuard>
   );
 }
