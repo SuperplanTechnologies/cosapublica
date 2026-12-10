@@ -227,6 +227,12 @@ export default function AdminControlTowerPage() {
             >
               ● {dataSource === "supabase" ? "Supabase Live" : "Modo Local"}
             </span>
+            <Link
+              href="/admin/radar"
+              className="text-xs font-bold px-3 py-1.5 rounded-lg bg-[#047857] text-white hover:bg-[#065f46] transition"
+            >
+              📡 Radar Outliers (Félix)
+            </Link>
             <a
               href="/presentacion.html"
               className="text-xs font-bold px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20"
