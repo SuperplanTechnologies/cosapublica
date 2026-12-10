@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cosa Pública — El contenido es la plataforma de campaña</title>
   <meta name="description" content="Cosa Pública: activos visuales interactivos, método científico de distribución en red e Inteligencia Artificial para campañas políticas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f6f4ef;
@@ -22,8 +25,8 @@
       --amber-soft: rgba(180, 83, 9, 0.09);
       --shadow: 0 12px 32px rgba(22, 25, 28, 0.07);
       --radius: 16px;
-      --font-display: Arial, 'Helvetica Neue', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      --font-display: 'Impact', 'Anton', 'Arial Narrow', sans-serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       --font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
     }
 
@@ -107,13 +110,13 @@
     .eyebrow.emerald { color: var(--emerald); }
     .eyebrow.amber { color: var(--amber); }
 
-    h1, h2 { font-family: var(--font-display); font-weight: 900; letter-spacing: -0.03em; line-height: 1.04; color: var(--ink); }
-    h1 { font-size: clamp(2.5rem, 5vw, 4.1rem); }
-    h2 { font-size: clamp(1.95rem, 3.5vw, 2.95rem); }
-    h3 { font-family: var(--font-display); font-size: 1.32rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.12; color: var(--ink); }
+    h1, h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: 0.01em; line-height: 1.04; color: var(--ink); }
+    h1 { font-size: clamp(2.8rem, 5.4vw, 4.5rem); }
+    h2 { font-size: clamp(2.15rem, 3.8vw, 3.25rem); }
+    h3 { font-family: var(--font-display); font-size: 1.45rem; font-weight: 400; letter-spacing: 0.01em; line-height: 1.12; color: var(--ink); }
 
-    .subtitle { font-size: clamp(1.05rem, 1.45vw, 1.25rem); color: var(--muted); max-width: 680px; margin-top: 12px; font-weight: 500; }
-    .card-sub { font-size: 0.98rem; color: var(--muted); margin-top: 5px; font-weight: 500; line-height: 1.35; }
+    .subtitle { font-family: var(--font-sans); font-size: clamp(1.05rem, 1.45vw, 1.25rem); color: var(--muted); max-width: 680px; margin-top: 12px; font-weight: 500; }
+    .card-sub { font-family: var(--font-sans); font-size: 0.98rem; color: var(--muted); margin-top: 5px; font-weight: 500; line-height: 1.38; }
 
     /* Grids */
     .grid-2 { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: center; }
@@ -197,7 +200,7 @@
     .kpi-box {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 15px 17px;
     }
-    .kpi-val { font-family: var(--font-display); font-size: 1.7rem; font-weight: 900; letter-spacing: -0.025em; line-height: 1.08; }
+    .kpi-val { font-family: var(--font-display); font-size: 1.85rem; font-weight: 400; letter-spacing: 0.01em; line-height: 1.08; }
     .kpi-val.cobalt { color: var(--cobalt); }
     .kpi-val.emerald { color: var(--emerald); }
     .kpi-val.amber { color: var(--amber); }
