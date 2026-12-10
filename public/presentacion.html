@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cosa Pública — El contenido es la plataforma de campaña</title>
+  <meta name="description" content="Cosa Pública: activos visuales interactivos, método científico de distribución en red e Inteligencia Artificial para campañas políticas." />
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --bg-soft: #ede9df;
+      --ink: #16191c;
+      --muted: #4b5259;
+      --card: #ffffff;
+      --border: rgba(22, 25, 28, 0.12);
+      --border-strong: rgba(22, 25, 28, 0.24);
+      --cobalt: #1d4ed8;
+      --cobalt-soft: rgba(29, 78, 216, 0.09);
+      --emerald: #047857;
+      --emerald-soft: rgba(4, 120, 87, 0.09);
+      --amber: #b45309;
+      --amber-soft: rgba(180, 83, 9, 0.09);
+      --shadow: 0 12px 32px rgba(22, 25, 28, 0.07);
+      --radius: 16px;
+      --font-display: Arial, 'Helvetica Neue', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      --font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+    body { background: var(--bg); color: var(--ink); line-height: 1.45; overflow-x: hidden; }
+
+    /* Top Bar */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; height: 54px;
+      background: rgba(246, 244, 239, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 22px; z-index: 100;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 0.92rem; letter-spacing: 0.05em; text-transform: uppercase; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--cobalt); box-shadow: 0 0 0 4px var(--cobalt-soft); }
+    .topbar-controls { display: flex; align-items: center; gap: 8px; }
+    .counter {
+      font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--muted);
+      padding: 5px 10px; background: var(--card); border: 1px solid var(--border); border-radius: 999px;
+    }
+    .btn-ghost {
+      appearance: none; border: 1px solid var(--border); background: var(--card); color: var(--ink);
+      font-family: var(--font-sans); font-size: 0.78rem; font-weight: 600; padding: 5px 11px;
+      border-radius: 8px; cursor: pointer; transition: all 0.16s ease;
+    }
+    .btn-ghost:hover { border-color: var(--ink); transform: translateY(-1px); }
+
+    .progress-track { position: fixed; top: 54px; left: 0; right: 0; height: 3px; background: rgba(22,25,28,0.06); z-index: 99; }
+    .progress-bar { height: 100%; width: 8.33%; background: linear-gradient(90deg, var(--cobalt), var(--emerald)); transition: width 0.25s ease; }
+
+    /* Floating Arrows */
+    .nav-arrows { position: fixed; bottom: 20px; right: 22px; display: flex; gap: 8px; z-index: 95; }
+    .nav-arrow {
+      width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border-strong);
+      background: rgba(255,255,255,0.95); color: var(--ink); font-size: 1rem; cursor: pointer;
+      box-shadow: var(--shadow); display: grid; place-items: center; transition: all 0.16s ease;
+    }
+    .nav-arrow:hover { background: var(--ink); color: #fff; transform: translateY(-2px); }
+
+    /* Index Modal */
+    .index-overlay {
+      position: fixed; inset: 0; background: rgba(22,25,28,0.45); backdrop-filter: blur(4px);
+      z-index: 200; display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .index-overlay.open { display: flex; }
+    .index-modal {
+      background: var(--bg); border: 1px solid var(--border-strong); border-radius: 20px;
+      max-width: 660px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 24px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.22);
+    }
+    .index-list { display: grid; gap: 8px; margin-top: 14px; }
+    .index-item {
+      display: flex; align-items: center; gap: 12px; padding: 11px 14px; background: var(--card);
+      border: 1px solid var(--border); border-radius: 12px; text-decoration: none; color: var(--ink);
+      font-weight: 600; font-size: 0.92rem; transition: all 0.14s ease;
+    }
+    .index-item:hover { border-color: var(--cobalt); transform: translateX(4px); }
+    .index-num { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; color: var(--cobalt); background: var(--cobalt-soft); padding: 3px 8px; border-radius: 6px; }
+
+    /* Slide Layout */
+    main { padding-top: 54px; }
+    section.slide {
+      min-height: calc(100vh - 54px);
+      padding: 36px 24px 52px;
+      display: flex; align-items: center; justify-content: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .container { width: 100%; max-width: 1220px; margin: 0 auto; }
+
+    .slide-head {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 12px; margin-bottom: 22px;
+    }
+    .eyebrow {
+      font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700;
+      letter-spacing: 0.09em; text-transform: uppercase; color: var(--cobalt);
+      margin-bottom: 6px; display: block;
+    }
+    .eyebrow.emerald { color: var(--emerald); }
+    .eyebrow.amber { color: var(--amber); }
+
+    h1, h2 { font-family: var(--font-display); font-weight: 900; letter-spacing: -0.03em; line-height: 1.04; color: var(--ink); }
+    h1 { font-size: clamp(2.5rem, 5vw, 4.1rem); }
+    h2 { font-size: clamp(1.95rem, 3.5vw, 2.95rem); }
+    h3 { font-family: var(--font-display); font-size: 1.32rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.12; color: var(--ink); }
+
+    .subtitle { font-size: clamp(1.05rem, 1.45vw, 1.25rem); color: var(--muted); max-width: 680px; margin-top: 12px; font-weight: 500; }
+    .card-sub { font-size: 0.98rem; color: var(--muted); margin-top: 5px; font-weight: 500; line-height: 1.35; }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .grid-quad { display: grid; grid-template-columns: 1fr; gap: 20px; }
+
+    .phone-frame {
+      background: #16191c; border-radius: 28px; padding: 10px;
+      box-shadow: 0 22px 54px rgba(22, 25, 28, 0.18);
+      max-width: 310px; width: 100%; margin: 0 auto;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .phone-screen {
+      border-radius: 20px; overflow: hidden; background: #000;
+      aspect-ratio: 9 / 16; position: relative;
+    }
+    .phone-screen video {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .phone-caption {
+      text-align: center; color: rgba(246,244,239,0.85);
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+      padding: 8px 6px 2px; letter-spacing: 0.04em;
+    }
+
+    @media (min-width: 860px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .grid-2.stretch { align-items: stretch; }
+      .grid-2.hero-split { grid-template-columns: 0.85fr 1.15fr; gap: 34px; }
+      .grid-2.visual-heavy { grid-template-columns: 1.3fr 0.7fr; gap: 28px; }
+      .grid-2.right-heavy { grid-template-columns: 0.72fr 1.28fr; gap: 28px; }
+      .grid-2.demo-split { grid-template-columns: 1.35fr 0.65fr; gap: 28px; align-items: center; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+      .grid-quad { grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    }
+    @media (min-width: 580px) and (max-width: 859px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Visual Frames */
+    .art-frame {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden; box-shadow: 0 18px 46px rgba(22, 25, 28, 0.08);
+    }
+    .art-frame img { width: 100%; height: auto; display: block; object-fit: cover; }
+
+    .step-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
+    }
+    .step-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+    .step-card-body { padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px; }
+    .step-num { font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; color: var(--cobalt); letter-spacing: 0.06em; }
+    .step-card-body h3 { margin: 2px 0 0; font-size: 1.35rem; }
+    .step-card-body p { font-size: 0.98rem; color: var(--muted); font-weight: 500; line-height: 1.3; width: 100%; margin-top: 4px; }
+
+    /* Cards & Pills */
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px 20px; box-shadow: var(--shadow);
+    }
+    .card.flat { box-shadow: none; }
+    .card.cobalt-top { border-top: 4px solid var(--cobalt); }
+    .card.emerald-top { border-top: 4px solid var(--emerald); }
+    .card.amber-top { border-top: 4px solid var(--amber); }
+
+    .formula-bar {
+      background: var(--ink); color: #f6f4ef; border-radius: 14px; padding: 16px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .formula-eq {
+      font-family: var(--font-mono); font-size: clamp(1rem, 1.5vw, 1.25rem); font-weight: 700; color: #fff;
+    }
+    .formula-note { font-size: 0.92rem; color: rgba(246,244,239,0.78); font-weight: 500; }
+
+    .kpi-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 22px; }
+    @media (min-width: 640px) { .kpi-strip.cols-4 { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 640px) { .kpi-strip.cols-3 { grid-template-columns: repeat(3, 1fr); } }
+    .kpi-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 15px 17px;
+    }
+    .kpi-val { font-family: var(--font-display); font-size: 1.7rem; font-weight: 900; letter-spacing: -0.025em; line-height: 1.08; }
+    .kpi-val.cobalt { color: var(--cobalt); }
+    .kpi-val.emerald { color: var(--emerald); }
+    .kpi-val.amber { color: var(--amber); }
+    .kpi-label { font-size: 0.92rem; color: var(--muted); margin-top: 4px; font-weight: 600; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; background: var(--bg-soft); color: var(--ink);
+    }
+    .pill.cobalt { background: var(--cobalt-soft); color: var(--cobalt); }
+    .pill.emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .pill.amber { background: var(--amber-soft); color: var(--amber); }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--cobalt); color: #fff; border: none; border-radius: 10px;
+      padding: 10px 16px; font-size: 0.88rem; font-weight: 700; text-decoration: none;
+      cursor: pointer; transition: all 0.16s ease;
+    }
+    .btn-primary:hover { background: #1e40af; transform: translateY(-1px); }
+
+    /* Case Study Cards (Slide 03) */
+    .case-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 24px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .case-source {
+      font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; color: var(--muted);
+      padding-top: 12px; border-top: 1px solid var(--border);
+    }
+    .case-bullets {
+      list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 6px;
+    }
+    .case-bullets li {
+      font-size: 1rem; font-weight: 600; color: var(--ink); display: flex; align-items: baseline; gap: 8px;
+    }
+    .case-bullets li span { color: var(--muted); font-weight: 500; }
+
+    /* Matrix Cards (Slide 06) */
+    .matrix-panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 24px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 14px;
+    }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Interactive Portal Mockup (Slide 09) */
+    .portal-shell {
+      background: var(--card); border: 1px solid var(--border-strong); border-radius: 18px;
+      overflow: hidden; box-shadow: 0 20px 50px rgba(22,25,28,0.1);
+    }
+    .portal-bar {
+      background: #16191c; color: #fff; padding: 11px 18px;
+      display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem;
+    }
+    .portal-body { padding: 16px; background: #faf9f6; }
+    .portal-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .btn-urgent {
+      background: #b45309; color: #fff; border: none; border-radius: 9px;
+      padding: 8px 14px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-urgent:hover { background: #92400e; }
+    .topic-list { display: flex; flex-direction: column; gap: 8px; }
+    .topic-row {
+      background: #fff; border: 1px solid var(--border); border-radius: 11px;
+      padding: 10px 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .topic-row.urgent { border-color: rgba(180,83,9,0.45); background: #fffbeb; }
+    .topic-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topic-rank { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--muted); width: 24px; }
+    .topic-title { font-weight: 700; font-size: 0.92rem; }
+    .topic-meta { font-size: 0.78rem; color: var(--muted); display: flex; align-items: center; gap: 6px; margin-top: 2px; flex-wrap: wrap; }
+    .topic-btns { display: flex; gap: 4px; flex-shrink: 0; }
+    .icon-btn {
+      width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--ink); cursor: pointer; font-size: 0.82rem; display: grid; place-items: center;
+    }
+    .icon-btn:hover { background: var(--ink); color: #fff; }
+
+    /* Interactive CPM Calculator (Slide 11) */
+    .calc-box {
+      background: var(--card); border: 1px solid var(--border-strong); border-radius: 18px;
+      padding: 22px; box-shadow: var(--shadow);
+    }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 14px; }
+    .preset-btn {
+      border: 1px solid var(--border-strong); background: var(--bg); color: var(--ink);
+      font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700;
+      padding: 7px 13px; border-radius: 9px; cursor: pointer; transition: all 0.14s ease;
+    }
+    .preset-btn.active, .preset-btn:hover { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
+    input[type="range"].cpm-slider { width: 100%; accent-color: var(--cobalt); cursor: pointer; margin: 6px 0 16px; }
+    .calc-results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 600px) { .calc-results { grid-template-columns: 1fr; } }
+    .calc-stat { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 13px; }
+    .calc-stat.highlight { background: var(--emerald-soft); border-color: rgba(4,120,87,0.28); }
+    .calc-num { font-family: var(--font-display); font-size: 1.65rem; font-weight: 900; line-height: 1.1; }
+
+    /* Math strip */
+    .math-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .math-box { border-radius: 14px; padding: 14px 16px; border: 1px solid var(--border); background: var(--card); }
+    .math-box.win { background: var(--emerald-soft); border-color: rgba(4,120,87,0.25); }
+
+    .mt-16 { margin-top: 16px; }
+    .mt-20 { margin-top: 20px; }
+
+    @media print {
+      .topbar, .progress-track, .nav-arrows, .index-overlay { display: none !important; }
+      main { padding-top: 0; }
+      section.slide { min-height: auto; page-break-after: always; break-after: page; padding: 24px 10px; border-bottom: none; }
+      body { background: #fff; }
+      .card, .art-frame, .step-card, .case-card, .matrix-panel, .portal-shell, .calc-box { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>Cosa Pública</span>
+    </div>
+    <div class="topbar-controls">
+      <span class="counter" id="slideCounter">01 / 12</span>
+      <button class="btn-ghost" id="btnIndex">Índice</button>
+      <button class="btn-ghost" id="btnFullscreen">Pantalla completa</button>
+      <button class="btn-ghost" onclick="window.print()">PDF</button>
+    </div>
+  </header>
+  <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+
+  <!-- Floating Arrows -->
+  <div class="nav-arrows">
+    <button class="nav-arrow" id="prevBtn" aria-label="Anterior">←</button>
+    <button class="nav-arrow" id="nextBtn" aria-label="Siguiente">→</button>
+  </div>
+
+  <!-- Index Modal -->
+  <div class="index-overlay" id="indexOverlay">
+    <div class="index-modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="font-size:1.4rem;">Índice</h3>
+        <button class="btn-ghost" id="closeIndex">Cerrar ✕</button>
+      </div>
+      <div class="index-list" id="indexList"></div>
+    </div>
+  </div>
+
+  <main id="deck">
+
+    <!-- SLIDE 01: PORTADA -->
+    <section class="slide" data-title="El contenido es la plataforma de campaña">
+      <div class="container">
+        <div class="grid-2 hero-split">
+          <div>
+            <span class="eyebrow">01 · Cosa Pública</span>
+            <h1>El contenido es la plataforma de campaña.</h1>
+            <p class="subtitle">
+              Distribución política como sistema económico: <strong>oferta, demanda, probabilidad y activos visuales</strong>.
+            </p>
+            <div class="kpi-strip">
+              <div class="kpi-box">
+                <div class="kpi-val cobalt">Oferta</div>
+                <div class="kpi-label">y demanda, no suerte</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val">Escala</div>
+                <div class="kpi-label">50 voces &gt; 1 cuenta</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val amber">Debate</div>
+                <div class="kpi-label">Combustible algorítmico</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val emerald">Efecto Halo</div>
+                <div class="kpi-label">Alcance orgánico gratis</div>
+              </div>
+            </div>
+          </div>
+          <div class="art-frame">
+            <img src="assets/img/slide1-hero.jpg" alt="Una idea visual que rebota y se potencia en veinte escenarios distintos" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 02: EL CAMBIO DE ÉPOCA -->
+    <section class="slide" data-title="El cambio — Tarima, publicidad y TV quedaron atrás">
+      <div class="container">
+        <div class="slide-head">
+          <div>
+            <span class="eyebrow amber">02 · El Cambio de Época</span>
+            <h2>La tarima murió hace 30 años. La publicidad hace 20. La tele hace 10.</h2>
+          </div>
+          <span class="pill amber">«Ladran, Sancho, señal que cabalgamos»</span>
+        </div>
+
+        <div class="art-frame">
+          <img src="assets/img/slide2-contrast.jpg" alt="Contraste entre el viejo político de tarima y la red viva de decenas de discusiones simultáneas" />
+        </div>
+
+        <div class="grid-4 mt-16">
+          <div class="card flat">
+            <h3>Hace 30 años</h3>
+            <p class="card-sub">Murió la tarima y el discurso de plaza.</p>
+          </div>
+          <div class="card flat">
+            <h3>Hace 20 años</h3>
+            <p class="card-sub">Murió la publicidad tradicional y el cartel.</p>
+          </div>
+          <div class="card flat">
+            <h3>Hace 10 años</h3>
+            <p class="card-sub">Murió la televisión como dueño de la agenda.</p>
+          </div>
+          <div class="card flat cobalt-top">
+            <h3 style="color:var(--cobalt);">Hoy · Redes y debates</h3>
+            <p class="card-sub">Mercado abierto en tiempo real. Peor enemigo: la irrelevancia.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 03: EVIDENCIA EMPÍRICA (LULA 2022 + TRUMP 2024) -->
+    <section class="slide" data-title="Evidencia empírica — No es ideología, es física de redes">
+      <div class="container">
+        <div class="slide-head">
+          <div>
+            <span class="eyebrow emerald">03 · Evidencia Empírica · Campañas Recientes</span>
+            <h2>No es ideología. Es física de redes.</h2>
+            <p class="subtitle" style="margin-top:6px;">
+              Dos polos ideológicos opuestos ganaron elecciones decisivas aplicando exactamente la misma ley de distribución descentralizada.
+            </p>
+          </div>
+          <span class="pill emerald">Estudios verificados · 2022–2024</span>
+        </div>
+
+        <div class="grid-2 stretch">
+          <div class="case-card cobalt-top">
+            <div>
+              <span class="pill cobalt">Brasil · Elección 2022</span>
+              <h3 style="font-size:1.65rem; margin-top:10px;">Lula dio vuelta una elección que parecía perdida en redes</h3>
+              <ul class="case-bullets">
+                <li>→ <div>Red descentralizada de influencers <span>culturales y comentaristas en lugar de solo cuentas partidarias.</span></div></li>
+                <li>→ <div>Video corto en TikTok <span>y respuesta veloz a debates para cerrar la brecha digital.</span></div></li>
+                <li>→ <div>Traducción narrativa <span>de propuestas densas a lenguaje cotidiano y memes.</span></div></li>
+              </ul>
+            </div>
+            <div class="case-source">Fuentes: FGV DAPP (Sala de Democracia Digital) · Reuters Institute / University of Oxford</div>
+          </div>
+
+          <div class="case-card amber-top">
+            <div>
+              <span class="pill amber">Estados Unidos · Elección 2024</span>
+              <h3 style="font-size:1.65rem; margin-top:10px;">Trump ganó puenteando la TV con terceros que salieron a bancarlo</h3>
+              <ul class="case-bullets">
+                <li>→ <div>Ecosistema de podcasts y creadores <span>(Joe Rogan, Theo Von, Nelk Boys, Adin Ross) fuera de los medios tradicionales.</span></div></li>
+                <li>→ <div>Ejército de clippers y comentaristas <span>fragmentando y viralizando cada frase en TikTok, Reels y Shorts.</span></div></li>
+                <li>→ <div>Espacios «no políticos» <span>de humor, deporte y cultura donde el mensaje viajó sin fricción partidaria.</span></div></li>
+              </ul>
+            </div>
+            <div class="case-source">Fuentes: Pew Research Center · Harvard &amp; Columbia University Media Research</div>
+          </div>
+        </div>
+
+        <div class="grid-2 mt-16">
+          <div class="kpi-box" style="border-left: 4px solid var(--cobalt);">
+            <div class="kpi-val cobalt">~40% de los jóvenes</div>
+            <div class="kpi-label">Se informa regularmente a través de «news influencers» independientes, no de medios tradicionales (Pew Research Center).</div>
+          </div>
+          <div class="kpi-box" style="border-left: 4px solid var(--emerald);">
+            <div class="kpi-val emerald">Guardia crítica baja</div>
+            <div class="kpi-label">Los creadores de espacios no políticos ejercen un impacto desproporcionado porque la audiencia no percibe propaganda (Harvard / Columbia).</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 04: EL PRODUCTO (CONTENIDOS MULTI-PANTALLA) -->
+    <section class="slide" data-title="El producto — Una idea visual, todas las pantallas">
+      <div class="container">
+        <div class="slide-head">
+          <div>
+            <span class="eyebrow">04 · El Producto · Contenidos</span>
+            <h2>Una idea visual. Todas las pantallas.</h2>
+          </div>
+          <a class="btn-primary" href="https://superplantechnologies.github.io/oxigeno-buenos-aires/presentacion.html" target="_blank" rel="noopener">
+            Ver caso real: Oxígeno, Buenos Aires! ↗
+          </a>
+        </div>
+
+        <div class="grid-2 demo-split">
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="art-frame">
+              <img src="assets/img/slide3-multiscreen.jpg" alt="Mapa interactivo de Buenos Aires proyectado a celulares, estudio, blogs y auditorio" />
+            </div>
+            <div class="grid-2" style="gap:14px;">
+              <div class="card flat cobalt-top">
+                <span class="pill cobalt">Variable Constante</span>
+                <h3 style="margin-top:8px;">Identidad y propuesta</h3>
+                <p class="card-sub">Mapas, datos reales y estándar visual tipo <em>Oxígeno</em>.</p>
+              </div>
+              <div class="card flat amber-top">
+                <span class="pill amber">Variable Experimental</span>
+                <h3 style="margin-top:8px;">Formato del video</h3>
+                <p class="card-sub">Cambia cada semana según qué formato explota en redes.</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <video controls playsinline preload="metadata">
+                  <source src="assets/video/oxigeno-felix.mp4" type="video/mp4" />
+                  Tu navegador no soporta video HTML5.
+                </video>
+              </div>
+              <div class="phone-caption">▶ DEMO REAL · VIDEO SEMILLA #1 (58s)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 05: CIENCIA 1 — OFERTA, DEMANDA Y OUTLIERS -->
+    <section class="slide" data-title="Ciencia 1 — Oferta, demanda y Outliers">
+      <div class="container">
+        <div class="slide-head">
+          <div>
+            <span class="eyebrow">05 · Ciencia 1 · Economía de la Atención</span>
+            <h2>Oferta y demanda, no suerte.</h2>
+            <p class="subtitle" style="margin-top:6px;">
+              <strong>Nichos = Industrias · Formatos = Mercados.</strong> Ganamos importando formatos probados de otros rubros e idiomas antes de que se saturen localmente.
+            </p>
+          </div>
+          <span class="pill emerald">Arbitraje = Alta Demanda + Baja Oferta</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="art-frame">
+            <img src="assets/img/slide4-radar.jpg" alt="Radar IA escaneando grilla de videos y elevando tres outliers ganadores" />
+          </div>
+
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <h3>Curva de caducidad de un formato</h3>
+              <span class="pill cobalt">Velocidad = Ventaja</span>
+            </div>
+            <svg viewBox="0 0 520 215" width="100%" height="auto" aria-label="Curva de vida de un formato viral">
+              <defs>
+                <linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1d4ed8" stop-opacity="0.24" />
+                  <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <line x1="36" y1="180" x2="495" y2="180" stroke="#cbd5e1" stroke-width="1.2" />
+              <rect x="68" y="20" width="145" height="160" rx="8" fill="#047857" fill-opacity="0.09" />
+              <text x="140" y="40" text-anchor="middle" font-size="11" font-family="ui-monospace, monospace" font-weight="700" fill="#047857">VENTANA ABIERTA</text>
+              <text x="140" y="54" text-anchor="middle" font-size="10" font-family="Arial, sans-serif" font-weight="600" fill="#047857">Alta demanda · Baja oferta</text>
+              <path d="M 40 173 C 95 163, 128 70, 200 52 C 265 36, 315 106, 388 150 C 435 170, 468 176, 492 178 L 492 180 L 40 180 Z" fill="url(#gArea)" />
+              <path d="M 40 173 C 95 163, 128 70, 200 52 C 265 36, 315 106, 388 150 C 435 170, 468 176, 492 178" fill="none" stroke="#1d4ed8" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="142" cy="91" r="6" fill="#047857" stroke="#fff" stroke-width="2" />
+              <circle cx="212" cy="51" r="6" fill="#1d4ed8" stroke="#fff" stroke-width="2" />
+              <circle cx="388" cy="150" r="6" fill="#b45309" stroke="#fff" stroke-width="2" />
+              <text x="224" y="40" font-size="11.5" font-family="Arial, sans-serif" font-weight="700" fill="#16191c">Pico viral</text>
+              <text x="388" y="135" text-anchor="middle" font-size="11.5" font-family="Arial, sans-serif" font-weight="700" fill="#b45309">Saturación (todos copian)</text>
+              <text x="40" y="202" font-size="10" font-family="ui-monospace, monospace" font-weight="700" fill="#4b5259">RADAR IA MULTI-IDIOMA</text>
+              <text x="492" y="202" text-anchor="end" font-size="10" font-family="ui-monospace, monospace" font-weight="700" fill="#4b5259">EL FORMATO VENCE</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="formula-bar mt-16">
+          <div class="formula-eq">Outlier Score = Vistas del video / Mediana histórica ≥ 3×</div>
+          <div class="formula-note">Si una cuenta chica explota 10× su mediana, la prueba empírica es que ganó el <strong>formato</strong>, no la fama previa.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 06: CIENCIA 2 — MATRIZ ALCANCE VS PROFUNDIDAD (NUEVA) -->
+    <section class="slide" data-title="Ciencia 2 — Matriz Alcance vs. Profundidad">
+      <div class="container">
+        <div class="slide-head">
+          <div>
+            <span class="eyebrow">06 · Ciencia 2 · Diseño de Objetivos</span>
+            <h2>Alcance vs. Profundidad: nunca se mezclan métricas.</h2>
+          </div>
+          <span class="pill cobalt">El objetivo se fija ANTES de grabar</span>
+        </div>
+
+        <div class="grid-2 stretch">
+          <div class="matrix-panel amber-top">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="pill amber">EJE 1 · TOP OF FUNNEL</span>
+              <strong style="font-family:var(--font-mono); color:var(--amber); font-size:0.85rem;">VOLUMEN &amp; DEBATE</strong>
+            </div>
+            <h3 style="font-size:1.85rem; color:var(--amber);">Alcance (Reach)</h3>
+            <p class="card-sub" style="font-size:1.05rem;">Instalar el nombre y la agenda fuera de la burbuja propia.</p>
+            <div class="tag-row">
+              <span class="pill">Coyuntura del día</span>
+              <span class="pill">Formatos Outlier</span>
+              <span class="pill">Reacciones y debate</span>
+              <span class="pill">Crítica / Ironía</span>
+            </div>
+            <div class="kpi-box" style="margin-top:auto; background:var(--amber-soft); border-color:rgba(180,83,9,0.22);">
+              <div style="font-family:var(--font-mono); font-size:0.74rem; font-weight:700; color:var(--amber);">KPI QUE LO MIDE</div>
+              <div style="font-size:1.15rem; font-weight:800; margin-top:3px;">Vistas totales · Compartidos · Comentarios</div>
+            </div>
+          </div>
+
+          <div class="matrix-panel emerald-top">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="pill emerald">EJE 2 · CONVERSIÓN</span>
+              <strong style="font-family:var(--font-mono); color:var(--emerald); font-size:0.85rem;">AUTORIDAD &amp; VOTO</strong>
+            </div>
+            <h3 style="font-size:1.85rem; color:var(--emerald);">Profundidad (Depth)</h3>
+            <p class="card-sub" style="font-size:1.05rem;">Demostrar solvencia técnica, transformar atención en convicción.</p>
+            <div class="tag-row">
+              <span class="pill">Activos tipo Oxígeno</span>
+              <span class="pill">Mapas interactivos</span>
+              <span class="pill">Las 50 ideas</span>
+              <span class="pill">Antes / Después</span>
+            </div>
+            <div class="kpi-box" style="margin-top:auto; background:var(--emerald-soft); border-color:rgba(4,120,87,0.22);">
+              <div style="font-family:var(--font-mono); font-size:0.74rem; font-weight:700; color:var(--emerald);">KPI QUE LO MIDE</div>
+              <div style="font-size:1.15rem; font-weight:800; margin-top:3px;">Retención · Tiempo en pantalla · Guardados</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="formula-bar mt-16">
+          <div class="formula-eq">Alcance trae a la gente → Profundidad la convence</div>
+          <div class="formula-note">El error clásico es juzgar una propuesta profunda por vistas masivas, o un video de debate por profundidad técnica.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 07: CIENCIA 3 — PROBABILIDAD (N x p) + TRAMA HORIZONTAL -->
+    <section class="slide" data-title="Ciencia 3 — Probabilidad (N × p) y trama horizontal">
+      <div class="container">
+        <div class="slide-head">
+          <div>
+            <span class="eyebrow emerald">07 · Ciencia 3 · Probabilidad y Red Horizontal</span>
+            <h2>Sin centro único: una trama viva donde todo se potencia.</h2>
+          </div>
+          <span class="pill amber">Impactos esperados = N × p</span>
+        </div>
+
+        <div class="grid-2 visual-heavy">
+          <div class="art-frame">
+            <img src="assets/img/slide5-trama.jpg" alt="Trama horizontal no-concéntrica donde decenas de discusiones, medios, cafés, podcasts y pantallas se conectan y potencian mutuamente" />
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="math-strip">
+              <div class="math-box">
+                <div style="font-family:var(--font-mono); font-size:0.74rem; color:var(--muted); font-weight:700;">N=1 · p=90%</div>
+                <div style="font-family:var(--font-display); font-size:1.7rem; font-weight:900; margin-top:2px;">0,9 hits</div>
+              </div>
+              <div class="math-box win">
+                <div style="font-family:var(--font-mono); font-size:0.74rem; color:var(--emerald); font-weight:700;">N=50 · p=10%</div>
+                <div style="font-family:var(--font-display); font-size:1.7rem; font-weight:900; color:var(--emerald); margin-top:2px;">5,0+ hits</div>
+              </div>
+            </div>
+
+            <div class="card flat cobalt-top" style="padding:15px 18px;">
+              <h3 style="color:var(--cobalt);">Propios + Equipo</h3>
+              <p class="card-sub">Impulsa a colaboradores, no solo a sí mismo.</p>
+            </div>
+            <div class="card flat emerald-top" style="padding:15px 18px;">
+              <h3 style="color:var(--emerald);">Terceros (Efecto Red)</h3>
+              <p class="card-sub">Valida buenas ideas: «esto está bien».</p>
+            </div>
+            <div class="card flat amber-top" style="padding:15px 18px;">
+              <h3 style="color:var(--amber);">Responder críticas</h3>
+              <p class="card-sub">Entrar en la pelea dispara el Efecto Halo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 08: EL CICLO CIENTÍFICO SEMANAL (4 CUADRANTES GRANDES) -->
+    <section class="slide" data-title="El ciclo semanal — Hipótesis, prototipo, oleada y validación">
+      <div class="container" style="max-width: 1320px;">
+        <div class="slide-head">
+          <div>
+            <span class="eyebrow">08 · El Ciclo Científico Semanal</span>
+            <h2>Hipótesis, prototipo, distribución y validación.</h2>
+          </div>
+          <span class="pill cobalt">2 a 3 experimentos activos por semana</span>
+        </div>
+
+        <div class="grid-quad">
+          <div class="step-card">
+            <img src="assets/img/slide6-step1.jpg" alt="Paso 1: Hipótesis y Radar IA" />
+            <div class="step-card-body">
+              <div class="step-num">01 · HIPÓTESIS (RADAR IA)</div>
+              <h3>Tema #1 + Formato</h3>
+              <p>Cruzamos la prioridad del político con un formato <em>outlier</em> vigente.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <img src="assets/img/slide6-step2.jpg" alt="Paso 2: Prototipo visual y video semilla" />
+            <div class="step-card-body">
+              <div class="step-num">02 · PROTOTIPO (ACTIVO + VIDEO)</div>
+              <h3>Mapa + Semilla</h3>
+              <p>Félix produce el activo visual y el video semilla listo para redes y debate.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <img src="assets/img/slide6-step3.jpg" alt="Paso 3: Distribución en oleada" />
+            <div class="step-card-body">
+              <div class="step-num">03 · DISTRIBUCIÓN (OLEADA)</div>
+              <h3>Disparo en Red</h3>
+              <p>Publicación oficial + oleada coordinada de voces debatiendo en simultáneo.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <img src="assets/img/slide6-step4.jpg" alt="Paso 4: Validación y métricas" />
+            <div class="step-card-body">
+              <div class="step-num">04 · VALIDACIÓN (MÉTRICAS)</div>
+              <h3>Medir e Iterar</h3>
+              <p>Se escala lo que rompe la mediana y se descarta lo que se saturó.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 09: PORTAL PRIVADO INTERACTIVO -->
+    <section class="slide" data-title="Portal Privado — Cola de 50 ideas y coyuntura">
+      <div class="container">
+        <div class="slide-head">
+          <div>
+            <span class="eyebrow">09 · Portal Privado del Político</span>
+            <h2>Control total en 1 minuto por día.</h2>
+          </div>
+          <span class="pill cobalt">Login propio · Multi-colaborador · Modo Concierge</span>
+        </div>
+
+        <div class="grid-2 right-heavy">
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="card flat cobalt-top">
+              <h3 style="color:var(--cobalt);">50 ideas vivas</h3>
+              <p class="card-sub">Subimos tu Excel. Movés prioridades en 1 clic.</p>
+            </div>
+            <div class="card flat amber-top">
+              <h3 style="color:var(--amber);">Botón Coyuntura</h3>
+              <p class="card-sub">Subís un tema del día directo al #1.</p>
+            </div>
+            <div class="card flat emerald-top">
+              <h3 style="color:var(--emerald);">Modo Concierge</h3>
+              <p class="card-sub">Si no tenés tiempo, operamos todo por vos.</p>
+            </div>
+          </div>
+
+          <div class="portal-shell">
+            <div class="portal-bar">
+              <span><strong>COSA PÚBLICA</strong> · Portal Ejecutivo</span>
+              <span class="pill" style="background:rgba(255,255,255,0.14); color:#fff;">Demo interactiva</span>
+            </div>
+            <div class="portal-body">
+              <div class="portal-actions">
+                <strong style="font-size:0.95rem;">Prioridades (50 ideas)</strong>
+                <button class="btn-urgent" id="addCoyunturaBtn">🔥 + Coyuntura Urgente</button>
+              </div>
+              <div class="topic-list" id="topicList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: TABLERO CIENTÍFICO EN VIVO -->
+    <section class="slide" data-title="Tablero científico — Hit Rate, Halo y 3 capas">
+      <div class="container">
+        <div class="slide-head">
+          <div>
+            <span class="eyebrow emerald">10 · Daily Growth Dashboard</span>
+            <h2>Medición diaria en tres capas y control antifraude.</h2>
+          </div>
+          <span class="pill emerald">Links verificados · Detección de bots</span>
+        </div>
+
+        <div class="grid-2 visual-heavy">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+              <h3>Curva acumulada de alcance (30 días)</h3>
+              <div style="display:flex; gap:10px; font-size:0.78rem; font-family:var(--font-mono); font-weight:700;">
+                <span style="color:var(--cobalt);">● Propio</span>
+                <span style="color:var(--amber);">● Red</span>
+                <span style="color:var(--emerald);">● Halo Orgánico</span>
+              </div>
+            </div>
+            <svg viewBox="0 0 560 245" width="100%" height="auto" aria-label="Crecimiento acumulado en tres capas">
+              <line x1="40" y1="210" x2="535" y2="210" stroke="#cbd5e1" stroke-width="1.2" />
+              <line x1="40" y1="150" x2="535" y2="150" stroke="#e2e8f0" stroke-dasharray="4 4" />
+              <line x1="40" y1="90" x2="535" y2="90" stroke="#e2e8f0" stroke-dasharray="4 4" />
+              <line x1="40" y1="35" x2="535" y2="35" stroke="#e2e8f0" stroke-dasharray="4 4" />
+
+              <path d="M 45 202 C 150 185, 250 140, 360 85 C 430 52, 485 38, 530 28 L 530 210 L 45 210 Z" fill="#047857" fill-opacity="0.16" />
+              <path d="M 45 202 C 150 185, 250 140, 360 85 C 430 52, 485 38, 530 28" fill="none" stroke="#047857" stroke-width="3" />
+
+              <path d="M 45 204 C 150 192, 250 162, 360 125 C 430 102, 485 90, 530 82 L 530 210 L 45 210 Z" fill="#b45309" fill-opacity="0.18" />
+              <path d="M 45 204 C 150 192, 250 162, 360 125 C 430 102, 485 90, 530 82" fill="none" stroke="#b45309" stroke-width="2.5" />
+
+              <path d="M 45 206 C 150 200, 250 188, 360 174 C 430 165, 485 160, 530 156 L 530 210 L 45 210 Z" fill="#1d4ed8" fill-opacity="0.22" />
+              <path d="M 45 206 C 150 200, 250 188, 360 174 C 430 165, 485 160, 530 156" fill="none" stroke="#1d4ed8" stroke-width="2.5" />
+
+              <circle cx="530" cy="28" r="5" fill="#047857" />
+              <circle cx="530" cy="82" r="5" fill="#b45309" />
+              <circle cx="530" cy="156" r="5" fill="#1d4ed8" />
+
+              <text x="520" y="20" text-anchor="end" font-size="11.5" font-family="ui-monospace, monospace" font-weight="700" fill="#047857">540.000+ TOTAL CON HALO</text>
+              <text x="45" y="230" font-size="10.5" font-family="ui-monospace, monospace" font-weight="700" fill="#4b5259">DÍA 1</text>
+              <text x="285" y="230" text-anchor="middle" font-size="10.5" font-family="ui-monospace, monospace" font-weight="700" fill="#4b5259">DÍA 15</text>
+              <text x="530" y="230" text-anchor="end" font-size="10.5" font-family="ui-monospace, monospace" font-weight="700" fill="#4b5259">DÍA 30</text>
+            </svg>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="kpi-box" style="border-left:4px solid var(--emerald); background:var(--emerald-soft);">
+              <div class="kpi-val emerald">1,35× Halo</div>
+              <div class="kpi-label">Multiplicador orgánico sobre lo invertido</div>
+            </div>
+            <div class="kpi-box" style="border-left:4px solid var(--cobalt);">
+              <div class="kpi-val cobalt">Hit Rate</div>
+              <div class="kpi-label">% de formatos que superan 3× la mediana</div>
+            </div>
+            <div class="kpi-box" style="border-left:4px solid var(--amber);">
+              <div class="kpi-val amber">Antifraude</div>
+              <div class="kpi-label">URL real + ratio vistas/interacciones verificado</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: INVERSIÓN TRANSPARENTE Y SIMULADOR CPM (AL FINAL) -->
+    <section class="slide" data-title="Inversión — Estructura fija + Simulador de alcance CPM">
+      <div class="container">
+        <div class="slide-head">
+          <div>
+            <span class="eyebrow">11 · Inversión Transparente</span>
+            <h2>Estructura simple + Alcance por desempeño.</h2>
+          </div>
+          <span class="pill emerald">Referencia CPM: USD $2,50 / 1.000 vistas</span>
+        </div>
+
+        <div class="grid-2 right-heavy">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="card cobalt-top">
+              <span class="pill cobalt">Bloque A · Fijo</span>
+              <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:10px;">
+                <h3>Plataforma + Félix</h3>
+                <span style="font-family:var(--font-display); font-size:1.95rem; font-weight:900; color:var(--cobalt);">USD $600<small style="font-size:0.82rem; color:var(--muted);">/mes</small></span>
+              </div>
+              <p class="card-sub">
+                Portal + 2–3 videos semilla/sem + Radar IA.
+              </p>
+            </div>
+
+            <div class="card emerald-top">
+              <span class="pill emerald">Bloque B · Variable</span>
+              <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:10px;">
+                <h3>Amplificación</h3>
+                <span style="font-family:var(--font-display); font-size:1.75rem; font-weight:900; color:var(--emerald);">USD $2,50 <small style="font-size:0.8rem; color:var(--muted);">CPM</small></span>
+              </div>
+              <p class="card-sub">
+                100% auditable contra vistas reales.
+              </p>
+            </div>
+          </div>
+
+          <div class="calc-box">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h3>Simulador de alcance</h3>
+              <span class="pill cobalt">Mové el presupuesto</span>
+            </div>
+
+            <div class="preset-row">
+              <button class="preset-btn" data-budget="250">$250</button>
+              <button class="preset-btn" data-budget="500">$500</button>
+              <button class="preset-btn active" data-budget="1000">$1.000</button>
+              <button class="preset-btn" data-budget="2500">$2.500</button>
+            </div>
+
+            <label for="budgetSlider" style="font-size:0.86rem; color:var(--muted); display:flex; justify-content:space-between; font-weight:600;">
+              <span>Fondo de Amplificación:</span>
+              <strong id="sliderLabel" style="color:var(--ink); font-family:var(--font-mono);">USD $1.000</strong>
+            </label>
+            <input type="range" id="budgetSlider" class="cpm-slider" min="250" max="3000" step="50" value="1000" />
+
+            <div class="calc-results">
+              <div class="calc-stat highlight">
+                <div class="calc-num" id="calcViews" style="color:var(--emerald);">400.000</div>
+                <div class="kpi-label">Personas alcanzadas</div>
+              </div>
+              <div class="calc-stat">
+                <div class="calc-num" id="calcTotal">USD $1.600</div>
+                <div class="kpi-label">Total ($600 + Fondo)</div>
+              </div>
+              <div class="calc-stat">
+                <div class="calc-num" style="color:var(--cobalt);">+ Halo</div>
+                <div class="kpi-label">Orgánico extra gratis</div>
+              </div>
+            </div>
+
+            <div class="grid-3 mt-16" style="gap:10px;">
+              <div style="background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px 12px;">
+                <div style="font-family:var(--font-mono); font-size:0.74rem; color:var(--cobalt); font-weight:700;">MES 1</div>
+                <div style="font-size:0.84rem; color:var(--muted); font-weight:600;">Portal + 50 ideas + Red</div>
+              </div>
+              <div style="background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px 12px;">
+                <div style="font-family:var(--font-mono); font-size:0.74rem; color:var(--cobalt); font-weight:700;">MES 2</div>
+                <div style="font-size:0.84rem; color:var(--muted); font-weight:600;">Radar IA + Escala</div>
+              </div>
+              <div style="background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px 12px;">
+                <div style="font-family:var(--font-mono); font-size:0.74rem; color:var(--emerald); font-weight:700;">MES 3</div>
+                <div style="font-size:0.84rem; color:var(--muted); font-weight:600;">Efecto Halo consolidado</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: CIERRE VISUAL -->
+    <section class="slide" data-title="Próximo paso — Esta semana al aire">
+      <div class="container">
+        <div class="grid-2 hero-split">
+          <div>
+            <span class="eyebrow emerald">12 · Próximo Paso</span>
+            <h2>Esta semana al aire con la Idea #1.</h2>
+            <div style="display:flex; flex-direction:column; gap:12px; margin-top:24px;">
+              <div class="card flat" style="display:flex; align-items:center; gap:14px; padding:16px 18px;">
+                <span class="pill cobalt">01</span>
+                <h3 style="font-size:1.2rem;">Activar el Piloto de 90 días</h3>
+              </div>
+              <div class="card flat" style="display:flex; align-items:center; gap:14px; padding:16px 18px;">
+                <span class="pill cobalt">02</span>
+                <h3 style="font-size:1.2rem;">Cargar planilla de 50 ideas + equipo</h3>
+              </div>
+              <div class="card flat emerald-top" style="display:flex; align-items:center; gap:14px; padding:16px 18px;">
+                <span class="pill emerald">03</span>
+                <h3 style="font-size:1.2rem;">Lanzar «Oxígeno, Buenos Aires!»</h3>
+              </div>
+            </div>
+          </div>
+          <div class="art-frame">
+            <img src="assets/img/slide10-closing.jpg" alt="Buenos Aires renovada al amanecer con arbolado nativo y el Obelisco" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('section.slide'));
+      const total = slides.length;
+      const counterEl = document.getElementById('slideCounter');
+      const progressBar = document.getElementById('progressBar');
+      const indexOverlay = document.getElementById('indexOverlay');
+      const indexList = document.getElementById('indexList');
+      let currentIdx = 0;
+
+      slides.forEach((slide, i) => {
+        const num = String(i + 1).padStart(2, '0');
+        const title = slide.getAttribute('data-title') || `Slide ${num}`;
+        const a = document.createElement('a');
+        a.href = '#';
+        a.className = 'index-item';
+        a.innerHTML = `<span class="index-num">${num}</span><span>${title}</span>`;
+        a.addEventListener('click', (e) => { e.preventDefault(); indexOverlay.classList.remove('open'); goToSlide(i); });
+        indexList.appendChild(a);
+      });
+
+      function updateUI(idx) {
+        currentIdx = Math.max(0, Math.min(total - 1, idx));
+        counterEl.textContent = `${String(currentIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+        progressBar.style.width = `${((currentIdx + 1) / total) * 100}%`;
+      }
+
+      function goToSlide(idx) {
+        const target = Math.max(0, Math.min(total - 1, idx));
+        slides[target].scrollIntoView({ behavior: 'smooth', block: 'start' });
+        updateUI(target);
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
+            const idx = slides.indexOf(entry.target);
+            if (idx !== -1) updateUI(idx);
+          }
+        });
+      }, { threshold: [0.45, 0.7] });
+      slides.forEach((s) => observer.observe(s));
+
+      document.getElementById('prevBtn').addEventListener('click', () => goToSlide(currentIdx - 1));
+      document.getElementById('nextBtn').addEventListener('click', () => goToSlide(currentIdx + 1));
+      document.getElementById('btnIndex').addEventListener('click', () => indexOverlay.classList.add('open'));
+      document.getElementById('closeIndex').addEventListener('click', () => indexOverlay.classList.remove('open'));
+      indexOverlay.addEventListener('click', (e) => { if (e.target === indexOverlay) indexOverlay.classList.remove('open'); });
+      document.getElementById('btnFullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT') return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); goToSlide(currentIdx + 1); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goToSlide(currentIdx - 1); }
+        else if (e.key === 'Escape') indexOverlay.classList.remove('open');
+      });
+
+      // Slide 09 Interactive Queue (with Alcance / Profundidad badges)
+      const topicListEl = document.getElementById('topicList');
+      const addCoyunturaBtn = document.getElementById('addCoyunturaBtn');
+      let topics = [
+        { title: 'Oxígeno, Buenos Aires! — Microcentro → Biocentro', goal: 'Profundidad', goalClass: 'emerald', tag: 'Mapa Interactivo + Video #1', urgent: false },
+        { title: 'Corredores escolares con monitoreo inteligente', goal: 'Profundidad', goalClass: 'emerald', tag: 'Planilla 50 Ideas', urgent: false },
+        { title: 'Reconversión de oficinas vacías sin gasto fiscal', goal: 'Alcance', goalClass: 'amber', tag: 'Planilla 50 Ideas', urgent: false },
+        { title: 'Habilitaciones PyME en 48 horas', goal: 'Profundidad', goalClass: 'emerald', tag: 'Planilla 50 Ideas', urgent: false }
+      ];
+      let cIdx = 0;
+      const coyunturas = [
+        '🔥 Coyuntura Hoy: Debate transporte y tránsito en el Centro',
+        '🔥 Coyuntura Hoy: Postura frente al presupuesto urbano 2027'
+      ];
+
+      function renderTopics() {
+        topicListEl.innerHTML = '';
+        topics.forEach((t, i) => {
+          const row = document.createElement('div');
+          row.className = 'topic-row' + (t.urgent ? ' urgent' : '');
+          row.innerHTML = `
+            <div class="topic-left">
+              <span class="topic-rank">#${i + 1}</span>
+              <div>
+                <div class="topic-title">${t.title}</div>
+                <div class="topic-meta">
+                  <span class="pill ${t.goalClass}" style="padding:2px 8px; font-size:0.68rem;">${t.goal}</span>
+                  <span>${t.tag}</span>
+                </div>
+              </div>
+            </div>
+            <div class="topic-btns">
+              <button class="icon-btn" data-dir="-1" data-idx="${i}">↑</button>
+              <button class="icon-btn" data-dir="1" data-idx="${i}">↓</button>
+            </div>`;
+          topicListEl.appendChild(row);
+        });
+        topicListEl.querySelectorAll('.icon-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-idx'));
+            const swap = idx + Number(btn.getAttribute('data-dir'));
+            if (swap >= 0 && swap < topics.length) { [topics[idx], topics[swap]] = [topics[swap], topics[idx]]; renderTopics(); }
+          });
+        });
+      }
+      addCoyunturaBtn.addEventListener('click', () => {
+        topics.unshift({ title: coyunturas[cIdx++ % coyunturas.length], goal: 'Alcance', goalClass: 'amber', tag: 'Prioridad Máxima · 24 hs', urgent: true });
+        if (topics.length > 5) topics.pop();
+        renderTopics();
+      });
+      renderTopics();
+
+      // Slide 11 Interactive CPM Calculator
+      const slider = document.getElementById('budgetSlider');
+      const sliderLabel = document.getElementById('sliderLabel');
+      const calcViews = document.getElementById('calcViews');
+      const calcTotal = document.getElementById('calcTotal');
+      const presetBtns = Array.from(document.querySelectorAll('.preset-btn'));
+
+      function updateCalc(budget) {
+        const b = Number(budget);
+        const views = Math.round((b / 2.5) * 1000);
+        slider.value = b;
+        sliderLabel.textContent = `USD $${b.toLocaleString('es-AR')}`;
+        calcViews.textContent = views.toLocaleString('es-AR');
+        calcTotal.textContent = `USD $${(600 + b).toLocaleString('es-AR')}`;
+        presetBtns.forEach((btn) => btn.classList.toggle('active', Number(btn.getAttribute('data-budget')) === b));
+      }
+      slider.addEventListener('input', (e) => updateCalc(e.target.value));
+      presetBtns.forEach((btn) => btn.addEventListener('click', () => updateCalc(btn.getAttribute('data-budget'))));
+      updateCalc(1000);
+    })();
+  </script>
+</body>
+</html>
