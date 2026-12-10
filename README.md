@@ -6,7 +6,7 @@ Plataforma propia de inteligencia de formatos, producción asistida por IA y dis
 
 ## Presentación y Documentación
 
-- [presentacion.html](./presentacion.html) — Presentación ejecutiva responsive en HTML5 (10 slides con simulador interactivo de CPM y demo del Portal Privado). URL en GitHub Pages: `https://superplantechnologies.github.io/cosapublica/presentacion.html`
+- [presentacion.html](./presentacion.html) — Presentación ejecutiva responsive en HTML5 (12 slides: evidencia empírica, método científico de distribución en red, activos visuales y simulador interactivo de CPM). URL en GitHub Pages: `https://superplantechnologies.github.io/cosapublica/presentacion.html`
 - [ESPECIFICACION_FUNDACIONAL.md](./ESPECIFICACION_FUNDACIONAL.md) — Visión estratégica, análisis competitivo, arquitectura multi-político, especificación de los 6 módulos, modelo de datos, propuesta económica y roadmap de 90 días.
 
 ## Estado del Proyecto
