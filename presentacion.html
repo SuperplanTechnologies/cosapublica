@@ -121,12 +121,32 @@
     .grid-4 { display: grid; grid-template-columns: 1fr; gap: 14px; }
     .grid-quad { display: grid; grid-template-columns: 1fr; gap: 20px; }
 
+    .phone-frame {
+      background: #16191c; border-radius: 28px; padding: 10px;
+      box-shadow: 0 22px 54px rgba(22, 25, 28, 0.18);
+      max-width: 310px; width: 100%; margin: 0 auto;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .phone-screen {
+      border-radius: 20px; overflow: hidden; background: #000;
+      aspect-ratio: 9 / 16; position: relative;
+    }
+    .phone-screen video {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .phone-caption {
+      text-align: center; color: rgba(246,244,239,0.85);
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+      padding: 8px 6px 2px; letter-spacing: 0.04em;
+    }
+
     @media (min-width: 860px) {
       .grid-2 { grid-template-columns: 1fr 1fr; gap: 28px; }
       .grid-2.stretch { align-items: stretch; }
       .grid-2.hero-split { grid-template-columns: 0.85fr 1.15fr; gap: 34px; }
       .grid-2.visual-heavy { grid-template-columns: 1.3fr 0.7fr; gap: 28px; }
       .grid-2.right-heavy { grid-template-columns: 0.72fr 1.28fr; gap: 28px; }
+      .grid-2.demo-split { grid-template-columns: 1.35fr 0.65fr; gap: 28px; align-items: center; }
       .grid-3 { grid-template-columns: repeat(3, 1fr); }
       .grid-4 { grid-template-columns: repeat(4, 1fr); }
       .grid-quad { grid-template-columns: repeat(2, 1fr); gap: 22px; }
@@ -469,26 +489,34 @@
           </a>
         </div>
 
-        <div class="grid-2 visual-heavy">
-          <div class="art-frame">
-            <img src="assets/img/slide3-multiscreen.jpg" alt="Mapa interactivo de Buenos Aires proyectado a celulares, estudio, blogs y auditorio" />
+        <div class="grid-2 demo-split">
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="art-frame">
+              <img src="assets/img/slide3-multiscreen.jpg" alt="Mapa interactivo de Buenos Aires proyectado a celulares, estudio, blogs y auditorio" />
+            </div>
+            <div class="grid-2" style="gap:14px;">
+              <div class="card flat cobalt-top">
+                <span class="pill cobalt">Variable Constante</span>
+                <h3 style="margin-top:8px;">Identidad y propuesta</h3>
+                <p class="card-sub">Mapas, datos reales y estándar visual tipo <em>Oxígeno</em>.</p>
+              </div>
+              <div class="card flat amber-top">
+                <span class="pill amber">Variable Experimental</span>
+                <h3 style="margin-top:8px;">Formato del video</h3>
+                <p class="card-sub">Cambia cada semana según qué formato explota en redes.</p>
+              </div>
+            </div>
           </div>
 
-          <div style="display:flex; flex-direction:column; gap:12px;">
-            <div class="card cobalt-top">
-              <span class="pill cobalt">Variable Constante</span>
-              <h3 style="margin-top:8px;">Identidad y propuesta</h3>
-              <p class="card-sub">Mapas, datos reales y estándar visual tipo <em>Oxígeno</em>.</p>
-            </div>
-            <div class="card amber-top">
-              <span class="pill amber">Variable Experimental</span>
-              <h3 style="margin-top:8px;">Formato del video</h3>
-              <p class="card-sub">Cambia cada semana según qué formato explota en redes.</p>
-            </div>
-            <div class="card emerald-top">
-              <span class="pill emerald">Multi-Pantalla</span>
-              <h3 style="margin-top:8px;">Redes · Blogs · Streaming</h3>
-              <p class="card-sub">Un activo interactivo listo para debatir y compartir en cualquier lugar.</p>
+          <div>
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <video controls playsinline preload="metadata">
+                  <source src="assets/video/oxigeno-felix.mp4" type="video/mp4" />
+                  Tu navegador no soporta video HTML5.
+                </video>
+              </div>
+              <div class="phone-caption">▶ DEMO REAL · VIDEO SEMILLA #1 (58s)</div>
             </div>
           </div>
         </div>
