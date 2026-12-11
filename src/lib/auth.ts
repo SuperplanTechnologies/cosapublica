@@ -105,8 +105,11 @@ export async function ensureAuthTables(): Promise<boolean> {
       "role" TEXT,
       "status" TEXT NOT NULL DEFAULT 'pending',
       "expiresAt" TIMESTAMPTZ NOT NULL,
+      "createdAt" TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       "inviterId" TEXT NOT NULL REFERENCES "user"("id") ON DELETE CASCADE
     );
+
+    ALTER TABLE "invitation" ADD COLUMN IF NOT EXISTS "createdAt" TIMESTAMPTZ NOT NULL DEFAULT NOW();
   `);
 
   authTablesReady = true;
