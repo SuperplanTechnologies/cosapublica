@@ -203,21 +203,21 @@ export default function AdminControlTowerPage() {
   return (
     <AuthGuard requireAdmin>
     <div className="min-h-screen flex flex-col">
-      {/* Header */}
+      {/* Header (100% Mobile-Responsive) */}
       <header className="border-b border-black/10 bg-[#16191c] text-white sticky top-0 z-20">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <ShieldCheck className="w-5 h-5 text-[#60a5fa]" />
-            <div>
-              <div className="font-black text-sm tracking-wide uppercase">
-                Cosa Pública · Torre de Control (Super-Admin)
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <ShieldCheck className="w-5 h-5 text-[#60a5fa] shrink-0" />
+            <div className="min-w-0">
+              <div className="font-black text-sm tracking-wide uppercase truncate">
+                Cosa Pública · Super-Admin
               </div>
-              <div className="text-[11px] font-mono text-white/65">
+              <div className="text-[11px] font-mono text-white/65 hidden sm:block">
                 Gestión Multi-Político · Modo Concierge · CRM de Amplificadores
               </div>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span
               className={`font-mono text-[11px] font-bold px-2.5 py-1 rounded-full ${
                 dataSource === "supabase"
@@ -225,17 +225,17 @@ export default function AdminControlTowerPage() {
                   : "bg-[#b45309] text-white"
               }`}
             >
-              ● {dataSource === "supabase" ? "Supabase Live" : "Modo Local"}
+              ● {dataSource === "supabase" ? "Supabase Live" : "Local"}
             </span>
             <Link
               href="/admin/radar"
               className="text-xs font-bold px-3 py-1.5 rounded-lg bg-[#047857] text-white hover:bg-[#065f46] transition"
             >
-              📡 Radar Outliers (Félix)
+              📡 Radar
             </Link>
             <a
               href="/presentacion.html"
-              className="text-xs font-bold px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20"
+              className="text-xs font-bold px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 hidden sm:inline-block"
             >
               Presentación ↗
             </a>

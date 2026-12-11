@@ -62,6 +62,11 @@ export default function OutlierRadarPage() {
   const [claudeOutlier, setClaudeOutlier] = useState<OutlierVideo | null>(null);
   const [copiedPrompt, setCopiedPrompt] = useState(false);
 
+  // Quick YouTube Auto-Scanner
+  const [scanInput, setScanInput] = useState("@NotJustBikes");
+  const [scanLang, setScanLang] = useState("EN");
+  const [scanning, setScanning] = useState(false);
+
   // New Outlier Form
   const [oTitle, setOTitle] = useState("");
   const [oUrl, setOUrl] = useState("");
@@ -122,6 +127,39 @@ export default function OutlierRadarPage() {
     if (langFilter === "ALL") return outliers;
     return outliers.filter((o) => o.language === langFilter);
   }, [outliers, langFilter]);
+
+  async function handleScanYouTube(handleOrUrl: string, language = "EN", accountId?: string) {
+    if (!handleOrUrl.trim()) return;
+    setScanning(true);
+    try {
+      const res = await fetch("/api/radar/scan", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ handleOrUrl, language, accountId, minScore: 2.0 }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        channelName?: string;
+        totalScanned?: number;
+        medianViews?: number;
+        savedCount?: number;
+        error?: string;
+      };
+      if (!data.ok) {
+        showToast(`⚠ ${data.error || "No se pudo escanear el canal."}`);
+      } else {
+        showToast(
+          `✓ ${data.channelName}: ${data.totalScanned} videos analizados (mediana ${data.medianViews?.toLocaleString("es-AR")}) · ${data.savedCount} outliers guardados.`
+        );
+        await refreshRadar();
+        setTab("outliers");
+      }
+    } catch {
+      showToast("⚠ Error de red al escanear YouTube.");
+    } finally {
+      setScanning(false);
+    }
+  }
 
   async function handleAddOutlier(e: React.FormEvent) {
     e.preventDefault();
@@ -258,17 +296,17 @@ export default function OutlierRadarPage() {
   return (
     <AuthGuard requireAdmin>
       <div className="min-h-screen flex flex-col">
-        {/* Header */}
+        {/* Header (Mobile-Responsive) */}
         <header className="border-b border-black/10 bg-[#16191c] text-white sticky top-0 z-20">
-          <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <Radar className="w-5 h-5 text-[#34d399]" />
-              <div>
-                <div className="font-black text-sm tracking-wide uppercase">
-                  Radar de Outliers IA · Estudio de Félix
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <Radar className="w-5 h-5 text-[#34d399] shrink-0" />
+              <div className="min-w-0">
+                <div className="font-black text-sm tracking-wide uppercase truncate">
+                  Radar de Outliers IA · Félix
                 </div>
-                <div className="text-[11px] font-mono text-white/65">
-                  Outlier Score = Vistas / Mediana ≥ 3× · Formatos de otros rubros e idiomas
+                <div className="text-[11px] font-mono text-white/65 hidden sm:block">
+                  Outlier Score = Vistas / Mediana ≥ 3× · Escáner YouTube + Watchlist Multi-Idioma
                 </div>
               </div>
             </div>
@@ -277,7 +315,7 @@ export default function OutlierRadarPage() {
                 href="/admin"
                 className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20"
               >
-                <ArrowLeft className="w-3.5 h-3.5" /> Torre Admin
+                <ArrowLeft className="w-3.5 h-3.5" /> Admin
               </Link>
             </div>
           </div>
@@ -335,6 +373,48 @@ export default function OutlierRadarPage() {
             </div>
           ) : tab === "outliers" ? (
             <>
+              {/* Live YouTube Auto-Scanner Bar */}
+              <div className="bg-[#16191c] text-white rounded-2xl p-5 space-y-3 shadow-md">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#34d399]">
+                      ⚡ Escáner Automático en Vivo (Gratis · Sin API Key)
+                    </span>
+                    <h2 className="text-xl text-white mt-0.5">Escanear cualquier canal de YouTube ahora</h2>
+                  </div>
+                  <span className="font-mono text-[11px] text-white/65">
+                    Calcula mediana real y guarda outliers ≥ 2× en Supabase
+                  </span>
+                </div>
+                <div className="flex flex-col sm:flex-row gap-2.5">
+                  <input
+                    type="text"
+                    value={scanInput}
+                    onChange={(e) => setScanInput(e.target.value)}
+                    placeholder="@handle o URL de YouTube (ej. @NotJustBikes, @GregIsenberg)"
+                    className="flex-1 px-3.5 py-2.5 rounded-xl bg-white text-[#16191c] text-sm font-medium"
+                  />
+                  <select
+                    value={scanLang}
+                    onChange={(e) => setScanLang(e.target.value)}
+                    className="px-3 py-2.5 rounded-xl bg-white text-[#16191c] text-sm font-bold"
+                  >
+                    <option value="EN">EN</option>
+                    <option value="ES">ES</option>
+                    <option value="PT">PT</option>
+                  </select>
+                  <button
+                    type="button"
+                    disabled={scanning}
+                    onClick={() => handleScanYouTube(scanInput, scanLang)}
+                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#047857] hover:bg-[#059669] text-white text-sm font-bold disabled:opacity-50 cursor-pointer"
+                  >
+                    <Radar className="w-4 h-4" />
+                    {scanning ? "Escaneando..." : "Escanear ahora"}
+                  </button>
+                </div>
+              </div>
+
               {/* Register New Outlier Form */}
               <form
                 onSubmit={handleAddOutlier}
@@ -658,12 +738,22 @@ export default function OutlierRadarPage() {
                         <td className="p-4 font-mono font-bold">
                           {acc.median_views.toLocaleString("es-AR")}
                         </td>
-                        <td className="p-4 text-right">
+                        <td className="p-4 text-right space-x-2 whitespace-nowrap">
+                          {acc.platform === "YouTube" && (
+                            <button
+                              type="button"
+                              disabled={scanning}
+                              onClick={() => handleScanYouTube(acc.handle, acc.language, acc.id)}
+                              className="px-2.5 py-1 rounded-lg bg-[#047857] text-white text-xs font-bold hover:bg-[#065f46] disabled:opacity-50 cursor-pointer"
+                            >
+                              Escanear
+                            </button>
+                          )}
                           <button
                             onClick={() => handleDeleteAccount(acc.id)}
                             className="text-[#4b5259] hover:text-red-600 cursor-pointer"
                           >
-                            <Trash2 className="w-4 h-4" />
+                            <Trash2 className="w-4 h-4 inline" />
                           </button>
                         </td>
                       </tr>
