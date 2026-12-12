@@ -10,6 +10,7 @@ import {
   distributionWaves,
   amplifierAssignments,
 } from "@/db/schema";
+import { sql } from "drizzle-orm";
 import type {
   AppState,
   PoliticianTenant,
@@ -21,6 +22,20 @@ import type {
   WaveAssignment,
 } from "@/lib/store";
 
+let atipicosMigrated = false;
+
+async function ensureAtipicosColumns(db: NonNullable<ReturnType<typeof getDb>>) {
+  if (atipicosMigrated) return;
+  await db.execute(sql`
+    ALTER TABLE amplifiers ADD COLUMN IF NOT EXISTS lifecycle_status TEXT NOT NULL DEFAULT 'activo';
+    ALTER TABLE amplifiers ADD COLUMN IF NOT EXISTS stance TEXT NOT NULL DEFAULT 'debate';
+    ALTER TABLE amplifiers ADD COLUMN IF NOT EXISTS creator_rules TEXT NOT NULL DEFAULT '';
+    ALTER TABLE amplifiers ADD COLUMN IF NOT EXISTS continuity_weeks INTEGER NOT NULL DEFAULT 1;
+    ALTER TABLE amplifiers ADD COLUMN IF NOT EXISTS legal_reviewed BOOLEAN NOT NULL DEFAULT FALSE;
+  `);
+  atipicosMigrated = true;
+}
+
 export async function GET() {
   const db = getDb();
   if (!db) {
@@ -28,16 +43,18 @@ export async function GET() {
   }
 
   try {
-    const [polRows, colRows, assetRows, topicRows, ampRows, waveRows, asgRows] =
+    await ensureAtipicosColumns(db);
+    const [polRows, colRows, assetRows, topicRows, ampRowsRaw, waveRows, asgRows] =
       await Promise.all([
         db.select().from(politicians).orderBy(asc(politicians.createdAt)),
         db.select().from(collaborators).orderBy(asc(collaborators.createdAt)),
         db.select().from(strategicAssets).orderBy(asc(strategicAssets.createdAt)),
         db.select().from(topicBacklog).orderBy(asc(topicBacklog.priorityOrder)),
-        db.select().from(amplifiers).orderBy(asc(amplifiers.createdAt)),
+        db.execute(sql`SELECT * FROM amplifiers ORDER BY created_at ASC`),
         db.select().from(distributionWaves).orderBy(desc(distributionWaves.createdAt)),
         db.select().from(amplifierAssignments).orderBy(asc(amplifierAssignments.createdAt)),
       ]);
+    const ampRows = ampRowsRaw.rows as Array<Record<string, unknown>>;
 
     const assignmentsByWave = new Map<string, WaveAssignment[]>();
     asgRows.forEach((a) => {
@@ -98,16 +115,21 @@ export async function GET() {
         createdBy: t.createdBy as TopicItem["createdBy"],
       })),
       amplifiers: ampRows.map((a) => ({
-        id: a.id,
-        name: a.name,
-        handle: a.handle,
-        platform: a.platform as Amplifier["platform"],
-        niche: a.niche,
-        medianViews: a.medianViews,
-        baseFeeUsd: a.baseFeeUsd,
-        bonusCpmUsd: Number(a.bonusCpmUsd),
-        hitRatePct: a.hitRatePct,
-        active: a.active,
+        id: String(a.id),
+        name: String(a.name),
+        handle: String(a.handle),
+        platform: String(a.platform) as Amplifier["platform"],
+        niche: String(a.niche),
+        medianViews: Number(a.median_views ?? 15000),
+        baseFeeUsd: Number(a.base_fee_usd ?? 30),
+        bonusCpmUsd: Number(a.bonus_cpm_usd ?? 1.5),
+        hitRatePct: Number(a.hit_rate_pct ?? 20),
+        active: Boolean(a.active ?? true),
+        lifecycleStatus: (String(a.lifecycle_status || "activo")) as Amplifier["lifecycleStatus"],
+        stance: (String(a.stance || "debate")) as Amplifier["stance"],
+        creatorRules: String(a.creator_rules || ""),
+        continuityWeeks: Number(a.continuity_weeks ?? 1),
+        legalReviewed: Boolean(a.legal_reviewed ?? false),
       })),
       waves: waveRows.map((w) => ({
         id: w.id,
@@ -246,19 +268,28 @@ export async function POST(req: NextRequest) {
       }
 
       case "add_amplifier": {
+        await ensureAtipicosColumns(db);
         const a = payload as unknown as Amplifier;
-        await db.insert(amplifiers).values({
-          id: a.id,
-          name: a.name,
-          handle: a.handle,
-          platform: a.platform,
-          niche: a.niche,
-          medianViews: a.medianViews,
-          baseFeeUsd: a.baseFeeUsd,
-          bonusCpmUsd: String(a.bonusCpmUsd),
-          hitRatePct: a.hitRatePct,
-          active: a.active,
-        });
+        await db.execute(sql`
+          INSERT INTO amplifiers (id, name, handle, platform, niche, median_views, base_fee_usd, bonus_cpm_usd, hit_rate_pct, active, lifecycle_status, stance, creator_rules, continuity_weeks, legal_reviewed)
+          VALUES (${a.id}, ${a.name}, ${a.handle}, ${a.platform}, ${a.niche}, ${a.medianViews}, ${a.baseFeeUsd}, ${String(a.bonusCpmUsd)}, ${a.hitRatePct}, ${a.active}, ${a.lifecycleStatus || "alta_reciente"}, ${a.stance || "critico"}, ${a.creatorRules || ""}, ${a.continuityWeeks ?? 1}, ${Boolean(a.legalReviewed)})
+        `);
+        break;
+      }
+
+      case "update_amplifier": {
+        await ensureAtipicosColumns(db);
+        const { id, lifecycleStatus, legalReviewed } = payload as {
+          id: string;
+          lifecycleStatus?: string;
+          legalReviewed?: boolean;
+        };
+        if (lifecycleStatus !== undefined) {
+          await db.execute(sql`UPDATE amplifiers SET lifecycle_status = ${lifecycleStatus}, active = ${lifecycleStatus !== "baja"} WHERE id = ${id}`);
+        }
+        if (legalReviewed !== undefined) {
+          await db.execute(sql`UPDATE amplifiers SET legal_reviewed = ${legalReviewed} WHERE id = ${id}`);
+        }
         break;
       }
 

@@ -32,6 +32,7 @@ import {
   TopicStatus,
   fetchLiveState,
   generateClaudeBrief,
+  generatePisoPack,
   saveState,
   syncMutation,
 } from "@/lib/store";
@@ -52,8 +53,9 @@ export default function PortalWorkspace({ slug, impersonating = false }: PortalW
   const [coyunturaText, setCoyunturaText] = useState("");
   const [showCoyunturaBox, setShowCoyunturaBox] = useState(false);
 
-  // Brief Modal
+  // Brief / Pack Piso Modal
   const [briefTopic, setBriefTopic] = useState<TopicItem | null>(null);
+  const [briefMode, setBriefMode] = useState<"claude" | "piso">("claude");
   const [copiedBrief, setCopiedBrief] = useState(false);
 
   // Asset form
@@ -404,12 +406,31 @@ export default function PortalWorkspace({ slug, impersonating = false }: PortalW
   }
 
   const activeBriefText = briefTopic
-    ? generateClaudeBrief(
-        politician,
-        briefTopic,
-        assets.find((a) => a.id === briefTopic.assetId)
-      )
+    ? briefMode === "piso"
+      ? generatePisoPack(
+          politician,
+          briefTopic,
+          assets.find((a) => a.id === briefTopic.assetId)
+        )
+      : generateClaudeBrief(
+          politician,
+          briefTopic,
+          assets.find((a) => a.id === briefTopic.assetId)
+        )
     : "";
+
+  const atipicosStats = useMemo(() => {
+    const list = state?.amplifiers ?? [];
+    const activos = list.filter((a) => (a.lifecycleStatus || "activo") === "activo").length;
+    const altas = list.filter((a) => a.lifecycleStatus === "alta_reciente").length;
+    const bajas = list.filter((a) => a.lifecycleStatus === "baja").length;
+    const legalOk = list.filter((a) => a.legalReviewed).length;
+    const avgContinuity =
+      list.length > 0
+        ? (list.reduce((s, a) => s + (a.continuityWeeks ?? 1), 0) / list.length).toFixed(1)
+        : "0";
+    return { total: list.length, activos, altas, bajas, legalOk, avgContinuity };
+  }, [state]);
 
   return (
     <AuthGuard>
@@ -458,6 +479,13 @@ export default function PortalWorkspace({ slug, impersonating = false }: PortalW
             >
               ● {dataSource === "supabase" ? "Supabase Live" : "Modo Local"}
             </span>
+            <Link
+              href={`/plataforma/${politician.slug}`}
+              target="_blank"
+              className="text-xs font-bold px-3 py-1.5 rounded-lg bg-[#047857]/10 text-[#047857] hover:bg-[#047857] hover:text-white transition"
+            >
+              🌐 Librería Abierta ↗
+            </Link>
             <Link
               href="/admin"
               className="text-xs font-bold px-3 py-1.5 rounded-lg border border-black/15 bg-white hover:border-black"
@@ -676,12 +704,24 @@ export default function PortalWorkspace({ slug, impersonating = false }: PortalW
                   <div className="flex items-center gap-2 shrink-0 self-end md:self-center">
                     <button
                       onClick={() => {
+                        setBriefMode("claude");
                         setBriefTopic(topic);
                         setCopiedBrief(false);
                       }}
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1d4ed8]/10 text-[#1d4ed8] text-xs font-bold hover:bg-[#1d4ed8] hover:text-white transition cursor-pointer"
                     >
-                      <Sparkles className="w-3.5 h-3.5" /> Brief para Claude
+                      <Sparkles className="w-3.5 h-3.5" /> Brief Claude
+                    </button>
+                    <button
+                      onClick={() => {
+                        setBriefMode("piso");
+                        setBriefTopic(topic);
+                        setCopiedBrief(false);
+                      }}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#047857]/10 text-[#047857] text-xs font-bold hover:bg-[#047857] hover:text-white transition cursor-pointer"
+                      title="Lógica y datos duros para productores y piso de TV/streaming"
+                    >
+                      Pack Piso / TV
                     </button>
                     <button
                       onClick={() => moveTopic(index, -1)}
@@ -784,6 +824,40 @@ export default function PortalWorkspace({ slug, impersonating = false }: PortalW
                   </div>
                 );
               })}
+            </div>
+
+            {/* Salud de la Red de Atípicos */}
+            <div className="bg-white rounded-2xl border border-black/10 p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <h2 className="text-xl">Salud de la Red de Atípicos (Outliers)</h2>
+                <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-black/5">
+                  Tablero Web Seguro · Cero Excel
+                </span>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                <div className="rounded-xl bg-[#f6f4ef] p-4">
+                  <div className="text-2xl font-black text-[#1d4ed8]">{atipicosStats.activos}</div>
+                  <div className="text-xs font-bold text-[#4b5259]">Activos</div>
+                </div>
+                <div className="rounded-xl bg-[#047857]/10 p-4">
+                  <div className="text-2xl font-black text-[#047857]">+{atipicosStats.altas}</div>
+                  <div className="text-xs font-bold text-[#047857]">Altas recientes</div>
+                </div>
+                <div className="rounded-xl bg-[#b45309]/10 p-4">
+                  <div className="text-2xl font-black text-[#b45309]">{atipicosStats.bajas}</div>
+                  <div className="text-xs font-bold text-[#b45309]">Bajas</div>
+                </div>
+                <div className="rounded-xl bg-[#f6f4ef] p-4">
+                  <div className="text-2xl font-black">{atipicosStats.avgContinuity} sem</div>
+                  <div className="text-xs font-bold text-[#4b5259]">Continuidad prom.</div>
+                </div>
+                <div className="rounded-xl bg-[#f6f4ef] p-4">
+                  <div className="text-2xl font-black text-[#047857]">
+                    {atipicosStats.legalOk}/{atipicosStats.total}
+                  </div>
+                  <div className="text-xs font-bold text-[#4b5259]">Revisión Legal OK</div>
+                </div>
+              </div>
             </div>
 
             {/* Active Waves Audit */}
@@ -998,7 +1072,10 @@ export default function PortalWorkspace({ slug, impersonating = false }: PortalW
           >
             <div className="px-6 py-4 bg-[#16191c] text-white flex items-center justify-between">
               <div className="flex items-center gap-2 font-black text-sm">
-                <Sparkles className="w-4 h-4 text-[#60a5fa]" /> Brief Maestro para Claude (Félix)
+                <Sparkles className="w-4 h-4 text-[#60a5fa]" />{" "}
+                {briefMode === "piso"
+                  ? "Pack de Piso y Productores (TV / Streaming)"
+                  : "Brief Maestro para Claude — Estilo Video Explosivo (Félix)"}
               </div>
               <button
                 onClick={() => setBriefTopic(null)}

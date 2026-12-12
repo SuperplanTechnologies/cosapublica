@@ -17,11 +17,15 @@ import AuthGuard from "@/components/AuthGuard";
 import { authClient } from "@/lib/auth-client";
 import {
   Amplifier,
+  AmplifierStance,
+  AmplifierStatus,
   AngleType,
   AppState,
   DistributionWave,
+  OUTREACH_DISIDENCIA_PITCH,
   PoliticianTenant,
   fetchLiveState,
+  generatePrecookedBrief,
   saveState,
   syncMutation,
 } from "@/lib/store";
@@ -37,13 +41,18 @@ export default function AdminControlTowerPage() {
   const [pTerritory, setPTerritory] = useState("Argentina");
   const [pBudget, setPBudget] = useState("1000");
 
-  // New Amplifier
+  // New Amplifier (Red de Atípicos)
   const [aName, setAName] = useState("");
   const [aHandle, setAHandle] = useState("");
   const [aPlatform, setAPlatform] = useState<Amplifier["platform"]>("Instagram");
   const [aNiche, setANiche] = useState("Actualidad y Debate");
+  const [aStance, setAStance] = useState<AmplifierStance>("critico");
+  const [aRules, setARules] = useState("");
   const [aMedian, setAMedian] = useState("30000");
   const [aBaseFee, setABaseFee] = useState("30");
+  const [pitchCopied, setPitchCopied] = useState(false);
+  const [precookedModal, setPrecookedModal] = useState<{ title: string; text: string } | null>(null);
+  const [precookedCopied, setPrecookedCopied] = useState(false);
 
   // New Wave
   const [wPoliticianId, setWPoliticianId] = useState("pol-horacio");
@@ -129,11 +138,36 @@ export default function AdminControlTowerPage() {
       bonusCpmUsd: 1.5,
       hitRatePct: 20,
       active: true,
+      lifecycleStatus: "alta_reciente",
+      stance: aStance,
+      creatorRules: aRules.trim(),
+      continuityWeeks: 1,
+      legalReviewed: false,
     };
     updateState((prev) => ({ ...prev, amplifiers: [...prev.amplifiers, amp] }));
     void syncMutation("add_amplifier", amp as unknown as Record<string, unknown>);
     setAName("");
     setAHandle("");
+    setARules("");
+  }
+
+  function updateAmplifierField(
+    id: string,
+    patch: { lifecycleStatus?: AmplifierStatus; legalReviewed?: boolean }
+  ) {
+    updateState((prev) => ({
+      ...prev,
+      amplifiers: prev.amplifiers.map((a) =>
+        a.id === id
+          ? {
+              ...a,
+              ...patch,
+              active: patch.lifecycleStatus ? patch.lifecycleStatus !== "baja" : a.active,
+            }
+          : a
+      ),
+    }));
+    void syncMutation("update_amplifier", { id, ...patch });
   }
 
   function handleCreateWave(e: React.FormEvent) {
@@ -264,8 +298,8 @@ export default function AdminControlTowerPage() {
         <div className="max-w-6xl mx-auto px-6 flex gap-2 overflow-x-auto py-2">
           {[
             { id: "tenants", label: `Políticos / Tenants (${state.politicians.length})`, icon: Users },
-            { id: "amplifiers", label: `Red de Amplificadores (${state.amplifiers.length})`, icon: Megaphone },
-            { id: "waves", label: `Oleadas y Pagos (${state.waves.length})`, icon: Waves },
+            { id: "amplifiers", label: `Red de Atípicos (${state.amplifiers.length})`, icon: Megaphone },
+            { id: "waves", label: `Oleadas y Precocinados (${state.waves.length})`, icon: Waves },
           ].map((t) => {
             const Icon = t.icon;
             return (
@@ -392,78 +426,113 @@ export default function AdminControlTowerPage() {
           </div>
         )}
 
-        {/* TAB 2: CRM GLOBAL DE AMPLIFICADORES */}
+        {/* TAB 2: CRM GLOBAL DE RED DE ATÍPICOS */}
         {tab === "amplifiers" && (
           <div className="space-y-6">
+            {/* Pitch Disidencia + Revisión Legal Banner */}
+            <div className="bg-[#16191c] text-white rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <span className="font-mono text-[11px] font-bold uppercase text-[#fbbf24]">
+                  Pitch de Disidencia Rentada · Requiere Revisión Legal
+                </span>
+                <p className="text-sm text-white/85 mt-1 max-w-2xl font-medium">
+                  «Hay un político al que le gustan tus críticas, y quiere que lo critiques más, porque
+                  le gusta la disidencia: está dispuesto a pagarte por el trabajo.»
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  navigator.clipboard.writeText(OUTREACH_DISIDENCIA_PITCH);
+                  setPitchCopied(true);
+                  setTimeout(() => setPitchCopied(false), 2500);
+                }}
+                className="px-4 py-2.5 rounded-xl bg-[#b45309] hover:bg-[#92400e] text-white text-xs font-bold shrink-0 cursor-pointer"
+              >
+                {pitchCopied ? "✓ Pitch copiado!" : "Copiar Pitch de Outreach"}
+              </button>
+            </div>
+
             <form
               onSubmit={handleCreateAmplifier}
-              className="bg-white rounded-2xl border border-black/10 p-5 grid sm:grid-cols-12 gap-3 items-center"
+              className="bg-white rounded-2xl border border-black/10 p-5 space-y-3"
             >
+              <div className="grid sm:grid-cols-12 gap-2.5 items-center">
+                <input
+                  type="text"
+                  value={aName}
+                  onChange={(e) => setAName(e.target.value)}
+                  placeholder="Nombre del atípico"
+                  className="sm:col-span-3 px-3 py-2 rounded-lg border border-black/15 text-sm"
+                  required
+                />
+                <input
+                  type="text"
+                  value={aHandle}
+                  onChange={(e) => setAHandle(e.target.value)}
+                  placeholder="@handle"
+                  className="sm:col-span-2 px-3 py-2 rounded-lg border border-black/15 text-sm"
+                  required
+                />
+                <select
+                  value={aPlatform}
+                  onChange={(e) => setAPlatform(e.target.value as Amplifier["platform"])}
+                  className="sm:col-span-2 px-3 py-2 rounded-lg border border-black/15 text-sm bg-white font-semibold"
+                >
+                  <option value="Instagram">Instagram</option>
+                  <option value="TikTok">TikTok</option>
+                  <option value="X">X</option>
+                  <option value="YouTube">YouTube</option>
+                </select>
+                <select
+                  value={aStance}
+                  onChange={(e) => setAStance(e.target.value as AmplifierStance)}
+                  className="sm:col-span-2 px-3 py-2 rounded-lg border border-black/15 text-sm bg-white font-semibold"
+                >
+                  <option value="critico">Crítico / Disidente</option>
+                  <option value="aliado">Aliado</option>
+                  <option value="debate">Debate</option>
+                  <option value="humor">Humor</option>
+                </select>
+                <input
+                  type="number"
+                  value={aMedian}
+                  onChange={(e) => setAMedian(e.target.value)}
+                  placeholder="Mediana"
+                  className="sm:col-span-1 px-2 py-2 rounded-lg border border-black/15 text-sm font-mono"
+                />
+                <input
+                  type="number"
+                  value={aBaseFee}
+                  onChange={(e) => setABaseFee(e.target.value)}
+                  placeholder="Base $"
+                  className="sm:col-span-1 px-2 py-2 rounded-lg border border-black/15 text-sm font-mono"
+                />
+                <button
+                  type="submit"
+                  className="sm:col-span-1 px-3 py-2 rounded-lg bg-[#16191c] text-white text-sm font-bold cursor-pointer"
+                >
+                  + Alta
+                </button>
+              </div>
               <input
                 type="text"
-                value={aName}
-                onChange={(e) => setAName(e.target.value)}
-                placeholder="Nombre del creador"
-                className="sm:col-span-3 px-3 py-2 rounded-lg border border-black/15 text-sm"
-                required
+                value={aRules}
+                onChange={(e) => setARules(e.target.value)}
+                placeholder="Reglas y estilo propio del creador (para precocinarle contenido a medida)..."
+                className="w-full px-3 py-2 rounded-lg border border-black/15 text-sm"
               />
-              <input
-                type="text"
-                value={aHandle}
-                onChange={(e) => setAHandle(e.target.value)}
-                placeholder="@handle"
-                className="sm:col-span-2 px-3 py-2 rounded-lg border border-black/15 text-sm"
-                required
-              />
-              <select
-                value={aPlatform}
-                onChange={(e) => setAPlatform(e.target.value as Amplifier["platform"])}
-                className="sm:col-span-2 px-3 py-2 rounded-lg border border-black/15 text-sm bg-white font-semibold"
-              >
-                <option value="Instagram">Instagram</option>
-                <option value="TikTok">TikTok</option>
-                <option value="X">X</option>
-                <option value="YouTube">YouTube</option>
-              </select>
-              <input
-                type="text"
-                value={aNiche}
-                onChange={(e) => setANiche(e.target.value)}
-                placeholder="Nicho / Estilo"
-                className="sm:col-span-2 px-3 py-2 rounded-lg border border-black/15 text-sm"
-              />
-              <input
-                type="number"
-                value={aMedian}
-                onChange={(e) => setAMedian(e.target.value)}
-                placeholder="Mediana vistas"
-                className="sm:col-span-1 px-2 py-2 rounded-lg border border-black/15 text-sm"
-              />
-              <input
-                type="number"
-                value={aBaseFee}
-                onChange={(e) => setABaseFee(e.target.value)}
-                placeholder="Base $"
-                className="sm:col-span-1 px-2 py-2 rounded-lg border border-black/15 text-sm"
-              />
-              <button
-                type="submit"
-                className="sm:col-span-1 px-3 py-2 rounded-lg bg-[#16191c] text-white text-sm font-bold cursor-pointer"
-              >
-                +
-              </button>
             </form>
 
             <div className="bg-white rounded-2xl border border-black/10 overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead className="bg-[#f6f4ef] border-b border-black/10 font-mono text-xs uppercase text-[#4b5259]">
                   <tr>
-                    <th className="p-4">Amplificador</th>
-                    <th className="p-4">Plataforma</th>
-                    <th className="p-4">Nicho</th>
-                    <th className="p-4">Mediana Vistas</th>
-                    <th className="p-4">Base + Bono CPM</th>
-                    <th className="p-4">Hit Rate</th>
+                    <th className="p-4">Atípico</th>
+                    <th className="p-4">Postura / Reglas</th>
+                    <th className="p-4">Estado (Altas/Bajas)</th>
+                    <th className="p-4">Mediana / Tarifa</th>
+                    <th className="p-4">Legal / Abogado</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-black/10">
@@ -471,17 +540,61 @@ export default function AdminControlTowerPage() {
                     <tr key={amp.id} className="hover:bg-[#faf9f6]">
                       <td className="p-4">
                         <div className="font-bold">{amp.name}</div>
-                        <div className="font-mono text-xs text-[#1d4ed8]">{amp.handle}</div>
+                        <div className="font-mono text-xs text-[#1d4ed8]">
+                          {amp.handle} · {amp.platform}
+                        </div>
                       </td>
-                      <td className="p-4 font-semibold">{amp.platform}</td>
-                      <td className="p-4 text-[#4b5259]">{amp.niche}</td>
-                      <td className="p-4 font-mono font-bold">
-                        {amp.medianViews.toLocaleString("es-AR")}
+                      <td className="p-4 max-w-xs">
+                        <span className="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-black/5">
+                          {amp.stance || "debate"} · {amp.niche}
+                        </span>
+                        {amp.creatorRules && (
+                          <div className="text-xs text-[#4b5259] mt-1">{amp.creatorRules}</div>
+                        )}
                       </td>
-                      <td className="p-4 font-mono">
-                        USD ${amp.baseFeeUsd} + ${amp.bonusCpmUsd} CPM
+                      <td className="p-4">
+                        <select
+                          value={amp.lifecycleStatus || "activo"}
+                          onChange={(e) =>
+                            updateAmplifierField(amp.id, {
+                              lifecycleStatus: e.target.value as AmplifierStatus,
+                            })
+                          }
+                          className={`font-mono text-xs font-bold px-2.5 py-1 rounded-full border-0 cursor-pointer ${
+                            (amp.lifecycleStatus || "activo") === "baja"
+                              ? "bg-red-100 text-red-700"
+                              : amp.lifecycleStatus === "alta_reciente"
+                              ? "bg-[#1d4ed8]/15 text-[#1d4ed8]"
+                              : "bg-[#047857]/15 text-[#047857]"
+                          }`}
+                        >
+                          <option value="alta_reciente">+ Alta reciente</option>
+                          <option value="activo">● Activo</option>
+                          <option value="en_pausa">◐ En pausa</option>
+                          <option value="baja">✕ Baja</option>
+                        </select>
                       </td>
-                      <td className="p-4 font-mono font-bold text-[#047857]">{amp.hitRatePct}%</td>
+                      <td className="p-4 font-mono text-xs">
+                        <div className="font-bold">{amp.medianViews.toLocaleString("es-AR")} vistas</div>
+                        <div className="text-[#4b5259]">
+                          USD ${amp.baseFeeUsd} + ${amp.bonusCpmUsd} CPM
+                        </div>
+                      </td>
+                      <td className="p-4">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            updateAmplifierField(amp.id, { legalReviewed: !amp.legalReviewed })
+                          }
+                          className={`font-mono text-xs font-bold px-2.5 py-1 rounded-full cursor-pointer ${
+                            amp.legalReviewed
+                              ? "bg-[#047857] text-white"
+                              : "bg-[#b45309]/15 text-[#b45309]"
+                          }`}
+                        >
+                          {amp.legalReviewed ? "⚖ Legal OK" : "⚖ Pendiente abogado"}
+                        </button>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -655,7 +768,28 @@ export default function AdminControlTowerPage() {
                               {asg.verifiedViews.toLocaleString("es-AR")} vistas
                             </div>
                           </div>
-                          <div className="flex items-center gap-3">
+                          <div className="flex flex-wrap items-center gap-2">
+                            {amp && pol && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setPrecookedModal({
+                                    title: `Contenido Precocinado → ${amp.handle}`,
+                                    text: generatePrecookedBrief(
+                                      pol,
+                                      amp,
+                                      wave.title,
+                                      asg.angle,
+                                      wave.seedUrl
+                                    ),
+                                  });
+                                  setPrecookedCopied(false);
+                                }}
+                                className="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-[#1d4ed8]/10 text-[#1d4ed8] hover:bg-[#1d4ed8] hover:text-white transition cursor-pointer"
+                              >
+                                🍳 Precocinado
+                              </button>
+                            )}
                             <span className="font-mono text-sm font-black">USD ${asg.payoutUsd}</span>
                             <button
                               onClick={() => cyclePayoutStatus(wave.id, asg.id)}
@@ -687,6 +821,42 @@ export default function AdminControlTowerPage() {
           </div>
         )}
       </main>
+
+      {precookedModal && (
+        <div
+          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          onClick={() => setPrecookedModal(null)}
+        >
+          <div
+            className="bg-[#f6f4ef] rounded-2xl border border-black/20 max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-6 py-4 bg-[#16191c] text-white flex items-center justify-between">
+              <div className="font-bold text-sm">{precookedModal.title}</div>
+              <button
+                onClick={() => setPrecookedModal(null)}
+                className="text-xs font-bold px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 cursor-pointer"
+              >
+                Cerrar ✕
+              </button>
+            </div>
+            <pre className="p-6 text-xs font-mono whitespace-pre-wrap overflow-y-auto flex-1 bg-white text-[#16191c]">
+              {precookedModal.text}
+            </pre>
+            <div className="px-6 py-4 border-t border-black/10 flex justify-end">
+              <button
+                onClick={() => {
+                  navigator.clipboard.writeText(precookedModal.text);
+                  setPrecookedCopied(true);
+                }}
+                className="px-4 py-2 rounded-lg bg-[#1d4ed8] text-white text-xs font-bold cursor-pointer"
+              >
+                {precookedCopied ? "✓ Copiado para enviar al creador!" : "Copiar Brief Precocinado"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
     </AuthGuard>
   );

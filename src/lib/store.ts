@@ -48,6 +48,9 @@ export interface TopicItem {
   createdBy: "politico" | "felix" | "concierge" | "excel";
 }
 
+export type AmplifierStatus = "activo" | "alta_reciente" | "en_pausa" | "baja";
+export type AmplifierStance = "critico" | "aliado" | "debate" | "humor";
+
 export interface Amplifier {
   id: string;
   name: string;
@@ -59,6 +62,11 @@ export interface Amplifier {
   bonusCpmUsd: number;
   hitRatePct: number;
   active: boolean;
+  lifecycleStatus?: AmplifierStatus;
+  stance?: AmplifierStance;
+  creatorRules?: string;
+  continuityWeeks?: number;
+  legalReviewed?: boolean;
 }
 
 export interface WaveAssignment {
@@ -364,13 +372,79 @@ export function generateClaudeBrief(
 - **Notas / Datos clave:** ${topic.notes || "Sin notas adicionales."}
 ${asset ? `\n## 3. Activo Visual / Dossier Vinculado\n- **Recurso:** ${asset.title}\n- **Link:** ${asset.url}\n- **Resumen de datos:** ${asset.summary}` : ""}
 
-## 4. Entregable Solicitado a Claude (para Félix)
+## 4. Línea Editorial de Marca (Obligatoria)
+- **Identidad:** Estilo «Video Explosivo» (motion graphics ágil, sliders antes/después, datos reales en pantalla, avatar/visual pop).
+- **Tono:** **Propositivo mezclado con disruptivo** — hechos verificables y soluciones concretas (cero humo), presentados con un corte visual que rompe el molde político tradicional.
+
+## 5. Entregable Solicitado a Claude (para Félix)
 1. **3 variantes de Hook (00:00–00:03):** Cero saludo ("Hola cómo andás"). Arrancar con tensión visual o contraste fuerte.
-2. **Guión completo de 55 segundos** (estilo motion graphics + datos concretos + ritmo ágil para TikTok/Reels/Shorts).
+2. **Guión completo de 55 segundos** (estilo video explosivo propositivo + disruptivo para TikTok/Reels/Shorts).
 3. **Cierre disparador de debate (últimos 3 segundos):** 1 pregunta abierta para multiplicar comentarios.
-4. **Pack de 3 ángulos para la Red de Amplificadores:**
+4. **Pack de 3 ángulos para la Red de Atípicos:**
    - Ángulo A Favor (técnico / respaldo)
-   - Ángulo Crítico (cuestionamiento que encienda el debate)
+   - Ángulo Crítico / Disidente (cuestionamiento inteligente que encienda el debate)
    - Ángulo Humor / Cotidiano (traducción para público no político)
+`;
+}
+
+export const OUTREACH_DISIDENCIA_PITCH = `Hola! Seguimos tus videos y nos encanta cómo pensás y criticás. Hay un político al que le gustan tus críticas y quiere que lo critiques más, porque valora la disidencia y el debate real: está dispuesto a pagarte por tu trabajo (con contrato transparente y total libertad editorial). Además te pasamos material visual y datos abiertos precocinados en tu propio formato para que te sea súper fácil armar la pieza. ¿Te interesa que te pasemos los detalles?`;
+
+export function generatePisoPack(
+  politician: PoliticianTenant,
+  topic: TopicItem,
+  asset?: StrategicAsset
+): string {
+  return `# PACK DE PISO Y PRODUCTORES — ${politician.name.toUpperCase()}
+
+## Tema: ${topic.title}
+- **Eje:** ${topic.pillar} · **Objetivo:** ${topic.goal === "alcance" ? "Alcance / Debate" : "Profundidad / Propuesta"}
+- **Principio:** Hechos, no palabras (propositivo + disruptivo).
+
+## 1. Tesis en 30 segundos (para abrir en el piso)
+${topic.notes || "Presentar el diagnóstico concreto, la solución técnica verificable y el impacto real en el vecino sin gasto innecesario."}
+
+## 2. Herramienta y Material Visual para Pantalla en Vivo
+${asset ? `- **Activo interactivo:** ${asset.title}\n- **Link listo para pantalla / producción:** ${asset.url}\n- **Datos duros verificados:** ${asset.summary}` : "- Vincular presentación interactiva desde la Biblioteca de Activos."}
+
+## 3. Guía rápida para Productores y Periodistas
+- **Por qué importa hoy:** Convierte un problema cotidiano visible en una solución medible con mapa/herramienta abierta.
+- **Librería abierta (cualquiera puede auditarlo o criticarlo):** https://cosapublica.vercel.app/plataforma/${politician.slug}
+- **Preguntas sugeridas para el piso:**
+  1. ¿Cómo se financia sin aumentar el gasto fiscal?
+  2. ¿Qué pasa si alguien critica la propuesta? (Invitar a usar la librería abierta y debatir con datos).
+  3. ¿Cuál es la primera etapa concreta que vería el vecino?
+`;
+}
+
+export function generatePrecookedBrief(
+  politician: PoliticianTenant,
+  amplifier: Amplifier,
+  waveTitle: string,
+  angle: AngleType,
+  seedUrl?: string
+): string {
+  const angleGuide: Record<AngleType, string> = {
+    critica: "CRÍTICA / DISIDENCIA: Cuestioná el punto más polémico con tu estilo habitual. Tenés libertad total — lo valioso es abrir debate real.",
+    favor: "RESPALDO / PROPOSITIVO: Destacá el dato técnico o el antes/después más fuerte y explicalo en tu lenguaje.",
+    debate: "DEBATE ABIERTO: Planteá los dos lados («¿genialidad o humo?») y pedile a tu audiencia que vote en comentarios.",
+    humor: "HUMOR / IRONÍA: Traducí la propuesta a una situación cotidiana porteña con remate rápido.",
+  };
+
+  return `# CONTENIDO PRECOCINADO PARA ${amplifier.name.toUpperCase()} (${amplifier.handle})
+
+## 1. Reglas y Estilo del Creador (respetar 100%)
+- **Plataforma:** ${amplifier.platform} · **Nicho:** ${amplifier.niche}
+- **Reglas propias:** ${amplifier.creatorRules || "Video vertical ágil de 35–55s, ritmo directo a cámara o pantalla dividida, subtítulos grandes y cierre con pregunta."}
+
+## 2. Campaña / Oleada: ${waveTitle}
+- **Político:** ${politician.name} (${politician.territory})
+- **Ángulo sugerido:** ${angleGuide[angle]}
+- **Video semilla / Material abierto:** ${seedUrl || `https://cosapublica.vercel.app/plataforma/${politician.slug}`}
+- **Librería abierta (datos y placas editables con IA):** https://cosapublica.vercel.app/plataforma/${politician.slug}
+
+## 3. Estructura Precocinada (lista para grabar en 10 min)
+1. **Segundo 0–3 (Hook en tu estilo):** Reaccioná directo sobre el primer plano del video semilla o el mapa antes/después.
+2. **Segundo 4–30 (Tu lectura):** Bajá 1 o 2 datos concretos (a favor, en contra o irónicos según tu postura).
+3. **Segundo 31–45 (Disparador):** Cerrá preguntando a tu comunidad qué opina para encender los comentarios.
 `;
 }

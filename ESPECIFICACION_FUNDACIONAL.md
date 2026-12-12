@@ -1,7 +1,7 @@
 # COSA PÚBLICA OS — Especificación Fundacional
 
-**Versión:** 1.0  
-**Estado:** Documento Fundacional (Estrategia, Producto y Arquitectura)  
+**Versión:** 2.0 (Actualizada con los 9 Acuerdos del Piloto)  
+**Estado:** Documento Fundacional + Plan Operativo en Producción (`https://cosapublica.vercel.app`)  
 **Organización:** Cosa Pública  
 **Propósito:** Definir la visión estratégica, el modelo operativo, el análisis competitivo y la especificación técnica de **Cosa Pública OS**: la plataforma propia de inteligencia, producción y distribución masiva de narrativa política apalancada en IA.
 
@@ -25,6 +25,17 @@ Antes, una plataforma de campaña era un PDF estático de 80 páginas que nadie 
 4. **La fricción y el debate son combustible algorítmico ("Ladran, Sancho"):** Cuando decenas de micro-creadores, comentaristas e influencers reaccionan a un video de un político —**a favor, con crítica, con ironía o abriendo debate**—, los algoritmos de Instagram, TikTok, X y YouTube detectan relevancia cultural y multiplican el alcance. Lo crítico no es que todos aplaudan: **no hay nada peor que la irrelevancia**.
 5. **Trama Horizontal Bidireccional (Sin centro único — "Efecto Red / Elon Musk"):** La comunicación moderna no es un político solo en el centro emitiendo ondas concéntricas hacia afuera, sino una **trama horizontal donde todo se conecta con todo**. El político no solo impulsa sus propios videos: **impulsa posts de colaboradores**, **amplifica a terceros desconocidos** que dicen algo valioso (*«esto está bien»*) y **comenta artículos o videos que lo critican** para entrar activamente en la pelea. Cada rebote en la trama potencia a toda la red.
 6. **Efecto Halo Orgánico (*Organic Halo*):** Cuando esa trama viva instala un tema en volumen, creadores independientes *a los que no se les pagó* descubren el debate y producen contenido propio gratis para subirse a la ola. Ahí es donde el costo por cada mil vistas (CPM) se desploma.
+
+### Los 9 Acuerdos Fundacionales del Piloto (Reunión Político 1)
+1. **Hechos, no palabras:** Cada propuesta orgánica nace con análisis fino y, siempre que sea posible, una herramienta interactiva que demuestre lo que se dice (estándar *Oxígeno, Buenos Aires!*).
+2. **Presentación estándar = Brief de Félix:** A partir de cada propuesta se arma una presentación estándar bien desarrollada que alimenta directamente la producción de video.
+3. **Pack de Piso y Productores:** Cada pieza sale con su lógica sólida empaquetada para enviar a productores de TV/streaming y a quienes levantan el tema, y para usar en vivo en el piso.
+4. **Librería Abierta de la Plataforma de Campaña (`/plataforma/[slug]`):** Repositorio público (web + PDF + herramienta) donde vive cada proyecto para que cualquiera lo use, comparta o incluso lo critique con datos.
+5. **Contenido multiformato listo para IA:** Material editorial de alta calidad pensado desde origen para ser remixado, adaptado y alterado con Inteligencia Artificial.
+6. **Red de Atípicos (Críticos rentados + Aliados) con marco legal:** Identificación y contratación transparente —con revisión de abogado— de creadores críticos y afines bajo la premisa de *disidencia valorada*: *«Hay un político al que le gustan tus críticas, y quiere que lo critiques más, porque le gusta la disidencia: está dispuesto a pagarte por el trabajo.»*
+7. **Contenido precocinado a medida:** Para cada generador de contenido se preparan piezas y disparadores copiando *sus propias reglas y estilo*, reduciendo al mínimo la fricción para crear contenido nuevo.
+8. **Tablero Web Seguro (cero Excel hackeable):** Seguimiento protegido con autenticación real (**Better Auth + Supabase PostgreSQL**) de impacto, gasto, crecimiento de la Red de Atípicos, altas, bajas, continuidad y performance.
+9. **Línea Editorial de Marca ("Propositiva + Disruptiva"):** Todos los contenidos nuevos siguen el ADN visual y narrativo del *video explosivo* de Félix (motion graphics, datos reales en pantalla, sliders antes/después, ritmo pop): **propositivo en el fondo, disruptivo en la forma**.
 
 ---
 
